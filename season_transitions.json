@@ -4,26 +4,26 @@
     "FC Rot-Weiß Erfurt",
     "Hannover 96 II",
     "Rot-Weiß Oberhausen",
-    "SGV Heilbronn-Freiberg"
+    "VfR Mannheim"
   ],
   "promoted_to_3liga_league": {
     "Hannover 96 II": "Nord",
     "FC Rot-Weiß Erfurt": "Nordost",
     "Rot-Weiß Oberhausen": "West",
     "FC Memmingen": "Bayern",
-    "SGV Heilbronn-Freiberg": "Südwest"
+    "VfR Mannheim": "Südwest"
   },
   "relegated_from_regionalliga": [
     "1. FC Kaiserslautern II",
     "1. FSV Mainz 05 II",
     "Bremer SV",
     "DJK Vilzing",
-    "Eintracht Frankfurt II",
     "Eintracht Norderstedt",
     "FC St. Pauli II",
     "FSV 63 Luckenwalde",
     "HSC Hannover",
     "Hertha BSC II",
+    "KSV Hessen Kassel",
     "RSV Eintracht 1949",
     "SC Wiedenbrück",
     "SG Barockstadt Fulda-Lehnerz",
@@ -59,11 +59,11 @@
     "TSV Aubstadt": "Bayern",
     "SpVgg Greuther Fürth II": "Bayern",
     "TSV Landsberg": "Bayern",
-    "Eintracht Frankfurt II": "Südwest",
+    "KSV Hessen Kassel": "Südwest",
     "SSV Ulm 1846": "Südwest",
+    "1. FC Kaiserslautern II": "Südwest",
     "1. FSV Mainz 05 II": "Südwest",
-    "SG Barockstadt Fulda-Lehnerz": "Südwest",
-    "1. FC Kaiserslautern II": "Südwest"
+    "SG Barockstadt Fulda-Lehnerz": "Südwest"
   },
   "relegated_from_3liga": [
     "SC Fortuna Köln",
@@ -84,12 +84,12 @@
     "SV Hemelingen",
     "1. FC Gievenbeck",
     "SpVg Schonnebeck",
-    "SSV Merten",
+    "FC Wegberg-Beeck",
     "BSV Eintracht Mahlsdorf",
     "VfB Germania Halberstadt",
     "TSG Backnang",
     "TSV Eintracht Stadtallendorf",
-    "TSV Schott Mainz",
+    "TuS Mechtersheim",
     "ASV Cham",
     "TSV 1880 Wasserburg"
   ],
@@ -139,12 +139,12 @@
       "Borussia Mönchengladbach II",
       "FC Gütersloh",
       "FC Schalke 04 II",
+      "FC Wegberg-Beeck",
       "SC Fortuna Köln",
       "SC Paderborn 07 II",
       "SC Verl",
       "Sportfreunde Siegen",
       "SpVg Schonnebeck",
-      "SSV Merten",
       "VfB 03 Hilden",
       "VfL Bochum II",
       "Westfalia Rhynern"
@@ -167,22 +167,22 @@
       "Wacker Burghausen"
     ],
     "Südwest": [
+      "Eintracht Frankfurt II",
       "FC 08 Homburg",
       "FC-Astoria Walldorf",
       "FSV Frankfurt",
       "Kickers Offenbach",
-      "KSV Hessen Kassel",
       "SC Freiburg II",
       "SG Sonnenhof Großaspach",
+      "SGV Heilbronn-Freiberg",
       "Stuttgarter Kickers",
       "SV Eintracht Trier",
       "SV Sandhausen",
       "TSG Backnang",
       "TSV Eintracht Stadtallendorf",
-      "TSV Schott Mainz",
       "TSV Steinbach Haiger",
-      "VfR Aalen",
-      "VfR Mannheim"
+      "TuS Mechtersheim",
+      "VfR Aalen"
     ]
   },
   "reform_rule": "12+4+14+2",
@@ -220,7 +220,7 @@
   "source_season": "2026/27",
   "target_season": "2027/28",
   "is_projection": true,
-  "generated_at": "2026-11-26T09:10:44.991501+00:00",
+  "generated_at": "2026-11-30T09:22:19.418555+00:00",
   "source_priority": [
     "fupa",
     "wikipedia"
@@ -233,26 +233,26 @@
         "FC Rot-Weiß Erfurt",
         "Hannover 96 II",
         "Rot-Weiß Oberhausen",
-        "SGV Heilbronn-Freiberg"
+        "VfR Mannheim"
       ],
       "promoted_to_3liga_league": {
         "Hannover 96 II": "Nord",
         "FC Rot-Weiß Erfurt": "Nordost",
         "Rot-Weiß Oberhausen": "West",
         "FC Memmingen": "Bayern",
-        "SGV Heilbronn-Freiberg": "Südwest"
+        "VfR Mannheim": "Südwest"
       },
       "relegated_from_regionalliga": [
         "1. FC Kaiserslautern II",
         "1. FSV Mainz 05 II",
         "Bremer SV",
         "DJK Vilzing",
-        "Eintracht Frankfurt II",
         "Eintracht Norderstedt",
         "FC St. Pauli II",
         "FSV 63 Luckenwalde",
         "HSC Hannover",
         "Hertha BSC II",
+        "KSV Hessen Kassel",
         "RSV Eintracht 1949",
         "SC Wiedenbrück",
         "SG Barockstadt Fulda-Lehnerz",
@@ -288,11 +288,11 @@
         "TSV Aubstadt": "Bayern",
         "SpVgg Greuther Fürth II": "Bayern",
         "TSV Landsberg": "Bayern",
-        "Eintracht Frankfurt II": "Südwest",
+        "KSV Hessen Kassel": "Südwest",
         "SSV Ulm 1846": "Südwest",
+        "1. FC Kaiserslautern II": "Südwest",
         "1. FSV Mainz 05 II": "Südwest",
-        "SG Barockstadt Fulda-Lehnerz": "Südwest",
-        "1. FC Kaiserslautern II": "Südwest"
+        "SG Barockstadt Fulda-Lehnerz": "Südwest"
       },
       "relegated_from_3liga": [
         "SC Fortuna Köln",
@@ -313,12 +313,12 @@
         "SV Hemelingen",
         "1. FC Gievenbeck",
         "SpVg Schonnebeck",
-        "SSV Merten",
+        "FC Wegberg-Beeck",
         "BSV Eintracht Mahlsdorf",
         "VfB Germania Halberstadt",
         "TSG Backnang",
         "TSV Eintracht Stadtallendorf",
-        "TSV Schott Mainz",
+        "TuS Mechtersheim",
         "ASV Cham",
         "TSV 1880 Wasserburg"
       ],
@@ -368,12 +368,12 @@
           "Borussia Mönchengladbach II",
           "FC Gütersloh",
           "FC Schalke 04 II",
+          "FC Wegberg-Beeck",
           "SC Fortuna Köln",
           "SC Paderborn 07 II",
           "SC Verl",
           "Sportfreunde Siegen",
           "SpVg Schonnebeck",
-          "SSV Merten",
           "VfB 03 Hilden",
           "VfL Bochum II",
           "Westfalia Rhynern"
@@ -396,22 +396,22 @@
           "Wacker Burghausen"
         ],
         "Südwest": [
+          "Eintracht Frankfurt II",
           "FC 08 Homburg",
           "FC-Astoria Walldorf",
           "FSV Frankfurt",
           "Kickers Offenbach",
-          "KSV Hessen Kassel",
           "SC Freiburg II",
           "SG Sonnenhof Großaspach",
+          "SGV Heilbronn-Freiberg",
           "Stuttgarter Kickers",
           "SV Eintracht Trier",
           "SV Sandhausen",
           "TSG Backnang",
           "TSV Eintracht Stadtallendorf",
-          "TSV Schott Mainz",
           "TSV Steinbach Haiger",
-          "VfR Aalen",
-          "VfR Mannheim"
+          "TuS Mechtersheim",
+          "VfR Aalen"
         ]
       },
       "reform_rule": "12+4+14+2",
@@ -449,7 +449,7 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-11-26T09:10:44.991501+00:00",
+      "generated_at": "2026-11-30T09:22:19.418555+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"
@@ -461,17 +461,17 @@
         "FC Rot-Weiß Erfurt",
         "Hannover 96 II",
         "Rot-Weiß Oberhausen",
-        "SGV Heilbronn-Freiberg"
+        "VfR Mannheim"
       ],
       "promoted_to_3liga_league": {
         "Hannover 96 II": "Nord",
         "FC Rot-Weiß Erfurt": "Nordost",
         "Rot-Weiß Oberhausen": "West",
         "FC Memmingen": "Bayern",
-        "SGV Heilbronn-Freiberg": "Südwest"
+        "VfR Mannheim": "Südwest"
       },
       "relegated_from_regionalliga": [
-        "1. FC Kaiserslautern II",
+        "1. FC Schweinfurt 05",
         "BFC Preussen",
         "BSG Chemie Leipzig",
         "Bremer SV",
@@ -485,6 +485,7 @@
         "RSV Eintracht 1949",
         "SC Eltersdorf",
         "SC Wiedenbrück",
+        "SG Barockstadt Fulda-Lehnerz",
         "SV Babelsberg 03",
         "SV Tasmania Berlin",
         "SV Todesfelde",
@@ -493,7 +494,6 @@
         "Sportfreunde Lotte",
         "TSV Aubstadt",
         "TSV Landsberg",
-        "Wacker Burghausen",
         "Werder Bremen II"
       ],
       "relegated_from_3liga": [
@@ -513,14 +513,14 @@
         "ASV Cham",
         "BSV Eintracht Mahlsdorf",
         "FC Kilia Kiel",
-        "SSV Merten",
+        "FC Wegberg-Beeck",
         "SV Hemelingen",
         "SV Wilhelmshaven",
         "SpVg Schonnebeck",
         "TSG Backnang",
         "TSV 1880 Wasserburg",
         "TSV Eintracht Stadtallendorf",
-        "TSV Schott Mainz",
+        "TuS Mechtersheim",
         "USC Paloma",
         "VfB Germania Halberstadt"
       ],
@@ -563,7 +563,7 @@
         },
         {
           "competition": "Mittelrhein",
-          "team": "SSV Merten",
+          "team": "FC Wegberg-Beeck",
           "macro_region": "West",
           "future_league": "West"
         },
@@ -593,7 +593,7 @@
         },
         {
           "competition": "Rheinland-Pfalz/Saar",
-          "team": "TSV Schott Mainz",
+          "team": "TuS Mechtersheim",
           "macro_region": "Südwest",
           "future_league": "Südwest"
         },
@@ -653,7 +653,7 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-11-26T09:10:44.991512+00:00",
+      "generated_at": "2026-11-30T09:22:19.418566+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"
@@ -669,12 +669,12 @@
           {
             "team": "1. FC Nürnberg II",
             "rl_league": "Bayern",
-            "rl_rank": 5
+            "rl_rank": 4
           },
           {
             "team": "FC Augsburg II",
             "rl_league": "Bayern",
-            "rl_rank": 8
+            "rl_rank": 7
           },
           {
             "team": "FC Memmingen",
@@ -684,12 +684,12 @@
           {
             "team": "FV Illertissen",
             "rl_league": "Bayern",
-            "rl_rank": 4
+            "rl_rank": 5
           },
           {
             "team": "SGV Heilbronn-Freiberg",
             "rl_league": "Südwest",
-            "rl_rank": 1
+            "rl_rank": 2
           },
           {
             "team": "SpVgg Unterhaching",
@@ -704,12 +704,12 @@
           {
             "team": "TSV 1860 München",
             "rl_league": "Bayern",
-            "rl_rank": 3
+            "rl_rank": 2
           },
           {
             "team": "TSV Buchbach",
             "rl_league": "Bayern",
-            "rl_rank": 2
+            "rl_rank": 3
           },
           {
             "team": "VfR Aalen",
@@ -719,19 +719,19 @@
         ],
         "Ost": [
           {
+            "team": "1. FC Lokomotive Leipzig",
+            "rl_league": "Nordost",
+            "rl_rank": 7
+          },
+          {
             "team": "BFC Dynamo",
             "rl_league": "Nordost",
-            "rl_rank": 5
+            "rl_rank": 6
           },
           {
             "team": "Chemnitzer FC",
             "rl_league": "Nordost",
             "rl_rank": 2
-          },
-          {
-            "team": "FC Carl Zeiss Jena",
-            "rl_league": "Nordost",
-            "rl_rank": 8
           },
           {
             "team": "FC Erzgebirge Aue",
@@ -751,7 +751,7 @@
           {
             "team": "Greifswalder FC",
             "rl_league": "Nordost",
-            "rl_rank": 7
+            "rl_rank": 5
           },
           {
             "team": "Hallescher FC",
@@ -761,12 +761,12 @@
           {
             "team": "SpVgg Bayreuth",
             "rl_league": "Bayern",
-            "rl_rank": 7
+            "rl_rank": 8
           },
           {
             "team": "VSG Altglienicke",
             "rl_league": "Nordost",
-            "rl_rank": 6
+            "rl_rank": 8
           }
         ],
         "Nord": [
@@ -796,6 +796,11 @@
             "rl_rank": 8
           },
           {
+            "team": "SC Paderborn 07 II",
+            "rl_league": "West",
+            "rl_rank": 6
+          },
+          {
             "team": "SC Weiche Flensburg 08",
             "rl_league": "Nord",
             "rl_rank": 3
@@ -814,11 +819,6 @@
             "team": "VfB Oldenburg",
             "rl_league": "Nord",
             "rl_rank": 2
-          },
-          {
-            "team": "Westfalia Rhynern",
-            "rl_league": "West",
-            "rl_rank": 8
           }
         ],
         "West": [
@@ -830,22 +830,22 @@
           {
             "team": "Bonner SC",
             "rl_league": "West",
-            "rl_rank": 6
+            "rl_rank": 8
           },
           {
             "team": "Borussia Mönchengladbach II",
             "rl_league": "West",
-            "rl_rank": 3
+            "rl_rank": 4
           },
           {
             "team": "FC 08 Homburg",
             "rl_league": "Südwest",
-            "rl_rank": 7
+            "rl_rank": 6
           },
           {
             "team": "Kickers Offenbach",
             "rl_league": "Südwest",
-            "rl_rank": 6
+            "rl_rank": 5
           },
           {
             "team": "Rot-Weiß Oberhausen",
@@ -855,12 +855,12 @@
           {
             "team": "Sportfreunde Siegen",
             "rl_league": "West",
-            "rl_rank": 4
+            "rl_rank": 3
           },
           {
             "team": "SV Eintracht Trier",
             "rl_league": "Südwest",
-            "rl_rank": 5
+            "rl_rank": 7
           },
           {
             "team": "TSV Steinbach Haiger",
@@ -870,30 +870,30 @@
           {
             "team": "VfR Mannheim",
             "rl_league": "Südwest",
-            "rl_rank": 2
+            "rl_rank": 1
           }
         ]
       },
       "abstiegsrunde_teams": {
         "Bayern": [
           {
-            "team": "VfB Eichstätt",
+            "team": "TSV Schwaben Augsburg",
             "rl_rank": 9
           },
           {
-            "team": "TSV Schwaben Augsburg",
+            "team": "FC Bayern München II",
             "rl_rank": 10
           },
           {
-            "team": "FC Bayern München II",
+            "team": "VfB Eichstätt",
             "rl_rank": 11
           },
           {
-            "team": "1. FC Schweinfurt 05",
+            "team": "Wacker Burghausen",
             "rl_rank": 12
           },
           {
-            "team": "Wacker Burghausen",
+            "team": "1. FC Schweinfurt 05",
             "rl_rank": 13
           },
           {
@@ -965,7 +965,7 @@
         ],
         "Nordost": [
           {
-            "team": "1. FC Lokomotive Leipzig",
+            "team": "FC Carl Zeiss Jena",
             "rl_rank": 9
           },
           {
@@ -981,11 +981,11 @@
             "rl_rank": 12
           },
           {
-            "team": "SV Babelsberg 03",
+            "team": "BSG Chemie Leipzig",
             "rl_rank": 13
           },
           {
-            "team": "BSG Chemie Leipzig",
+            "team": "SV Babelsberg 03",
             "rl_rank": 14
           },
           {
@@ -1011,23 +1011,23 @@
             "rl_rank": 9
           },
           {
-            "team": "FSV Frankfurt",
+            "team": "Eintracht Frankfurt II",
             "rl_rank": 10
           },
           {
-            "team": "FC-Astoria Walldorf",
+            "team": "FSV Frankfurt",
             "rl_rank": 11
           },
           {
-            "team": "SV Sandhausen",
+            "team": "FC-Astoria Walldorf",
             "rl_rank": 12
           },
           {
-            "team": "KSV Hessen Kassel",
+            "team": "SV Sandhausen",
             "rl_rank": 13
           },
           {
-            "team": "Eintracht Frankfurt II",
+            "team": "KSV Hessen Kassel",
             "rl_rank": 14
           },
           {
@@ -1035,29 +1035,29 @@
             "rl_rank": 15
           },
           {
-            "team": "1. FSV Mainz 05 II",
+            "team": "1. FC Kaiserslautern II",
             "rl_rank": 16
           },
           {
-            "team": "SG Barockstadt Fulda-Lehnerz",
+            "team": "1. FSV Mainz 05 II",
             "rl_rank": 17
           },
           {
-            "team": "1. FC Kaiserslautern II",
+            "team": "SG Barockstadt Fulda-Lehnerz",
             "rl_rank": 18
           }
         ],
         "West": [
           {
-            "team": "VfB 03 Hilden",
+            "team": "Westfalia Rhynern",
             "rl_rank": 9
           },
           {
-            "team": "1. FC Bocholt",
+            "team": "VfB 03 Hilden",
             "rl_rank": 10
           },
           {
-            "team": "SC Paderborn 07 II",
+            "team": "1. FC Bocholt",
             "rl_rank": 11
           },
           {
@@ -1102,7 +1102,7 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-11-26T09:10:44.991516+00:00",
+      "generated_at": "2026-11-30T09:22:19.418570+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"

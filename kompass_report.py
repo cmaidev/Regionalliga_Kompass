@@ -1538,13 +1538,25 @@ def render_weekly_history(payload: Dict[str, Any]) -> str:
     leagues = "".join(f'<option value="{escape(table["name"])}">{escape(table["name"])}</option>' for table in snapshots[0]["tables"])
     team_rows = "".join(f'<tr><td>{escape(row["team"])}</td><td>{row["switch_count"]}</td>'
                         f'<td>{row["entries"]}</td><td>{row["exits"]}</td></tr>' for row in summary["teams"])
+    correction_rows = [
+        f'<li>{format_week_date(match["kickoff"])}: {escape(match["home"])} – {escape(match["away"])} '
+        f'(<a href="{escape(source["source_url"], quote=True)}" target="_blank" rel="noopener">{escape(source["league"])}</a>)</li>'
+        for source in payload.get("source_corrections", []) for match in source["matches"]
+    ]
+    corrections = (
+        '<details class="details-section" id="weekly-source-corrections"><summary>Korrigierte Quelltabellen '
+        f'({len(correction_rows)} abgesagte Spiele)</summary><div class="details-body">'
+        '<p>FuPa zählt diese abgesagten Spiele mit einem 0:0-Platzhalter in der Tabelle. '
+        'Im Wochenverlauf zählen sie weder als Spiel noch als Punkt. Andere Tabellenabweichungen werden nicht übernommen.</p>'
+        '<ul>' + "".join(correction_rows) + '</ul></div></details>'
+    ) if correction_rows else ""
     return (
         '<section id="weekly-history"><div class="section-heading"><div><p class="eyebrow">WOCHENVERGLEICH</p>'
         '<h2>Stabilität der Prognose</h2></div>'
         f'<span class="status-pill">Bis Sonntag, {format_week_date(dates[-1])}</span></div>'
         '<p class="section-intro">Verglichen werden rekonstruierte Tabellenstände abgeschlossener Sonntage, jeweils 23:59 Uhr in Berlin. '
         'Fehlende Wochen werden beim nächsten Lauf nachgeholt – auch wenn du erst unter der Woche startest.</p>'
-        + metrics + '<div class="card"><div class="section-heading"><div><h3>Staffelwechsel im Verlauf</h3>'
+        + metrics + corrections + '<div class="card"><div class="section-heading"><div><h3>Staffelwechsel im Verlauf</h3>'
         '<p>Ein Klick auf eine Woche öffnet ihren Stand.</p></div>'
         f'<span class="status-pill">{summary["switch_total"]} Wechsel insgesamt</span></div>'
         '<div class="weekly-chart" aria-label="Staffelwechsel pro Woche">' + "".join(chart) + '</div>'

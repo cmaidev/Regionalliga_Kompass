@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_season": "2026/27",
-  "retrieved_at": "2026-11-26T09:17:28.534471+00:00",
+  "retrieved_at": "2026-11-30T09:21:14.864637+00:00",
   "leagues": [
     {
       "name": "Nord",
@@ -1717,7 +1717,9 @@
           "away_goals": 1,
           "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "Nordost",
@@ -1736,9 +1738,9 @@
           "penalty_points": 0,
           "published": {
             "rank": 1,
-            "matches": 17,
-            "points": 40,
-            "ownGoals": 51,
+            "matches": 18,
+            "points": 43,
+            "ownGoals": 53,
             "againstGoals": 19
           }
         },
@@ -1760,10 +1762,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 3,
-            "matches": 17,
+            "matches": 18,
             "points": 34,
             "ownGoals": 26,
-            "againstGoals": 14
+            "againstGoals": 15
           }
         },
         {
@@ -1779,51 +1781,27 @@
           }
         },
         {
-          "team": "BFC Dynamo",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 5,
-            "matches": 17,
-            "points": 32,
-            "ownGoals": 25,
-            "againstGoals": 14
-          }
-        },
-        {
-          "team": "VSG Altglienicke",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 6,
-            "matches": 17,
-            "points": 30,
-            "ownGoals": 32,
-            "againstGoals": 23
-          }
-        },
-        {
           "team": "Greifswalder FC",
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 7,
-            "matches": 17,
-            "points": 29,
-            "ownGoals": 36,
+            "rank": 5,
+            "matches": 18,
+            "points": 32,
+            "ownGoals": 37,
             "againstGoals": 25
           }
         },
         {
-          "team": "FC Carl Zeiss Jena",
+          "team": "BFC Dynamo",
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 8,
-            "matches": 17,
-            "points": 27,
+            "rank": 6,
+            "matches": 18,
+            "points": 32,
             "ownGoals": 25,
-            "againstGoals": 17
+            "againstGoals": 16
           }
         },
         {
@@ -1831,11 +1809,35 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 7,
+            "matches": 18,
+            "points": 30,
+            "ownGoals": 38,
+            "againstGoals": 29
+          }
+        },
+        {
+          "team": "VSG Altglienicke",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 8,
+            "matches": 17,
+            "points": 30,
+            "ownGoals": 32,
+            "againstGoals": 23
+          }
+        },
+        {
+          "team": "FC Carl Zeiss Jena",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 9,
             "matches": 17,
             "points": 27,
-            "ownGoals": 35,
-            "againstGoals": 29
+            "ownGoals": 25,
+            "againstGoals": 17
           }
         },
         {
@@ -1844,10 +1846,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 10,
-            "matches": 17,
-            "points": 22,
-            "ownGoals": 35,
-            "againstGoals": 36
+            "matches": 18,
+            "points": 25,
+            "ownGoals": 37,
+            "againstGoals": 37
           }
         },
         {
@@ -1875,27 +1877,27 @@
           }
         },
         {
-          "team": "SV Babelsberg 03",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 13,
-            "matches": 17,
-            "points": 16,
-            "ownGoals": 17,
-            "againstGoals": 31
-          }
-        },
-        {
           "team": "BSG Chemie Leipzig",
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 13,
+            "matches": 18,
+            "points": 17,
+            "ownGoals": 20,
+            "againstGoals": 28
+          }
+        },
+        {
+          "team": "SV Babelsberg 03",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 14,
-            "matches": 17,
-            "points": 14,
+            "matches": 18,
+            "points": 16,
             "ownGoals": 18,
-            "againstGoals": 27
+            "againstGoals": 33
           }
         },
         {
@@ -1916,10 +1918,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 16,
-            "matches": 17,
+            "matches": 18,
             "points": 12,
-            "ownGoals": 27,
-            "againstGoals": 51
+            "ownGoals": 28,
+            "againstGoals": 53
           }
         },
         {
@@ -1940,10 +1942,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 18,
-            "matches": 17,
+            "matches": 18,
             "points": 8,
             "ownGoals": 18,
-            "againstGoals": 39
+            "againstGoals": 42
           }
         }
       ],
@@ -3324,8 +3326,55 @@
           "home_goals": 0,
           "away_goals": 1,
           "awarded": false
+        },
+        {
+          "id": 15019319,
+          "kickoff": "2026-11-27T19:00:00+01:00",
+          "home": "SV Babelsberg 03",
+          "away": "BSG Chemie Leipzig",
+          "home_goals": 1,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 15019322,
+          "kickoff": "2026-11-27T19:00:00+01:00",
+          "home": "BFC Dynamo",
+          "away": "FC Rot-Weiß Erfurt",
+          "home_goals": 0,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 15019316,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "1. FC Lokomotive Leipzig",
+          "away": "FSV 63 Luckenwalde",
+          "home_goals": 3,
+          "away_goals": 0,
+          "awarded": false
+        },
+        {
+          "id": 15019321,
+          "kickoff": "2026-11-28T16:00:00+01:00",
+          "home": "Hallescher FC",
+          "away": "Greifswalder FC",
+          "home_goals": 0,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 15019324,
+          "kickoff": "2026-11-29T14:00:00+01:00",
+          "home": "SV Tasmania Berlin",
+          "away": "1. FC Magdeburg II",
+          "home_goals": 1,
+          "away_goals": 2,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "West",
@@ -3344,10 +3393,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 1,
-            "matches": 17,
-            "points": 41,
-            "ownGoals": 37,
-            "againstGoals": 13
+            "matches": 18,
+            "points": 44,
+            "ownGoals": 41,
+            "againstGoals": 15
           }
         },
         {
@@ -3356,22 +3405,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 2,
-            "matches": 17,
-            "points": 38,
-            "ownGoals": 34,
-            "againstGoals": 16
-          }
-        },
-        {
-          "team": "Borussia Mönchengladbach II",
-          "level": 2,
-          "penalty_points": 0,
-          "published": {
-            "rank": 3,
-            "matches": 16,
-            "points": 32,
-            "ownGoals": 41,
-            "againstGoals": 18
+            "matches": 18,
+            "points": 41,
+            "ownGoals": 36,
+            "againstGoals": 17
           }
         },
         {
@@ -3379,11 +3416,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 3,
+            "matches": 18,
+            "points": 35,
+            "ownGoals": 43,
+            "againstGoals": 23
+          }
+        },
+        {
+          "team": "Borussia Mönchengladbach II",
+          "level": 2,
+          "penalty_points": 0,
+          "published": {
             "rank": 4,
-            "matches": 17,
+            "matches": 16,
             "points": 32,
             "ownGoals": 41,
-            "againstGoals": 22
+            "againstGoals": 18
           }
         },
         {
@@ -3399,15 +3448,15 @@
           }
         },
         {
-          "team": "Bonner SC",
-          "level": 1,
+          "team": "SC Paderborn 07 II",
+          "level": 2,
           "penalty_points": 0,
           "published": {
             "rank": 6,
-            "matches": 16,
+            "matches": 18,
             "points": 24,
-            "ownGoals": 31,
-            "againstGoals": 26
+            "ownGoals": 34,
+            "againstGoals": 31
           }
         },
         {
@@ -3423,15 +3472,27 @@
           }
         },
         {
-          "team": "Westfalia Rhynern",
+          "team": "Bonner SC",
           "level": 1,
           "penalty_points": 0,
           "published": {
             "rank": 8,
             "matches": 17,
-            "points": 23,
-            "ownGoals": 27,
+            "points": 24,
+            "ownGoals": 33,
             "againstGoals": 30
+          }
+        },
+        {
+          "team": "Westfalia Rhynern",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 9,
+            "matches": 18,
+            "points": 23,
+            "ownGoals": 28,
+            "againstGoals": 32
           }
         },
         {
@@ -3439,7 +3500,7 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 9,
+            "rank": 10,
             "matches": 17,
             "points": 23,
             "ownGoals": 22,
@@ -3451,23 +3512,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 10,
+            "rank": 11,
             "matches": 17,
             "points": 22,
             "ownGoals": 36,
             "againstGoals": 38
-          }
-        },
-        {
-          "team": "SC Paderborn 07 II",
-          "level": 2,
-          "penalty_points": 0,
-          "published": {
-            "rank": 11,
-            "matches": 17,
-            "points": 21,
-            "ownGoals": 29,
-            "againstGoals": 30
           }
         },
         {
@@ -3476,10 +3525,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 12,
-            "matches": 17,
+            "matches": 18,
             "points": 20,
-            "ownGoals": 30,
-            "againstGoals": 38
+            "ownGoals": 31,
+            "againstGoals": 43
           }
         },
         {
@@ -3488,10 +3537,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 13,
-            "matches": 17,
+            "matches": 18,
             "points": 19,
-            "ownGoals": 28,
-            "againstGoals": 38
+            "ownGoals": 29,
+            "againstGoals": 40
           }
         },
         {
@@ -4923,8 +4972,46 @@
           "home_goals": 0,
           "away_goals": 1,
           "awarded": false
+        },
+        {
+          "id": 15041394,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "Rot-Weiß Oberhausen",
+          "away": "Bonner SC",
+          "home_goals": 4,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 15041397,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "Sportfreunde Siegen",
+          "away": "Westfalia Rhynern",
+          "home_goals": 2,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 15041400,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "Borussia Dortmund II",
+          "away": "VfL Bochum II",
+          "home_goals": 2,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 15041395,
+          "kickoff": "2026-11-29T14:00:00+01:00",
+          "home": "SC Paderborn 07 II",
+          "away": "FC Schalke 04 II",
+          "home_goals": 5,
+          "away_goals": 1,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "Bayern",
@@ -4950,11 +5037,23 @@
           }
         },
         {
-          "team": "TSV Buchbach",
+          "team": "TSV 1860 München",
           "level": 1,
           "penalty_points": 0,
           "published": {
             "rank": 2,
+            "matches": 19,
+            "points": 37,
+            "ownGoals": 40,
+            "againstGoals": 24
+          }
+        },
+        {
+          "team": "TSV Buchbach",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 3,
             "matches": 19,
             "points": 35,
             "ownGoals": 38,
@@ -4962,15 +5061,15 @@
           }
         },
         {
-          "team": "TSV 1860 München",
-          "level": 1,
+          "team": "1. FC Nürnberg II",
+          "level": 2,
           "penalty_points": 0,
           "published": {
-            "rank": 3,
-            "matches": 18,
-            "points": 34,
-            "ownGoals": 36,
-            "againstGoals": 22
+            "rank": 4,
+            "matches": 20,
+            "points": 33,
+            "ownGoals": 39,
+            "againstGoals": 29
           }
         },
         {
@@ -4978,23 +5077,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 4,
-            "matches": 19,
-            "points": 30,
-            "ownGoals": 34,
-            "againstGoals": 21
-          }
-        },
-        {
-          "team": "1. FC Nürnberg II",
-          "level": 2,
-          "penalty_points": 0,
-          "published": {
             "rank": 5,
-            "matches": 19,
-            "points": 30,
-            "ownGoals": 36,
-            "againstGoals": 28
+            "matches": 20,
+            "points": 31,
+            "ownGoals": 35,
+            "againstGoals": 22
           }
         },
         {
@@ -5003,22 +5090,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 6,
-            "matches": 18,
-            "points": 29,
-            "ownGoals": 22,
-            "againstGoals": 16
-          }
-        },
-        {
-          "team": "SpVgg Bayreuth",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 7,
             "matches": 19,
-            "points": 28,
-            "ownGoals": 36,
-            "againstGoals": 28
+            "points": 29,
+            "ownGoals": 23,
+            "againstGoals": 19
           }
         },
         {
@@ -5026,22 +5101,22 @@
           "level": 2,
           "penalty_points": 0,
           "published": {
-            "rank": 8,
-            "matches": 19,
-            "points": 28,
-            "ownGoals": 30,
-            "againstGoals": 32
+            "rank": 7,
+            "matches": 20,
+            "points": 29,
+            "ownGoals": 31,
+            "againstGoals": 33
           }
         },
         {
-          "team": "VfB Eichstätt",
+          "team": "SpVgg Bayreuth",
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 9,
+            "rank": 8,
             "matches": 19,
-            "points": 25,
-            "ownGoals": 22,
+            "points": 28,
+            "ownGoals": 36,
             "againstGoals": 28
           }
         },
@@ -5050,11 +5125,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 10,
-            "matches": 19,
-            "points": 25,
-            "ownGoals": 22,
-            "againstGoals": 31
+            "rank": 9,
+            "matches": 20,
+            "points": 26,
+            "ownGoals": 23,
+            "againstGoals": 32
           }
         },
         {
@@ -5062,23 +5137,23 @@
           "level": 2,
           "penalty_points": 0,
           "published": {
-            "rank": 11,
-            "matches": 16,
-            "points": 24,
-            "ownGoals": 28,
-            "againstGoals": 22
+            "rank": 10,
+            "matches": 17,
+            "points": 25,
+            "ownGoals": 30,
+            "againstGoals": 24
           }
         },
         {
-          "team": "1. FC Schweinfurt 05",
+          "team": "VfB Eichstätt",
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 12,
+            "rank": 11,
             "matches": 19,
-            "points": 24,
-            "ownGoals": 24,
-            "againstGoals": 32
+            "points": 25,
+            "ownGoals": 22,
+            "againstGoals": 28
           }
         },
         {
@@ -5086,11 +5161,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 12,
+            "matches": 20,
+            "points": 24,
+            "ownGoals": 40,
+            "againstGoals": 36
+          }
+        },
+        {
+          "team": "1. FC Schweinfurt 05",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 13,
-            "matches": 19,
-            "points": 23,
-            "ownGoals": 38,
-            "againstGoals": 34
+            "matches": 20,
+            "points": 24,
+            "ownGoals": 26,
+            "againstGoals": 36
           }
         },
         {
@@ -5159,10 +5246,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 19,
-            "matches": 19,
-            "points": 13,
-            "ownGoals": 23,
-            "againstGoals": 41
+            "matches": 20,
+            "points": 14,
+            "ownGoals": 24,
+            "againstGoals": 42
           }
         }
       ],
@@ -6750,8 +6837,55 @@
           "home_goals": 4,
           "away_goals": 2,
           "awarded": false
+        },
+        {
+          "id": 15021468,
+          "kickoff": "2026-11-27T19:00:00+01:00",
+          "home": "TSV 1860 München",
+          "away": "1. FC Schweinfurt 05",
+          "home_goals": 4,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 15021461,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "TSV Schwaben Augsburg",
+          "away": "FV Illertissen",
+          "home_goals": 1,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 15021462,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "TSV Landsberg",
+          "away": "FC Augsburg II",
+          "home_goals": 1,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 15021464,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "SpVgg Unterhaching",
+          "away": "1. FC Nürnberg II",
+          "home_goals": 1,
+          "away_goals": 3,
+          "awarded": false
+        },
+        {
+          "id": 15021460,
+          "kickoff": "2026-11-29T14:00:00+01:00",
+          "home": "FC Bayern München II",
+          "away": "Wacker Burghausen",
+          "home_goals": 2,
+          "away_goals": 2,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "Südwest",
@@ -6765,27 +6899,27 @@
       "second_sort": "goal_diff",
       "teams": [
         {
-          "team": "SGV Heilbronn-Freiberg",
+          "team": "VfR Mannheim",
           "level": 1,
           "penalty_points": 0,
           "published": {
             "rank": 1,
             "matches": 17,
-            "points": 35,
-            "ownGoals": 43,
-            "againstGoals": 16
+            "points": 38,
+            "ownGoals": 28,
+            "againstGoals": 11
           }
         },
         {
-          "team": "VfR Mannheim",
+          "team": "SGV Heilbronn-Freiberg",
           "level": 1,
           "penalty_points": 0,
           "published": {
             "rank": 2,
-            "matches": 16,
+            "matches": 18,
             "points": 35,
-            "ownGoals": 27,
-            "againstGoals": 11
+            "ownGoals": 43,
+            "againstGoals": 17
           }
         },
         {
@@ -6794,9 +6928,9 @@
           "penalty_points": 0,
           "published": {
             "rank": 3,
-            "matches": 17,
-            "points": 31,
-            "ownGoals": 28,
+            "matches": 18,
+            "points": 34,
+            "ownGoals": 32,
             "againstGoals": 18
           }
         },
@@ -6806,22 +6940,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 4,
-            "matches": 17,
-            "points": 30,
-            "ownGoals": 28,
-            "againstGoals": 21
-          }
-        },
-        {
-          "team": "SV Eintracht Trier",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 5,
-            "matches": 17,
-            "points": 30,
-            "ownGoals": 22,
-            "againstGoals": 21
+            "matches": 18,
+            "points": 33,
+            "ownGoals": 30,
+            "againstGoals": 22
           }
         },
         {
@@ -6829,11 +6951,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 6,
-            "matches": 17,
-            "points": 28,
-            "ownGoals": 30,
-            "againstGoals": 22
+            "rank": 5,
+            "matches": 18,
+            "points": 31,
+            "ownGoals": 33,
+            "againstGoals": 24
           }
         },
         {
@@ -6841,11 +6963,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 6,
+            "matches": 18,
+            "points": 30,
+            "ownGoals": 29,
+            "againstGoals": 19
+          }
+        },
+        {
+          "team": "SV Eintracht Trier",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 7,
             "matches": 17,
-            "points": 27,
-            "ownGoals": 25,
-            "againstGoals": 19
+            "points": 30,
+            "ownGoals": 22,
+            "againstGoals": 21
           }
         },
         {
@@ -6866,10 +7000,22 @@
           "penalty_points": 0,
           "published": {
             "rank": 9,
-            "matches": 17,
+            "matches": 18,
             "points": 21,
             "ownGoals": 26,
-            "againstGoals": 25
+            "againstGoals": 29
+          }
+        },
+        {
+          "team": "Eintracht Frankfurt II",
+          "level": 2,
+          "penalty_points": 0,
+          "published": {
+            "rank": 10,
+            "matches": 17,
+            "points": 20,
+            "ownGoals": 24,
+            "againstGoals": 26
           }
         },
         {
@@ -6877,11 +7023,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 10,
-            "matches": 17,
+            "rank": 11,
+            "matches": 18,
             "points": 20,
             "ownGoals": 26,
-            "againstGoals": 29
+            "againstGoals": 30
           }
         },
         {
@@ -6889,11 +7035,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 11,
-            "matches": 17,
+            "rank": 12,
+            "matches": 18,
             "points": 20,
-            "ownGoals": 23,
-            "againstGoals": 26
+            "ownGoals": 25,
+            "againstGoals": 29
           }
         },
         {
@@ -6901,7 +7047,7 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 12,
+            "rank": 13,
             "matches": 16,
             "points": 20,
             "ownGoals": 23,
@@ -6913,23 +7059,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 13,
-            "matches": 17,
-            "points": 18,
-            "ownGoals": 26,
-            "againstGoals": 38
-          }
-        },
-        {
-          "team": "Eintracht Frankfurt II",
-          "level": 2,
-          "penalty_points": 0,
-          "published": {
             "rank": 14,
-            "matches": 16,
-            "points": 17,
-            "ownGoals": 20,
-            "againstGoals": 25
+            "matches": 18,
+            "points": 18,
+            "ownGoals": 27,
+            "againstGoals": 42
           }
         },
         {
@@ -6938,34 +7072,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 15,
-            "matches": 17,
+            "matches": 18,
             "points": 15,
-            "ownGoals": 20,
-            "againstGoals": 26
-          }
-        },
-        {
-          "team": "1. FSV Mainz 05 II",
-          "level": 2,
-          "penalty_points": 0,
-          "published": {
-            "rank": 16,
-            "matches": 16,
-            "points": 14,
-            "ownGoals": 16,
-            "againstGoals": 32
-          }
-        },
-        {
-          "team": "SG Barockstadt Fulda-Lehnerz",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 17,
-            "matches": 17,
-            "points": 13,
-            "ownGoals": 19,
-            "againstGoals": 32
+            "ownGoals": 21,
+            "againstGoals": 28
           }
         },
         {
@@ -6973,11 +7083,35 @@
           "level": 2,
           "penalty_points": 0,
           "published": {
+            "rank": 16,
+            "matches": 18,
+            "points": 15,
+            "ownGoals": 17,
+            "againstGoals": 35
+          }
+        },
+        {
+          "team": "1. FSV Mainz 05 II",
+          "level": 2,
+          "penalty_points": 0,
+          "published": {
+            "rank": 17,
+            "matches": 17,
+            "points": 14,
+            "ownGoals": 16,
+            "againstGoals": 36
+          }
+        },
+        {
+          "team": "SG Barockstadt Fulda-Lehnerz",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 18,
             "matches": 17,
-            "points": 12,
-            "ownGoals": 16,
-            "againstGoals": 35
+            "points": 13,
+            "ownGoals": 19,
+            "againstGoals": 32
           }
         }
       ],
@@ -8340,8 +8474,73 @@
           "home_goals": 1,
           "away_goals": 2,
           "awarded": false
+        },
+        {
+          "id": 15043543,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "SGV Heilbronn-Freiberg",
+          "away": "1. FC Kaiserslautern II",
+          "home_goals": 0,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 15043547,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "SC Freiburg II",
+          "away": "VfR Aalen",
+          "home_goals": 0,
+          "away_goals": 4,
+          "awarded": false
+        },
+        {
+          "id": 15043548,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "FC-Astoria Walldorf",
+          "away": "Kickers Offenbach",
+          "home_goals": 2,
+          "away_goals": 3,
+          "awarded": false
+        },
+        {
+          "id": 15043549,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "Eintracht Frankfurt II",
+          "away": "KSV Hessen Kassel",
+          "home_goals": 4,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 15043542,
+          "kickoff": "2026-11-29T14:00:00+01:00",
+          "home": "SSV Ulm 1846",
+          "away": "Stuttgarter Kickers",
+          "home_goals": 1,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 15043545,
+          "kickoff": "2026-11-29T14:00:00+01:00",
+          "home": "1. FSV Mainz 05 II",
+          "away": "FC 08 Homburg",
+          "home_goals": 0,
+          "away_goals": 4,
+          "awarded": false
+        },
+        {
+          "id": 15043550,
+          "kickoff": "2026-11-29T14:00:00+01:00",
+          "home": "VfR Mannheim",
+          "away": "FSV Frankfurt",
+          "home_goals": 1,
+          "away_goals": 0,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "3. Liga",
@@ -8360,10 +8559,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 1,
-            "matches": 14,
-            "points": 32,
-            "ownGoals": 42,
-            "againstGoals": 19
+            "matches": 15,
+            "points": 35,
+            "ownGoals": 46,
+            "againstGoals": 20
           }
         },
         {
@@ -8372,10 +8571,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 2,
-            "matches": 14,
-            "points": 32,
-            "ownGoals": 35,
-            "againstGoals": 18
+            "matches": 15,
+            "points": 35,
+            "ownGoals": 37,
+            "againstGoals": 19
           }
         },
         {
@@ -8384,22 +8583,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 3,
-            "matches": 14,
-            "points": 30,
-            "ownGoals": 24,
+            "matches": 15,
+            "points": 33,
+            "ownGoals": 26,
             "againstGoals": 13
-          }
-        },
-        {
-          "team": "1. FC Saarbrücken",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 4,
-            "matches": 14,
-            "points": 23,
-            "ownGoals": 33,
-            "againstGoals": 27
           }
         },
         {
@@ -8407,23 +8594,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 5,
-            "matches": 14,
-            "points": 23,
-            "ownGoals": 22,
+            "rank": 4,
+            "matches": 15,
+            "points": 26,
+            "ownGoals": 23,
             "againstGoals": 19
           }
         },
         {
-          "team": "TSG 1899 Hoffenheim II",
-          "level": 2,
+          "team": "1. FC Saarbrücken",
+          "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 6,
-            "matches": 14,
-            "points": 22,
-            "ownGoals": 26,
-            "againstGoals": 20
+            "rank": 5,
+            "matches": 15,
+            "points": 23,
+            "ownGoals": 33,
+            "againstGoals": 28
           }
         },
         {
@@ -8431,11 +8618,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 7,
-            "matches": 14,
-            "points": 21,
-            "ownGoals": 27,
-            "againstGoals": 19
+            "rank": 6,
+            "matches": 15,
+            "points": 22,
+            "ownGoals": 28,
+            "againstGoals": 20
           }
         },
         {
@@ -8443,47 +8630,23 @@
           "level": 2,
           "penalty_points": 0,
           "published": {
-            "rank": 8,
-            "matches": 14,
-            "points": 21,
-            "ownGoals": 27,
-            "againstGoals": 23
-          }
-        },
-        {
-          "team": "FC Ingolstadt 04",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 9,
-            "matches": 14,
-            "points": 21,
-            "ownGoals": 19,
+            "rank": 7,
+            "matches": 15,
+            "points": 22,
+            "ownGoals": 28,
             "againstGoals": 24
           }
         },
         {
-          "team": "SV Waldhof Mannheim",
-          "level": 1,
+          "team": "TSG 1899 Hoffenheim II",
+          "level": 2,
           "penalty_points": 0,
           "published": {
-            "rank": 10,
-            "matches": 14,
-            "points": 19,
-            "ownGoals": 23,
-            "againstGoals": 23
-          }
-        },
-        {
-          "team": "Fortuna Düsseldorf",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 11,
-            "matches": 14,
-            "points": 19,
-            "ownGoals": 17,
-            "againstGoals": 18
+            "rank": 8,
+            "matches": 15,
+            "points": 22,
+            "ownGoals": 26,
+            "againstGoals": 22
           }
         },
         {
@@ -8491,10 +8654,34 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 12,
-            "matches": 14,
-            "points": 19,
-            "ownGoals": 22,
+            "rank": 9,
+            "matches": 15,
+            "points": 22,
+            "ownGoals": 24,
+            "againstGoals": 24
+          }
+        },
+        {
+          "team": "FC Ingolstadt 04",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 10,
+            "matches": 15,
+            "points": 22,
+            "ownGoals": 20,
+            "againstGoals": 25
+          }
+        },
+        {
+          "team": "SV Waldhof Mannheim",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 11,
+            "matches": 15,
+            "points": 20,
+            "ownGoals": 24,
             "againstGoals": 24
           }
         },
@@ -8503,11 +8690,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 12,
+            "matches": 15,
+            "points": 19,
+            "ownGoals": 20,
+            "againstGoals": 21
+          }
+        },
+        {
+          "team": "Fortuna Düsseldorf",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 13,
-            "matches": 14,
-            "points": 18,
+            "matches": 15,
+            "points": 19,
             "ownGoals": 19,
-            "againstGoals": 20
+            "againstGoals": 21
           }
         },
         {
@@ -8516,22 +8715,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 14,
-            "matches": 14,
-            "points": 16,
-            "ownGoals": 25,
-            "againstGoals": 24
-          }
-        },
-        {
-          "team": "SC Preußen Münster",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 15,
-            "matches": 14,
-            "points": 15,
-            "ownGoals": 21,
-            "againstGoals": 29
+            "matches": 15,
+            "points": 17,
+            "ownGoals": 26,
+            "againstGoals": 25
           }
         },
         {
@@ -8539,11 +8726,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 15,
+            "matches": 15,
+            "points": 17,
+            "ownGoals": 21,
+            "againstGoals": 29
+          }
+        },
+        {
+          "team": "SC Preußen Münster",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 16,
-            "matches": 14,
-            "points": 14,
-            "ownGoals": 18,
-            "againstGoals": 27
+            "matches": 15,
+            "points": 16,
+            "ownGoals": 21,
+            "againstGoals": 29
           }
         },
         {
@@ -8552,10 +8751,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 17,
-            "matches": 14,
+            "matches": 15,
             "points": 13,
-            "ownGoals": 12,
-            "againstGoals": 17
+            "ownGoals": 13,
+            "againstGoals": 21
           }
         },
         {
@@ -8564,8 +8763,8 @@
           "penalty_points": 0,
           "published": {
             "rank": 18,
-            "matches": 14,
-            "points": 12,
+            "matches": 15,
+            "points": 13,
             "ownGoals": 17,
             "againstGoals": 30
           }
@@ -8576,10 +8775,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 19,
-            "matches": 14,
+            "matches": 15,
             "points": 12,
-            "ownGoals": 14,
-            "againstGoals": 32
+            "ownGoals": 15,
+            "againstGoals": 34
           }
         },
         {
@@ -8588,10 +8787,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 20,
-            "matches": 14,
+            "matches": 15,
             "points": 10,
             "ownGoals": 18,
-            "againstGoals": 35
+            "againstGoals": 37
           }
         }
       ],
@@ -9855,8 +10054,100 @@
           "home_goals": 2,
           "away_goals": 0,
           "awarded": false
+        },
+        {
+          "id": 15017374,
+          "kickoff": "2026-11-27T19:00:00+01:00",
+          "home": "F.C. Hansa Rostock",
+          "away": "TSV Havelse",
+          "home_goals": 2,
+          "away_goals": 0,
+          "awarded": false
+        },
+        {
+          "id": 15017371,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "Würzburger Kickers",
+          "away": "Fortuna Düsseldorf",
+          "home_goals": 3,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 15017372,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "SC Preußen Münster",
+          "away": "SC Verl",
+          "home_goals": 0,
+          "away_goals": 0,
+          "awarded": false
+        },
+        {
+          "id": 15017373,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "Rot-Weiss Essen",
+          "away": "TSG 1899 Hoffenheim II",
+          "home_goals": 2,
+          "away_goals": 0,
+          "awarded": false
+        },
+        {
+          "id": 15017376,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "SV Waldhof Mannheim",
+          "away": "VfB Stuttgart II",
+          "home_goals": 1,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 15017379,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "1. FC Saarbrücken",
+          "away": "Alemannia Aachen",
+          "home_goals": 0,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 15017380,
+          "kickoff": "2026-11-28T16:30:00+01:00",
+          "home": "SG Sonnenhof Großaspach",
+          "away": "MSV Duisburg",
+          "home_goals": 1,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 15017377,
+          "kickoff": "2026-11-29T13:30:00+01:00",
+          "home": "Viktoria Köln",
+          "away": "SC Fortuna Köln",
+          "home_goals": 4,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 15017375,
+          "kickoff": "2026-11-29T16:30:00+01:00",
+          "home": "SV Wehen Wiesbaden",
+          "away": "SV Meppen",
+          "home_goals": 1,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 15017378,
+          "kickoff": "2026-11-29T19:30:00+01:00",
+          "home": "FC Ingolstadt 04",
+          "away": "SSV Jahn Regensburg",
+          "home_goals": 1,
+          "away_goals": 1,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "Niedersachsen",
@@ -9894,11 +10185,23 @@
           }
         },
         {
+          "team": "BSV Rehden",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 3,
+            "matches": 15,
+            "points": 30,
+            "ownGoals": 30,
+            "againstGoals": 22
+          }
+        },
+        {
           "team": "Eintracht Braunschweig II",
           "level": 2,
           "penalty_points": 0,
           "published": {
-            "rank": 3,
+            "rank": 4,
             "matches": 15,
             "points": 29,
             "ownGoals": 42,
@@ -9910,23 +10213,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 4,
+            "rank": 5,
             "matches": 15,
             "points": 28,
             "ownGoals": 33,
             "againstGoals": 20
-          }
-        },
-        {
-          "team": "BSV Rehden",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 5,
-            "matches": 14,
-            "points": 27,
-            "ownGoals": 29,
-            "againstGoals": 22
           }
         },
         {
@@ -9966,27 +10257,27 @@
           }
         },
         {
-          "team": "SV Vorwärts Nordhorn",
+          "team": "FC Verden 04",
           "level": 1,
           "penalty_points": 0,
           "published": {
             "rank": 9,
             "matches": 16,
-            "points": 19,
-            "ownGoals": 24,
-            "againstGoals": 35
+            "points": 20,
+            "ownGoals": 27,
+            "againstGoals": 21
           }
         },
         {
-          "team": "FC Verden 04",
+          "team": "SV Vorwärts Nordhorn",
           "level": 1,
           "penalty_points": 0,
           "published": {
             "rank": 10,
-            "matches": 15,
-            "points": 17,
-            "ownGoals": 23,
-            "againstGoals": 21
+            "matches": 16,
+            "points": 19,
+            "ownGoals": 24,
+            "againstGoals": 35
           }
         },
         {
@@ -10031,10 +10322,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 14,
-            "matches": 15,
+            "matches": 16,
             "points": 12,
             "ownGoals": 18,
-            "againstGoals": 31
+            "againstGoals": 32
           }
         },
         {
@@ -10043,10 +10334,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 15,
-            "matches": 15,
+            "matches": 16,
             "points": 9,
             "ownGoals": 17,
-            "againstGoals": 42
+            "againstGoals": 46
           }
         },
         {
@@ -11142,8 +11433,28 @@
           "home_goals": 5,
           "away_goals": 3,
           "awarded": false
+        },
+        {
+          "id": 15059531,
+          "kickoff": "2026-11-29T14:00:00+01:00",
+          "home": "1. FC Germania Egestorf/Langreder",
+          "away": "BSV Rehden",
+          "home_goals": 0,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 15059535,
+          "kickoff": "2026-11-29T15:00:00+01:00",
+          "home": "SC Hemmingen-Westerfeld",
+          "away": "FC Verden 04",
+          "home_goals": 0,
+          "away_goals": 4,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "Schleswig-Holstein",
@@ -11162,9 +11473,9 @@
           "penalty_points": 0,
           "published": {
             "rank": 1,
-            "matches": 17,
-            "points": 41,
-            "ownGoals": 69,
+            "matches": 18,
+            "points": 44,
+            "ownGoals": 71,
             "againstGoals": 26
           }
         },
@@ -11186,8 +11497,8 @@
           "penalty_points": 0,
           "published": {
             "rank": 3,
-            "matches": 17,
-            "points": 34,
+            "matches": 18,
+            "points": 35,
             "ownGoals": 41,
             "againstGoals": 31
           }
@@ -11198,8 +11509,8 @@
           "penalty_points": 0,
           "published": {
             "rank": 4,
-            "matches": 18,
-            "points": 30,
+            "matches": 19,
+            "points": 31,
             "ownGoals": 38,
             "againstGoals": 36
           }
@@ -11210,10 +11521,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 5,
-            "matches": 18,
+            "matches": 19,
             "points": 28,
             "ownGoals": 44,
-            "againstGoals": 28
+            "againstGoals": 30
           }
         },
         {
@@ -11222,10 +11533,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 6,
-            "matches": 18,
+            "matches": 19,
             "points": 28,
-            "ownGoals": 45,
-            "againstGoals": 36
+            "ownGoals": 46,
+            "againstGoals": 40
           }
         },
         {
@@ -11241,11 +11552,23 @@
           }
         },
         {
-          "team": "Polizei SV Union Neumünster",
+          "team": "SC Rapid Lübeck",
           "level": 1,
           "penalty_points": 0,
           "published": {
             "rank": 8,
+            "matches": 19,
+            "points": 24,
+            "ownGoals": 37,
+            "againstGoals": 60
+          }
+        },
+        {
+          "team": "Polizei SV Union Neumünster",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 9,
             "matches": 17,
             "points": 23,
             "ownGoals": 42,
@@ -11257,7 +11580,7 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 9,
+            "rank": 10,
             "matches": 16,
             "points": 23,
             "ownGoals": 34,
@@ -11265,15 +11588,15 @@
           }
         },
         {
-          "team": "SC Rapid Lübeck",
-          "level": 1,
+          "team": "1. FC Phönix Lübeck II",
+          "level": 2,
           "penalty_points": 0,
           "published": {
-            "rank": 10,
-            "matches": 18,
-            "points": 23,
-            "ownGoals": 37,
-            "againstGoals": 60
+            "rank": 11,
+            "matches": 19,
+            "points": 21,
+            "ownGoals": 38,
+            "againstGoals": 52
           }
         },
         {
@@ -11281,7 +11604,7 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 11,
+            "rank": 12,
             "matches": 18,
             "points": 21,
             "ownGoals": 30,
@@ -11289,15 +11612,15 @@
           }
         },
         {
-          "team": "1. FC Phönix Lübeck II",
-          "level": 2,
+          "team": "TSV Nordmark Satrup",
+          "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 12,
+            "rank": 13,
             "matches": 18,
-            "points": 18,
-            "ownGoals": 35,
-            "againstGoals": 50
+            "points": 17,
+            "ownGoals": 23,
+            "againstGoals": 36
           }
         },
         {
@@ -11305,11 +11628,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 13,
-            "matches": 18,
+            "rank": 14,
+            "matches": 19,
             "points": 15,
-            "ownGoals": 29,
-            "againstGoals": 54
+            "ownGoals": 31,
+            "againstGoals": 57
           }
         },
         {
@@ -11317,23 +11640,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 14,
+            "rank": 15,
             "matches": 17,
             "points": 14,
             "ownGoals": 30,
             "againstGoals": 46
-          }
-        },
-        {
-          "team": "TSV Nordmark Satrup",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 15,
-            "matches": 17,
-            "points": 14,
-            "ownGoals": 19,
-            "againstGoals": 35
           }
         },
         {
@@ -11342,8 +11653,8 @@
           "penalty_points": 0,
           "published": {
             "rank": 16,
-            "matches": 18,
-            "points": 11,
+            "matches": 19,
+            "points": 12,
             "ownGoals": 23,
             "againstGoals": 50
           }
@@ -12609,6 +12920,89 @@
           "home_goals": 3,
           "away_goals": 3,
           "awarded": false
+        },
+        {
+          "id": 14987119,
+          "kickoff": "2026-11-28T13:00:00+01:00",
+          "home": "Oldenburger SV 1865",
+          "away": "TSV Nordmark Satrup",
+          "home_goals": 1,
+          "away_goals": 4,
+          "awarded": false
+        },
+        {
+          "id": 14987121,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "FC Kilia Kiel",
+          "away": "TSB Flensburg",
+          "home_goals": 2,
+          "away_goals": 0,
+          "awarded": false
+        },
+        {
+          "id": 14987116,
+          "kickoff": "2026-11-28T14:30:00+01:00",
+          "home": "1. FC Phönix Lübeck II",
+          "away": "Kaltenkirchener Turnerschaft",
+          "home_goals": 3,
+          "away_goals": 2,
+          "awarded": false
+        }
+      ],
+      "cancelled_matches": [
+        {
+          "id": 14987118,
+          "kickoff": "2026-11-28T15:30:00+01:00",
+          "home": "VfB Lübeck II",
+          "away": "SC Rapid Lübeck",
+          "home_goals": 0,
+          "away_goals": 0,
+          "awarded": false,
+          "slug": "vfb-luebeck-m2-sc-rapid-luebeck-m1-261128",
+          "flags": [
+            "cancelled"
+          ]
+        },
+        {
+          "id": 14987115,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "Heider SV",
+          "away": "VfR Neumünster",
+          "home_goals": 0,
+          "away_goals": 0,
+          "awarded": false,
+          "slug": "heider-sv-m1-vfr-neumuenster-m1-261128",
+          "flags": [
+            "cancelled"
+          ]
+        }
+      ],
+      "table_corrections": [
+        {
+          "id": 14987118,
+          "kickoff": "2026-11-28T15:30:00+01:00",
+          "home": "VfB Lübeck II",
+          "away": "SC Rapid Lübeck",
+          "home_goals": 0,
+          "away_goals": 0,
+          "awarded": false,
+          "slug": "vfb-luebeck-m2-sc-rapid-luebeck-m1-261128",
+          "flags": [
+            "cancelled"
+          ]
+        },
+        {
+          "id": 14987115,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "Heider SV",
+          "away": "VfR Neumünster",
+          "home_goals": 0,
+          "away_goals": 0,
+          "awarded": false,
+          "slug": "heider-sv-m1-vfr-neumuenster-m1-261128",
+          "flags": [
+            "cancelled"
+          ]
         }
       ]
     },
@@ -12629,34 +13023,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 1,
-            "matches": 17,
+            "matches": 18,
             "points": 41,
-            "ownGoals": 48,
-            "againstGoals": 27
-          }
-        },
-        {
-          "team": "SC Victoria",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 2,
-            "matches": 17,
-            "points": 33,
-            "ownGoals": 41,
-            "againstGoals": 26
-          }
-        },
-        {
-          "team": "TuS Dassendorf",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 3,
-            "matches": 15,
-            "points": 32,
-            "ownGoals": 41,
-            "againstGoals": 19
+            "ownGoals": 49,
+            "againstGoals": 30
           }
         },
         {
@@ -12664,11 +13034,35 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 2,
+            "matches": 18,
+            "points": 35,
+            "ownGoals": 48,
+            "againstGoals": 26
+          }
+        },
+        {
+          "team": "SC Victoria",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 3,
+            "matches": 18,
+            "points": 33,
+            "ownGoals": 42,
+            "againstGoals": 30
+          }
+        },
+        {
+          "team": "TuS Dassendorf",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 4,
-            "matches": 17,
+            "matches": 16,
             "points": 32,
-            "ownGoals": 45,
-            "againstGoals": 25
+            "ownGoals": 42,
+            "againstGoals": 22
           }
         },
         {
@@ -12677,22 +13071,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 5,
-            "matches": 17,
+            "matches": 18,
             "points": 32,
-            "ownGoals": 44,
-            "againstGoals": 38
-          }
-        },
-        {
-          "team": "Altona 93",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 6,
-            "matches": 16,
-            "points": 28,
-            "ownGoals": 40,
-            "againstGoals": 34
+            "ownGoals": 46,
+            "againstGoals": 43
           }
         },
         {
@@ -12700,11 +13082,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 6,
+            "matches": 18,
+            "points": 31,
+            "ownGoals": 45,
+            "againstGoals": 36
+          }
+        },
+        {
+          "team": "Altona 93",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 7,
             "matches": 17,
-            "points": 28,
-            "ownGoals": 40,
-            "againstGoals": 36
+            "points": 31,
+            "ownGoals": 42,
+            "againstGoals": 35
           }
         },
         {
@@ -12713,10 +13107,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 8,
-            "matches": 16,
-            "points": 26,
-            "ownGoals": 37,
-            "againstGoals": 29
+            "matches": 17,
+            "points": 29,
+            "ownGoals": 41,
+            "againstGoals": 30
           }
         },
         {
@@ -12725,10 +13119,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 9,
-            "matches": 17,
-            "points": 24,
-            "ownGoals": 28,
-            "againstGoals": 31
+            "matches": 18,
+            "points": 27,
+            "ownGoals": 31,
+            "againstGoals": 32
           }
         },
         {
@@ -12737,10 +13131,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 10,
-            "matches": 15,
-            "points": 23,
-            "ownGoals": 40,
-            "againstGoals": 35
+            "matches": 16,
+            "points": 26,
+            "ownGoals": 43,
+            "againstGoals": 36
           }
         },
         {
@@ -12749,22 +13143,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 11,
-            "matches": 15,
-            "points": 21,
-            "ownGoals": 29,
-            "againstGoals": 23
-          }
-        },
-        {
-          "team": "FC Teutonia 05 Ottensen",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 12,
             "matches": 16,
-            "points": 19,
-            "ownGoals": 32,
-            "againstGoals": 40
+            "points": 21,
+            "ownGoals": 30,
+            "againstGoals": 25
           }
         },
         {
@@ -12772,23 +13154,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 13,
-            "matches": 17,
-            "points": 18,
-            "ownGoals": 23,
-            "againstGoals": 31
+            "rank": 12,
+            "matches": 18,
+            "points": 21,
+            "ownGoals": 28,
+            "againstGoals": 33
           }
         },
         {
-          "team": "TSV Buchholz 08",
+          "team": "FC Teutonia 05 Ottensen",
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 14,
-            "matches": 16,
-            "points": 16,
-            "ownGoals": 38,
-            "againstGoals": 57
+            "rank": 13,
+            "matches": 17,
+            "points": 19,
+            "ownGoals": 33,
+            "againstGoals": 43
           }
         },
         {
@@ -12796,23 +13178,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 15,
-            "matches": 17,
-            "points": 14,
-            "ownGoals": 28,
-            "againstGoals": 50
+            "rank": 14,
+            "matches": 18,
+            "points": 17,
+            "ownGoals": 31,
+            "againstGoals": 51
           }
         },
         {
-          "team": "FK Nikola Tesla",
+          "team": "TSV Buchholz 08",
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 16,
-            "matches": 16,
-            "points": 11,
-            "ownGoals": 26,
-            "againstGoals": 34
+            "rank": 15,
+            "matches": 17,
+            "points": 16,
+            "ownGoals": 39,
+            "againstGoals": 60
           }
         },
         {
@@ -12820,11 +13202,23 @@
           "level": 2,
           "penalty_points": 0,
           "published": {
+            "rank": 16,
+            "matches": 18,
+            "points": 13,
+            "ownGoals": 30,
+            "againstGoals": 54
+          }
+        },
+        {
+          "team": "FK Nikola Tesla",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 17,
             "matches": 17,
-            "points": 10,
+            "points": 11,
             "ownGoals": 26,
-            "againstGoals": 53
+            "againstGoals": 39
           }
         },
         {
@@ -12833,10 +13227,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 18,
-            "matches": 16,
+            "matches": 17,
             "points": 8,
-            "ownGoals": 19,
-            "againstGoals": 37
+            "ownGoals": 20,
+            "againstGoals": 41
           }
         }
       ],
@@ -14163,8 +14557,91 @@
           "home_goals": 1,
           "away_goals": 3,
           "awarded": false
+        },
+        {
+          "id": 14918068,
+          "kickoff": "2026-11-27T19:00:00+01:00",
+          "home": "Concordia Hamburg",
+          "away": "FC Teutonia 05 Ottensen",
+          "home_goals": 3,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 14918061,
+          "kickoff": "2026-11-27T19:30:00+01:00",
+          "home": "ETSV Hamburg",
+          "away": "TuS Dassendorf",
+          "home_goals": 3,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 14918064,
+          "kickoff": "2026-11-27T19:30:00+01:00",
+          "home": "TuRa Harksheide",
+          "away": "TBS Pinneberg",
+          "home_goals": 1,
+          "away_goals": 4,
+          "awarded": false
+        },
+        {
+          "id": 14918065,
+          "kickoff": "2026-11-27T20:00:00+01:00",
+          "home": "Eintracht Norderstedt II",
+          "away": "SC Victoria",
+          "home_goals": 4,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 14918063,
+          "kickoff": "2026-11-28T15:30:00+01:00",
+          "home": "Altona 93",
+          "away": "FC Süderelbe",
+          "home_goals": 2,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 14918067,
+          "kickoff": "2026-11-29T10:45:00+01:00",
+          "home": "USC Paloma",
+          "away": "HT 16",
+          "home_goals": 1,
+          "away_goals": 3,
+          "awarded": false
+        },
+        {
+          "id": 14918060,
+          "kickoff": "2026-11-29T14:00:00+01:00",
+          "home": "Niendorfer TSV",
+          "away": "HEBC Hamburg",
+          "home_goals": 2,
+          "away_goals": 5,
+          "awarded": false
+        },
+        {
+          "id": 14918066,
+          "kickoff": "2026-11-29T14:30:00+01:00",
+          "home": "FK Nikola Tesla",
+          "away": "SC Vorwärts/Wacker Billstedt",
+          "home_goals": 0,
+          "away_goals": 5,
+          "awarded": false
+        },
+        {
+          "id": 14918062,
+          "kickoff": "2026-11-29T16:00:00+01:00",
+          "home": "TSV Buchholz 08",
+          "away": "TSV Sasel",
+          "home_goals": 1,
+          "away_goals": 3,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "Bremen",
@@ -15451,7 +15928,9 @@
           "away_goals": 1,
           "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "Westfalen",
@@ -15470,10 +15949,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 1,
-            "matches": 14,
-            "points": 32,
-            "ownGoals": 36,
-            "againstGoals": 17
+            "matches": 15,
+            "points": 35,
+            "ownGoals": 41,
+            "againstGoals": 19
           }
         },
         {
@@ -15530,10 +16009,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 6,
-            "matches": 14,
+            "matches": 15,
             "points": 22,
             "ownGoals": 23,
-            "againstGoals": 19
+            "againstGoals": 22
           }
         },
         {
@@ -15602,10 +16081,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 12,
-            "matches": 14,
-            "points": 17,
-            "ownGoals": 26,
-            "againstGoals": 24
+            "matches": 15,
+            "points": 18,
+            "ownGoals": 29,
+            "againstGoals": 27
           }
         },
         {
@@ -15614,10 +16093,22 @@
           "penalty_points": 0,
           "published": {
             "rank": 13,
-            "matches": 14,
+            "matches": 15,
+            "points": 17,
+            "ownGoals": 18,
+            "againstGoals": 29
+          }
+        },
+        {
+          "team": "SpVgg Horsthausen",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 14,
+            "matches": 15,
             "points": 16,
-            "ownGoals": 15,
-            "againstGoals": 26
+            "ownGoals": 27,
+            "againstGoals": 40
           }
         },
         {
@@ -15625,7 +16116,7 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 14,
+            "rank": 15,
             "matches": 14,
             "points": 14,
             "ownGoals": 17,
@@ -15637,23 +16128,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 15,
+            "rank": 16,
             "matches": 14,
             "points": 13,
             "ownGoals": 19,
             "againstGoals": 26
-          }
-        },
-        {
-          "team": "SpVgg Horsthausen",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 16,
-            "matches": 14,
-            "points": 13,
-            "ownGoals": 24,
-            "againstGoals": 40
           }
         },
         {
@@ -15674,10 +16153,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 18,
-            "matches": 14,
+            "matches": 15,
             "points": 5,
-            "ownGoals": 14,
-            "againstGoals": 31
+            "ownGoals": 16,
+            "againstGoals": 36
           }
         }
       ],
@@ -16806,8 +17285,37 @@
           "home_goals": 0,
           "away_goals": 3,
           "awarded": false
+        },
+        {
+          "id": 15102066,
+          "kickoff": "2026-11-29T15:00:00+01:00",
+          "home": "SC Preußen Münster II",
+          "away": "SpVgg Horsthausen",
+          "home_goals": 0,
+          "away_goals": 3,
+          "awarded": false
+        },
+        {
+          "id": 15102069,
+          "kickoff": "2026-11-29T15:00:00+01:00",
+          "home": "1. FC Gievenbeck",
+          "away": "SV Schermbeck",
+          "home_goals": 5,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 15102063,
+          "kickoff": "2026-11-29T16:00:00+01:00",
+          "home": "SC Verl II",
+          "away": "TuS Hiltrup",
+          "home_goals": 3,
+          "away_goals": 3,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "Niederrhein",
@@ -16838,10 +17346,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 2,
-            "matches": 13,
+            "matches": 14,
             "points": 28,
-            "ownGoals": 35,
-            "againstGoals": 23
+            "ownGoals": 37,
+            "againstGoals": 27
           }
         },
         {
@@ -16862,10 +17370,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 4,
-            "matches": 13,
+            "matches": 14,
             "points": 24,
-            "ownGoals": 23,
-            "againstGoals": 16
+            "ownGoals": 24,
+            "againstGoals": 19
           }
         },
         {
@@ -16874,22 +17382,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 5,
-            "matches": 13,
-            "points": 20,
-            "ownGoals": 25,
-            "againstGoals": 18
-          }
-        },
-        {
-          "team": "Wuppertaler SV",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 6,
-            "matches": 13,
-            "points": 19,
-            "ownGoals": 22,
-            "againstGoals": 15
+            "matches": 14,
+            "points": 23,
+            "ownGoals": 29,
+            "againstGoals": 20
           }
         },
         {
@@ -16897,10 +17393,10 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 7,
-            "matches": 13,
-            "points": 19,
-            "ownGoals": 26,
+            "rank": 6,
+            "matches": 14,
+            "points": 22,
+            "ownGoals": 29,
             "againstGoals": 22
           }
         },
@@ -16909,11 +17405,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 7,
+            "matches": 14,
+            "points": 22,
+            "ownGoals": 27,
+            "againstGoals": 24
+          }
+        },
+        {
+          "team": "Wuppertaler SV",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 8,
             "matches": 13,
             "points": 19,
-            "ownGoals": 25,
-            "againstGoals": 23
+            "ownGoals": 22,
+            "againstGoals": 15
           }
         },
         {
@@ -16934,10 +17442,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 10,
-            "matches": 13,
+            "matches": 14,
             "points": 19,
             "ownGoals": 26,
-            "againstGoals": 26
+            "againstGoals": 29
           }
         },
         {
@@ -16946,10 +17454,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 11,
-            "matches": 13,
+            "matches": 14,
             "points": 19,
-            "ownGoals": 17,
-            "againstGoals": 19
+            "ownGoals": 18,
+            "againstGoals": 21
           }
         },
         {
@@ -16994,10 +17502,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 15,
-            "matches": 13,
-            "points": 9,
-            "ownGoals": 15,
-            "againstGoals": 27
+            "matches": 14,
+            "points": 12,
+            "ownGoals": 18,
+            "againstGoals": 28
           }
         },
         {
@@ -17006,10 +17514,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 16,
-            "matches": 13,
-            "points": 7,
-            "ownGoals": 12,
-            "againstGoals": 37
+            "matches": 14,
+            "points": 10,
+            "ownGoals": 15,
+            "againstGoals": 39
           }
         },
         {
@@ -17030,10 +17538,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 18,
-            "matches": 13,
+            "matches": 14,
             "points": 6,
-            "ownGoals": 16,
-            "againstGoals": 32
+            "ownGoals": 18,
+            "againstGoals": 35
           }
         }
       ],
@@ -18090,8 +18598,55 @@
           "home_goals": 1,
           "away_goals": 1,
           "awarded": false
+        },
+        {
+          "id": 15100142,
+          "kickoff": "2026-11-27T19:30:00+01:00",
+          "home": "Ratingen 04/19",
+          "away": "VfL Jüchen-Garzweiler",
+          "home_goals": 3,
+          "away_goals": 0,
+          "awarded": false
+        },
+        {
+          "id": 15100143,
+          "kickoff": "2026-11-29T15:00:00+01:00",
+          "home": "1. FC Monheim",
+          "away": "SSVg Velbert",
+          "home_goals": 4,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 15100147,
+          "kickoff": "2026-11-29T15:00:00+01:00",
+          "home": "SV Blau-Weiß Dingden",
+          "away": "SV Sonsbeck",
+          "home_goals": 1,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 15100146,
+          "kickoff": "2026-11-29T15:30:00+01:00",
+          "home": "SC St. Tönis 1911/20",
+          "away": "ETB Schwarz-Weiß Essen",
+          "home_goals": 1,
+          "away_goals": 3,
+          "awarded": false
+        },
+        {
+          "id": 15100148,
+          "kickoff": "2026-11-29T15:30:00+01:00",
+          "home": "FC Büderich",
+          "away": "TSV Meerbusch",
+          "home_goals": 3,
+          "away_goals": 2,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "Mittelrhein",
@@ -18105,27 +18660,27 @@
       "second_sort": "goal_diff",
       "teams": [
         {
-          "team": "SSV Merten",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 1,
-            "matches": 11,
-            "points": 25,
-            "ownGoals": 32,
-            "againstGoals": 12
-          }
-        },
-        {
           "team": "FC Wegberg-Beeck",
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 2,
-            "matches": 11,
-            "points": 25,
-            "ownGoals": 22,
+            "rank": 1,
+            "matches": 12,
+            "points": 28,
+            "ownGoals": 24,
             "againstGoals": 10
+          }
+        },
+        {
+          "team": "SSV Merten",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 2,
+            "matches": 12,
+            "points": 26,
+            "ownGoals": 36,
+            "againstGoals": 16
           }
         },
         {
@@ -18134,10 +18689,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 3,
-            "matches": 11,
-            "points": 22,
-            "ownGoals": 30,
-            "againstGoals": 17
+            "matches": 12,
+            "points": 23,
+            "ownGoals": 34,
+            "againstGoals": 21
           }
         },
         {
@@ -18146,9 +18701,9 @@
           "penalty_points": 0,
           "published": {
             "rank": 4,
-            "matches": 11,
-            "points": 20,
-            "ownGoals": 26,
+            "matches": 12,
+            "points": 23,
+            "ownGoals": 27,
             "againstGoals": 20
           }
         },
@@ -18158,10 +18713,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 5,
-            "matches": 11,
-            "points": 19,
-            "ownGoals": 24,
-            "againstGoals": 20
+            "matches": 12,
+            "points": 22,
+            "ownGoals": 30,
+            "againstGoals": 21
           }
         },
         {
@@ -18170,10 +18725,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 6,
-            "matches": 11,
-            "points": 18,
-            "ownGoals": 32,
-            "againstGoals": 20
+            "matches": 12,
+            "points": 21,
+            "ownGoals": 35,
+            "againstGoals": 21
           }
         },
         {
@@ -18182,22 +18737,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 7,
-            "matches": 11,
+            "matches": 12,
             "points": 18,
-            "ownGoals": 30,
-            "againstGoals": 23
-          }
-        },
-        {
-          "team": "SC Borussia Lindenthal-Hohenlind",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 8,
-            "matches": 11,
-            "points": 18,
-            "ownGoals": 23,
-            "againstGoals": 22
+            "ownGoals": 31,
+            "againstGoals": 26
           }
         },
         {
@@ -18205,11 +18748,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 9,
-            "matches": 11,
-            "points": 15,
-            "ownGoals": 21,
-            "againstGoals": 21
+            "rank": 8,
+            "matches": 12,
+            "points": 18,
+            "ownGoals": 25,
+            "againstGoals": 24
           }
         },
         {
@@ -18217,11 +18760,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 9,
+            "matches": 12,
+            "points": 18,
+            "ownGoals": 28,
+            "againstGoals": 28
+          }
+        },
+        {
+          "team": "SC Borussia Lindenthal-Hohenlind",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 10,
-            "matches": 11,
-            "points": 15,
-            "ownGoals": 24,
-            "againstGoals": 26
+            "matches": 12,
+            "points": 18,
+            "ownGoals": 23,
+            "againstGoals": 24
           }
         },
         {
@@ -18230,10 +18785,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 11,
-            "matches": 11,
+            "matches": 12,
             "points": 13,
-            "ownGoals": 27,
-            "againstGoals": 33
+            "ownGoals": 28,
+            "againstGoals": 36
           }
         },
         {
@@ -18242,10 +18797,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 12,
-            "matches": 11,
+            "matches": 12,
             "points": 13,
             "ownGoals": 13,
-            "againstGoals": 20
+            "againstGoals": 21
           }
         },
         {
@@ -18254,34 +18809,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 13,
-            "matches": 11,
+            "matches": 12,
             "points": 10,
-            "ownGoals": 11,
-            "againstGoals": 19
-          }
-        },
-        {
-          "team": "FSV SW Neunkirchen-Seelscheid",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 14,
-            "matches": 11,
-            "points": 8,
             "ownGoals": 13,
-            "againstGoals": 22
-          }
-        },
-        {
-          "team": "TuS Blau-Weiß Königsdorf",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 15,
-            "matches": 11,
-            "points": 6,
-            "ownGoals": 16,
-            "againstGoals": 47
+            "againstGoals": 23
           }
         },
         {
@@ -18289,11 +18820,35 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 14,
+            "matches": 12,
+            "points": 8,
+            "ownGoals": 15,
+            "againstGoals": 25
+          }
+        },
+        {
+          "team": "FSV SW Neunkirchen-Seelscheid",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 15,
+            "matches": 12,
+            "points": 8,
+            "ownGoals": 14,
+            "againstGoals": 28
+          }
+        },
+        {
+          "team": "TuS Blau-Weiß Königsdorf",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 16,
-            "matches": 11,
-            "points": 5,
-            "ownGoals": 12,
-            "againstGoals": 24
+            "matches": 12,
+            "points": 6,
+            "ownGoals": 19,
+            "againstGoals": 51
           }
         }
       ],
@@ -19089,8 +19644,82 @@
           "home_goals": 1,
           "away_goals": 2,
           "awarded": false
+        },
+        {
+          "id": 15310640,
+          "kickoff": "2026-11-29T14:15:00+01:00",
+          "home": "SSV Merten",
+          "away": "SC Fortuna Köln II",
+          "home_goals": 4,
+          "away_goals": 4,
+          "awarded": false
+        },
+        {
+          "id": 15310644,
+          "kickoff": "2026-11-29T14:30:00+01:00",
+          "home": "Siegburger SV 04",
+          "away": "TuS Blau-Weiß Königsdorf",
+          "home_goals": 4,
+          "away_goals": 3,
+          "awarded": false
+        },
+        {
+          "id": 15310646,
+          "kickoff": "2026-11-29T14:45:00+01:00",
+          "home": "FSV SW Neunkirchen-Seelscheid",
+          "away": "1. FC Düren",
+          "home_goals": 1,
+          "away_goals": 6,
+          "awarded": false
+        },
+        {
+          "id": 15310641,
+          "kickoff": "2026-11-29T15:15:00+01:00",
+          "home": "FC Hürth",
+          "away": "SSV Bornheim",
+          "home_goals": 2,
+          "away_goals": 4,
+          "awarded": false
+        },
+        {
+          "id": 15310639,
+          "kickoff": "2026-11-29T15:30:00+01:00",
+          "home": "TuS Chlodwig Zülpich 1896",
+          "away": "SpVg Porz 1919",
+          "home_goals": 1,
+          "away_goals": 3,
+          "awarded": false
+        },
+        {
+          "id": 15310643,
+          "kickoff": "2026-11-29T15:30:00+01:00",
+          "home": "SC Borussia Lindenthal-Hohenlind",
+          "away": "FC Wegberg-Beeck",
+          "home_goals": 0,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 15310645,
+          "kickoff": "2026-11-29T15:30:00+01:00",
+          "home": "SpVg Frechen 20",
+          "away": "FC Hennef 05",
+          "home_goals": 1,
+          "away_goals": 0,
+          "awarded": false
+        },
+        {
+          "id": 15310642,
+          "kickoff": "2026-11-29T15:45:00+01:00",
+          "home": "VfL Vichttal",
+          "away": "SV Eintracht Hohkeppel",
+          "home_goals": 3,
+          "away_goals": 1,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "NOFV Nord",
@@ -19109,22 +19738,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 1,
-            "matches": 12,
-            "points": 26,
+            "matches": 13,
+            "points": 27,
             "ownGoals": 21,
             "againstGoals": 8
-          }
-        },
-        {
-          "team": "Berliner AK",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 2,
-            "matches": 12,
-            "points": 25,
-            "ownGoals": 22,
-            "againstGoals": 12
           }
         },
         {
@@ -19132,10 +19749,10 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 3,
-            "matches": 12,
-            "points": 22,
-            "ownGoals": 22,
+            "rank": 2,
+            "matches": 13,
+            "points": 25,
+            "ownGoals": 29,
             "againstGoals": 9
           }
         },
@@ -19144,10 +19761,22 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 3,
+            "matches": 13,
+            "points": 25,
+            "ownGoals": 23,
+            "againstGoals": 13
+          }
+        },
+        {
+          "team": "Berliner AK",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 4,
             "matches": 12,
-            "points": 22,
-            "ownGoals": 21,
+            "points": 25,
+            "ownGoals": 22,
             "againstGoals": 12
           }
         },
@@ -19157,22 +19786,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 5,
-            "matches": 12,
-            "points": 18,
-            "ownGoals": 19,
-            "againstGoals": 17
-          }
-        },
-        {
-          "team": "Füchse Berlin",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 6,
-            "matches": 12,
-            "points": 18,
-            "ownGoals": 16,
-            "againstGoals": 14
+            "matches": 13,
+            "points": 19,
+            "ownGoals": 23,
+            "againstGoals": 21
           }
         },
         {
@@ -19180,11 +19797,35 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 6,
+            "matches": 13,
+            "points": 19,
+            "ownGoals": 21,
+            "againstGoals": 21
+          }
+        },
+        {
+          "team": "Füchse Berlin",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 7,
             "matches": 12,
             "points": 18,
-            "ownGoals": 17,
-            "againstGoals": 17
+            "ownGoals": 16,
+            "againstGoals": 14
+          }
+        },
+        {
+          "team": "SG Union 1919 Klosterfelde",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 8,
+            "matches": 13,
+            "points": 17,
+            "ownGoals": 15,
+            "againstGoals": 18
           }
         },
         {
@@ -19192,11 +19833,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 8,
-            "matches": 12,
-            "points": 16,
+            "rank": 9,
+            "matches": 13,
+            "points": 17,
             "ownGoals": 14,
             "againstGoals": 25
+          }
+        },
+        {
+          "team": "Tennis Borussia Berlin",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 10,
+            "matches": 13,
+            "points": 16,
+            "ownGoals": 11,
+            "againstGoals": 14
           }
         },
         {
@@ -19204,7 +19857,7 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 9,
+            "rank": 11,
             "matches": 12,
             "points": 15,
             "ownGoals": 14,
@@ -19216,7 +19869,7 @@
           "level": 2,
           "penalty_points": 0,
           "published": {
-            "rank": 10,
+            "rank": 12,
             "matches": 12,
             "points": 14,
             "ownGoals": 23,
@@ -19228,35 +19881,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 11,
-            "matches": 12,
-            "points": 14,
-            "ownGoals": 15,
-            "againstGoals": 18
-          }
-        },
-        {
-          "team": "SG Union 1919 Klosterfelde",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 12,
-            "matches": 12,
-            "points": 14,
-            "ownGoals": 12,
-            "againstGoals": 17
-          }
-        },
-        {
-          "team": "Tennis Borussia Berlin",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
             "rank": 13,
-            "matches": 12,
-            "points": 13,
-            "ownGoals": 10,
-            "againstGoals": 14
+            "matches": 13,
+            "points": 14,
+            "ownGoals": 16,
+            "againstGoals": 20
           }
         },
         {
@@ -19265,10 +19894,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 14,
-            "matches": 12,
+            "matches": 13,
             "points": 13,
             "ownGoals": 16,
-            "againstGoals": 21
+            "againstGoals": 22
           }
         },
         {
@@ -19277,10 +19906,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 15,
-            "matches": 12,
+            "matches": 13,
             "points": 9,
             "ownGoals": 14,
-            "againstGoals": 24
+            "againstGoals": 31
           }
         },
         {
@@ -19289,10 +19918,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 16,
-            "matches": 12,
+            "matches": 13,
             "points": 8,
-            "ownGoals": 6,
-            "againstGoals": 24
+            "ownGoals": 7,
+            "againstGoals": 27
           }
         }
       ],
@@ -20160,8 +20789,64 @@
           "home_goals": 0,
           "away_goals": 2,
           "awarded": false
+        },
+        {
+          "id": 14951292,
+          "kickoff": "2026-11-28T13:00:00+01:00",
+          "home": "FC Mecklenburg Schwerin",
+          "away": "FSV Optik Rathenow",
+          "home_goals": 1,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 14951296,
+          "kickoff": "2026-11-28T13:00:00+01:00",
+          "home": "BSV Eintracht Mahlsdorf",
+          "away": "FC Anker Wismar",
+          "home_goals": 0,
+          "away_goals": 0,
+          "awarded": false
+        },
+        {
+          "id": 14951293,
+          "kickoff": "2026-11-29T13:30:00+01:00",
+          "home": "FC Hertha 03 Zehlendorf",
+          "away": "1. FC Lok Stendal",
+          "home_goals": 7,
+          "away_goals": 0,
+          "awarded": false
+        },
+        {
+          "id": 14951294,
+          "kickoff": "2026-11-29T13:30:00+01:00",
+          "home": "SG Union 1919 Klosterfelde",
+          "away": "TuS Makkabi Berlin",
+          "home_goals": 3,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 14951295,
+          "kickoff": "2026-11-29T13:30:00+01:00",
+          "home": "TSG Neustrelitz",
+          "away": "Tennis Borussia Berlin",
+          "home_goals": 0,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 14951298,
+          "kickoff": "2026-11-29T13:30:00+01:00",
+          "home": "SV Sparta Lichtenberg",
+          "away": "SV Lichtenberg 47",
+          "home_goals": 4,
+          "away_goals": 4,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "NOFV Süd",
@@ -20216,10 +20901,22 @@
           "penalty_points": 0,
           "published": {
             "rank": 4,
-            "matches": 12,
+            "matches": 13,
             "points": 24,
-            "ownGoals": 26,
-            "againstGoals": 19
+            "ownGoals": 27,
+            "againstGoals": 24
+          }
+        },
+        {
+          "team": "SC Freital",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 5,
+            "matches": 13,
+            "points": 20,
+            "ownGoals": 27,
+            "againstGoals": 20
           }
         },
         {
@@ -20227,7 +20924,7 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 5,
+            "rank": 6,
             "matches": 12,
             "points": 19,
             "ownGoals": 26,
@@ -20239,7 +20936,7 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 6,
+            "rank": 7,
             "matches": 12,
             "points": 19,
             "ownGoals": 31,
@@ -20251,7 +20948,7 @@
           "level": 2,
           "penalty_points": 0,
           "published": {
-            "rank": 7,
+            "rank": 8,
             "matches": 12,
             "points": 18,
             "ownGoals": 21,
@@ -20263,23 +20960,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 8,
+            "rank": 9,
             "matches": 12,
             "points": 18,
             "ownGoals": 21,
             "againstGoals": 22
-          }
-        },
-        {
-          "team": "SC Freital",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 9,
-            "matches": 12,
-            "points": 17,
-            "ownGoals": 22,
-            "againstGoals": 19
           }
         },
         {
@@ -20288,22 +20973,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 10,
-            "matches": 13,
+            "matches": 14,
             "points": 17,
-            "ownGoals": 20,
-            "againstGoals": 27
-          }
-        },
-        {
-          "team": "SG Union Sandersdorf",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 11,
-            "matches": 13,
-            "points": 14,
-            "ownGoals": 27,
-            "againstGoals": 26
+            "ownGoals": 21,
+            "againstGoals": 30
           }
         },
         {
@@ -20311,23 +20984,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 12,
-            "matches": 12,
-            "points": 12,
-            "ownGoals": 15,
-            "againstGoals": 20
+            "rank": 11,
+            "matches": 13,
+            "points": 15,
+            "ownGoals": 18,
+            "againstGoals": 21
           }
         },
         {
-          "team": "FC Einheit Wernigerode",
+          "team": "SG Union Sandersdorf",
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 13,
-            "matches": 12,
-            "points": 11,
-            "ownGoals": 19,
-            "againstGoals": 30
+            "rank": 12,
+            "matches": 13,
+            "points": 14,
+            "ownGoals": 27,
+            "againstGoals": 26
           }
         },
         {
@@ -20335,11 +21008,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 13,
+            "matches": 13,
+            "points": 12,
+            "ownGoals": 20,
+            "againstGoals": 30
+          }
+        },
+        {
+          "team": "FC Einheit Wernigerode",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 14,
             "matches": 12,
-            "points": 9,
-            "ownGoals": 16,
-            "againstGoals": 29
+            "points": 11,
+            "ownGoals": 19,
+            "againstGoals": 30
           }
         },
         {
@@ -20360,10 +21045,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 16,
-            "matches": 12,
+            "matches": 13,
             "points": 6,
-            "ownGoals": 13,
-            "againstGoals": 42
+            "ownGoals": 14,
+            "againstGoals": 46
           }
         }
       ],
@@ -21240,8 +21925,37 @@
           "home_goals": 3,
           "away_goals": 0,
           "awarded": false
+        },
+        {
+          "id": 14951532,
+          "kickoff": "2026-11-28T13:30:00+01:00",
+          "home": "1. FC Frankfurt",
+          "away": "FSV Budissa Bautzen",
+          "home_goals": 1,
+          "away_goals": 4,
+          "awarded": false
+        },
+        {
+          "id": 14951538,
+          "kickoff": "2026-11-28T13:30:00+01:00",
+          "home": "SC Freital",
+          "away": "VfL Halle 1896",
+          "home_goals": 5,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 14951533,
+          "kickoff": "2026-11-29T13:30:00+01:00",
+          "home": "VfB Empor Glauchau",
+          "away": "VfB 1921 Krieschow",
+          "home_goals": 3,
+          "away_goals": 1,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "Baden-Württemberg",
@@ -21260,22 +21974,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 1,
-            "matches": 17,
+            "matches": 18,
             "points": 40,
-            "ownGoals": 43,
-            "againstGoals": 21
-          }
-        },
-        {
-          "team": "SV Oberachern",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 2,
-            "matches": 17,
-            "points": 35,
-            "ownGoals": 35,
-            "againstGoals": 16
+            "ownGoals": 44,
+            "againstGoals": 23
           }
         },
         {
@@ -21283,10 +21985,10 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 3,
-            "matches": 17,
-            "points": 35,
-            "ownGoals": 33,
+            "rank": 2,
+            "matches": 18,
+            "points": 38,
+            "ownGoals": 35,
             "againstGoals": 16
           }
         },
@@ -21295,11 +21997,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 4,
-            "matches": 17,
-            "points": 34,
-            "ownGoals": 30,
+            "rank": 3,
+            "matches": 18,
+            "points": 37,
+            "ownGoals": 31,
             "againstGoals": 20
+          }
+        },
+        {
+          "team": "SV Oberachern",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 4,
+            "matches": 18,
+            "points": 36,
+            "ownGoals": 35,
+            "againstGoals": 16
           }
         },
         {
@@ -21308,22 +22022,22 @@
           "penalty_points": 0,
           "published": {
             "rank": 5,
-            "matches": 16,
-            "points": 33,
-            "ownGoals": 32,
-            "againstGoals": 20
+            "matches": 17,
+            "points": 34,
+            "ownGoals": 33,
+            "againstGoals": 21
           }
         },
         {
-          "team": "Young Boys Reutlingen",
+          "team": "1. FC Mühlhausen",
           "level": 1,
           "penalty_points": 0,
           "published": {
             "rank": 6,
-            "matches": 17,
-            "points": 26,
-            "ownGoals": 32,
-            "againstGoals": 26
+            "matches": 18,
+            "points": 28,
+            "ownGoals": 34,
+            "againstGoals": 35
           }
         },
         {
@@ -21332,10 +22046,22 @@
           "penalty_points": 0,
           "published": {
             "rank": 7,
-            "matches": 17,
-            "points": 26,
+            "matches": 18,
+            "points": 27,
             "ownGoals": 31,
             "againstGoals": 31
+          }
+        },
+        {
+          "team": "Young Boys Reutlingen",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 8,
+            "matches": 18,
+            "points": 26,
+            "ownGoals": 33,
+            "againstGoals": 30
           }
         },
         {
@@ -21343,23 +22069,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 8,
-            "matches": 17,
-            "points": 25,
-            "ownGoals": 25,
-            "againstGoals": 22
-          }
-        },
-        {
-          "team": "1. FC Mühlhausen",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
             "rank": 9,
-            "matches": 17,
-            "points": 25,
-            "ownGoals": 32,
-            "againstGoals": 34
+            "matches": 18,
+            "points": 26,
+            "ownGoals": 26,
+            "againstGoals": 23
           }
         },
         {
@@ -21368,10 +22082,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 10,
-            "matches": 17,
+            "matches": 18,
             "points": 24,
             "ownGoals": 29,
-            "againstGoals": 19
+            "againstGoals": 21
           }
         },
         {
@@ -21380,10 +22094,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 11,
-            "matches": 17,
-            "points": 22,
-            "ownGoals": 27,
-            "againstGoals": 30
+            "matches": 18,
+            "points": 23,
+            "ownGoals": 29,
+            "againstGoals": 32
           }
         },
         {
@@ -21392,10 +22106,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 12,
-            "matches": 17,
-            "points": 22,
-            "ownGoals": 27,
-            "againstGoals": 30
+            "matches": 18,
+            "points": 23,
+            "ownGoals": 29,
+            "againstGoals": 32
           }
         },
         {
@@ -21404,34 +22118,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 13,
-            "matches": 17,
-            "points": 19,
-            "ownGoals": 28,
-            "againstGoals": 29
-          }
-        },
-        {
-          "team": "FC Nöttingen",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 14,
-            "matches": 16,
-            "points": 15,
-            "ownGoals": 35,
-            "againstGoals": 29
-          }
-        },
-        {
-          "team": "Türkischer SV Singen",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 15,
-            "matches": 17,
-            "points": 14,
-            "ownGoals": 17,
-            "againstGoals": 37
+            "matches": 18,
+            "points": 22,
+            "ownGoals": 32,
+            "againstGoals": 30
           }
         },
         {
@@ -21439,11 +22129,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 16,
-            "matches": 17,
-            "points": 13,
-            "ownGoals": 28,
+            "rank": 14,
+            "matches": 18,
+            "points": 16,
+            "ownGoals": 31,
             "againstGoals": 46
+          }
+        },
+        {
+          "team": "FC Nöttingen",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 15,
+            "matches": 17,
+            "points": 15,
+            "ownGoals": 35,
+            "againstGoals": 30
           }
         },
         {
@@ -21451,11 +22153,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 16,
+            "matches": 18,
+            "points": 15,
+            "ownGoals": 24,
+            "againstGoals": 53
+          }
+        },
+        {
+          "team": "Türkischer SV Singen",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 17,
-            "matches": 17,
-            "points": 12,
-            "ownGoals": 21,
-            "againstGoals": 51
+            "matches": 18,
+            "points": 14,
+            "ownGoals": 19,
+            "againstGoals": 40
           }
         },
         {
@@ -21464,10 +22178,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 18,
-            "matches": 17,
+            "matches": 18,
             "points": 6,
             "ownGoals": 17,
-            "againstGoals": 45
+            "againstGoals": 48
           }
         }
       ],
@@ -22839,8 +23553,91 @@
           "home_goals": 1,
           "away_goals": 0,
           "awarded": false
+        },
+        {
+          "id": 14994770,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "1. CfR Pforzheim",
+          "away": "FC Holzhausen",
+          "home_goals": 2,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 14994775,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "TSV Essingen",
+          "away": "Young Boys Reutlingen",
+          "home_goals": 4,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 14994769,
+          "kickoff": "2026-11-28T14:30:00+01:00",
+          "home": "FV Ravensburg",
+          "away": "Bahlinger SC",
+          "home_goals": 0,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 14994767,
+          "kickoff": "2026-11-28T15:00:00+01:00",
+          "home": "FC 08 Villingen",
+          "away": "TSG Balingen",
+          "home_goals": 1,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 14994773,
+          "kickoff": "2026-11-28T15:30:00+01:00",
+          "home": "FC Teningen",
+          "away": "1. FC Normannia Gmünd",
+          "home_goals": 3,
+          "away_goals": 0,
+          "awarded": false
+        },
+        {
+          "id": 14994774,
+          "kickoff": "2026-11-28T15:30:00+01:00",
+          "home": "FC Nöttingen",
+          "away": "SSV Reutlingen",
+          "home_goals": 0,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 14994768,
+          "kickoff": "2026-11-29T14:00:00+01:00",
+          "home": "Türkspor Neckarsulm",
+          "away": "Türkischer SV Singen",
+          "home_goals": 3,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 14994771,
+          "kickoff": "2026-11-29T14:00:00+01:00",
+          "home": "Karlsruher SC II",
+          "away": "SV Oberachern",
+          "home_goals": 0,
+          "away_goals": 0,
+          "awarded": false
+        },
+        {
+          "id": 14994772,
+          "kickoff": "2026-11-29T14:30:00+01:00",
+          "home": "1. FC Mühlhausen",
+          "away": "TSG Backnang",
+          "home_goals": 2,
+          "away_goals": 1,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "Hessen",
@@ -22859,10 +23656,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 1,
-            "matches": 19,
+            "matches": 20,
             "points": 42,
             "ownGoals": 51,
-            "againstGoals": 13
+            "againstGoals": 16
           }
         },
         {
@@ -22871,10 +23668,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 2,
-            "matches": 19,
-            "points": 39,
-            "ownGoals": 50,
-            "againstGoals": 29
+            "matches": 20,
+            "points": 40,
+            "ownGoals": 52,
+            "againstGoals": 31
           }
         },
         {
@@ -22883,10 +23680,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 3,
-            "matches": 19,
-            "points": 36,
-            "ownGoals": 45,
-            "againstGoals": 29
+            "matches": 20,
+            "points": 37,
+            "ownGoals": 46,
+            "againstGoals": 30
           }
         },
         {
@@ -22895,10 +23692,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 4,
-            "matches": 19,
-            "points": 31,
-            "ownGoals": 42,
-            "againstGoals": 22
+            "matches": 20,
+            "points": 32,
+            "ownGoals": 43,
+            "againstGoals": 23
           }
         },
         {
@@ -22926,11 +23723,23 @@
           }
         },
         {
-          "team": "FC Turabdin-Babylon",
+          "team": "FSV Fernwald",
           "level": 1,
           "penalty_points": 0,
           "published": {
             "rank": 7,
+            "matches": 20,
+            "points": 31,
+            "ownGoals": 29,
+            "againstGoals": 23
+          }
+        },
+        {
+          "team": "FC Turabdin-Babylon",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 8,
             "matches": 19,
             "points": 30,
             "ownGoals": 27,
@@ -22942,23 +23751,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 8,
+            "rank": 9,
             "matches": 19,
             "points": 29,
             "ownGoals": 36,
             "againstGoals": 36
-          }
-        },
-        {
-          "team": "FSV Fernwald",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 9,
-            "matches": 19,
-            "points": 28,
-            "ownGoals": 26,
-            "againstGoals": 23
           }
         },
         {
@@ -22979,10 +23776,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 11,
-            "matches": 19,
-            "points": 24,
-            "ownGoals": 23,
-            "againstGoals": 35
+            "matches": 20,
+            "points": 25,
+            "ownGoals": 24,
+            "againstGoals": 36
           }
         },
         {
@@ -22998,27 +23795,27 @@
           }
         },
         {
-          "team": "Hanauer SC 1960",
+          "team": "SV Rot-Weiß Walldorf",
           "level": 1,
           "penalty_points": 0,
           "published": {
             "rank": 13,
-            "matches": 19,
+            "matches": 20,
             "points": 22,
             "ownGoals": 30,
-            "againstGoals": 40
+            "againstGoals": 41
           }
         },
         {
-          "team": "SV Rot-Weiß Walldorf",
+          "team": "Hanauer SC 1960",
           "level": 1,
           "penalty_points": 0,
           "published": {
             "rank": 14,
             "matches": 19,
-            "points": 21,
-            "ownGoals": 28,
-            "againstGoals": 39
+            "points": 22,
+            "ownGoals": 30,
+            "againstGoals": 40
           }
         },
         {
@@ -23034,27 +23831,27 @@
           }
         },
         {
-          "team": "SV Hummetroth",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 16,
-            "matches": 19,
-            "points": 15,
-            "ownGoals": 25,
-            "againstGoals": 40
-          }
-        },
-        {
           "team": "KSV Hessen Kassel II",
           "level": 2,
           "penalty_points": 0,
           "published": {
+            "rank": 16,
+            "matches": 20,
+            "points": 18,
+            "ownGoals": 24,
+            "againstGoals": 40
+          }
+        },
+        {
+          "team": "SV Hummetroth",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 17,
-            "matches": 19,
-            "points": 15,
-            "ownGoals": 21,
-            "againstGoals": 38
+            "matches": 20,
+            "points": 16,
+            "ownGoals": 26,
+            "againstGoals": 41
           }
         },
         {
@@ -23063,10 +23860,10 @@
           "penalty_points": 4,
           "published": {
             "rank": 18,
-            "matches": 19,
+            "matches": 20,
             "points": 9,
-            "ownGoals": 25,
-            "againstGoals": 48
+            "ownGoals": 27,
+            "againstGoals": 51
           }
         }
       ],
@@ -24609,8 +25406,55 @@
           "home_goals": 2,
           "away_goals": 4,
           "awarded": false
+        },
+        {
+          "id": 14915504,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "TSV Eintracht Stadtallendorf",
+          "away": "FSV Fernwald",
+          "home_goals": 0,
+          "away_goals": 3,
+          "awarded": false
+        },
+        {
+          "id": 14915501,
+          "kickoff": "2026-11-28T14:30:00+01:00",
+          "home": "Unter-Flockenbach",
+          "away": "SV Rot-Weiß Walldorf",
+          "home_goals": 2,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 14915502,
+          "kickoff": "2026-11-28T14:30:00+01:00",
+          "home": "Türk Gücü Friedberg",
+          "away": "SV Hummetroth",
+          "home_goals": 1,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 14915500,
+          "kickoff": "2026-11-29T14:30:00+01:00",
+          "home": "KSV Hessen Kassel II",
+          "away": "FC Gießen",
+          "home_goals": 3,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 14915508,
+          "kickoff": "2026-11-29T16:00:00+01:00",
+          "home": "SV Darmstadt 98 II",
+          "away": "CSC 03 Kassel",
+          "home_goals": 1,
+          "away_goals": 1,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "Rheinland-Pfalz/Saar",
@@ -24624,27 +25468,27 @@
       "second_sort": "goal_diff",
       "teams": [
         {
-          "team": "TSV Schott Mainz",
+          "team": "TuS Mechtersheim",
           "level": 1,
           "penalty_points": 0,
           "published": {
             "rank": 1,
-            "matches": 18,
-            "points": 41,
-            "ownGoals": 50,
-            "againstGoals": 16
+            "matches": 19,
+            "points": 43,
+            "ownGoals": 48,
+            "againstGoals": 27
           }
         },
         {
-          "team": "TuS Mechtersheim",
+          "team": "TSV Schott Mainz",
           "level": 1,
           "penalty_points": 0,
           "published": {
             "rank": 2,
             "matches": 18,
-            "points": 40,
-            "ownGoals": 46,
-            "againstGoals": 26
+            "points": 41,
+            "ownGoals": 50,
+            "againstGoals": 16
           }
         },
         {
@@ -24665,10 +25509,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 4,
-            "matches": 18,
+            "matches": 19,
             "points": 35,
-            "ownGoals": 32,
-            "againstGoals": 20
+            "ownGoals": 33,
+            "againstGoals": 22
           }
         },
         {
@@ -24677,22 +25521,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 5,
-            "matches": 18,
+            "matches": 19,
             "points": 33,
             "ownGoals": 49,
-            "againstGoals": 30
-          }
-        },
-        {
-          "team": "FV Engers 07",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 6,
-            "matches": 18,
-            "points": 31,
-            "ownGoals": 41,
-            "againstGoals": 29
+            "againstGoals": 31
           }
         },
         {
@@ -24700,11 +25532,23 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
+            "rank": 6,
+            "matches": 19,
+            "points": 31,
+            "ownGoals": 44,
+            "againstGoals": 31
+          }
+        },
+        {
+          "team": "FV Engers 07",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
             "rank": 7,
-            "matches": 18,
-            "points": 30,
-            "ownGoals": 43,
-            "againstGoals": 30
+            "matches": 19,
+            "points": 31,
+            "ownGoals": 44,
+            "againstGoals": 33
           }
         },
         {
@@ -24713,9 +25557,9 @@
           "penalty_points": 0,
           "published": {
             "rank": 8,
-            "matches": 18,
-            "points": 27,
-            "ownGoals": 43,
+            "matches": 19,
+            "points": 30,
+            "ownGoals": 44,
             "againstGoals": 32
           }
         },
@@ -24785,10 +25629,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 14,
-            "matches": 18,
-            "points": 17,
-            "ownGoals": 26,
-            "againstGoals": 35
+            "matches": 19,
+            "points": 20,
+            "ownGoals": 28,
+            "againstGoals": 36
           }
         },
         {
@@ -24809,10 +25653,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 16,
-            "matches": 18,
+            "matches": 19,
             "points": 14,
-            "ownGoals": 24,
-            "againstGoals": 54
+            "ownGoals": 25,
+            "againstGoals": 56
           }
         },
         {
@@ -24821,10 +25665,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 17,
-            "matches": 18,
-            "points": 12,
-            "ownGoals": 14,
-            "againstGoals": 30
+            "matches": 19,
+            "points": 13,
+            "ownGoals": 15,
+            "againstGoals": 31
           }
         },
         {
@@ -24833,10 +25677,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 18,
-            "matches": 18,
-            "points": 2,
-            "ownGoals": 10,
-            "againstGoals": 57
+            "matches": 19,
+            "points": 5,
+            "ownGoals": 14,
+            "againstGoals": 60
           }
         }
       ],
@@ -26298,8 +27142,55 @@
           "home_goals": 1,
           "away_goals": 1,
           "awarded": false
+        },
+        {
+          "id": 15167498,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "FC Cosmos",
+          "away": "FV Diefflen",
+          "home_goals": 2,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 15167499,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "FC Rot-Weiss Koblenz",
+          "away": "TuS Mechtersheim",
+          "home_goals": 1,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 15167500,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "FK Pirmasens",
+          "away": "VfR Wormatia Worms",
+          "home_goals": 0,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 15167504,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "Ahrweiler BC 1920",
+          "away": "SV Rot-Weiss Wittlich",
+          "home_goals": 1,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 15167497,
+          "kickoff": "2026-11-28T15:30:00+01:00",
+          "home": "FV Engers 07",
+          "away": "SF Eisbachtal",
+          "home_goals": 3,
+          "away_goals": 4,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "Bayernliga Nord",
@@ -26318,10 +27209,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 1,
-            "matches": 20,
-            "points": 49,
-            "ownGoals": 47,
-            "againstGoals": 15
+            "matches": 21,
+            "points": 50,
+            "ownGoals": 48,
+            "againstGoals": 16
           }
         },
         {
@@ -26342,10 +27233,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 3,
-            "matches": 20,
+            "matches": 21,
             "points": 36,
-            "ownGoals": 49,
-            "againstGoals": 30
+            "ownGoals": 50,
+            "againstGoals": 32
           }
         },
         {
@@ -26385,11 +27276,23 @@
           }
         },
         {
-          "team": "FC Eintracht Bamberg 2010",
+          "team": "TSV Neudrossenfeld",
           "level": 1,
           "penalty_points": 0,
           "published": {
             "rank": 7,
+            "matches": 21,
+            "points": 29,
+            "ownGoals": 31,
+            "againstGoals": 32
+          }
+        },
+        {
+          "team": "FC Eintracht Bamberg 2010",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 8,
             "matches": 18,
             "points": 29,
             "ownGoals": 33,
@@ -26401,23 +27304,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 8,
+            "rank": 9,
             "matches": 20,
             "points": 28,
             "ownGoals": 31,
             "againstGoals": 34
-          }
-        },
-        {
-          "team": "TSV Neudrossenfeld",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 9,
-            "matches": 20,
-            "points": 26,
-            "ownGoals": 29,
-            "againstGoals": 31
           }
         },
         {
@@ -26426,10 +27317,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 10,
-            "matches": 19,
-            "points": 24,
-            "ownGoals": 29,
-            "againstGoals": 29
+            "matches": 20,
+            "points": 27,
+            "ownGoals": 32,
+            "againstGoals": 30
           }
         },
         {
@@ -26438,10 +27329,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 11,
-            "matches": 19,
-            "points": 24,
-            "ownGoals": 24,
-            "againstGoals": 31
+            "matches": 20,
+            "points": 25,
+            "ownGoals": 25,
+            "againstGoals": 32
           }
         },
         {
@@ -26462,10 +27353,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 13,
-            "matches": 20,
+            "matches": 21,
             "points": 22,
-            "ownGoals": 34,
-            "againstGoals": 44
+            "ownGoals": 35,
+            "againstGoals": 47
           }
         },
         {
@@ -28095,8 +28986,37 @@
           "home_goals": 4,
           "away_goals": 2,
           "awarded": false
+        },
+        {
+          "id": 14900052,
+          "kickoff": "2026-11-27T19:00:00+01:00",
+          "home": "TSV Neudrossenfeld",
+          "away": "SSV Jahn Regensburg II",
+          "home_goals": 2,
+          "away_goals": 1,
+          "awarded": false
+        },
+        {
+          "id": 14900060,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "FC Ingolstadt 04 II",
+          "away": "Viktoria Aschaffenburg",
+          "home_goals": 1,
+          "away_goals": 3,
+          "awarded": false
+        },
+        {
+          "id": 14900054,
+          "kickoff": "2026-11-28T15:00:00+01:00",
+          "home": "ASV Cham",
+          "away": "FSV Stadeln",
+          "home_goals": 1,
+          "away_goals": 1,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     },
     {
       "name": "Bayernliga Süd",
@@ -28134,11 +29054,23 @@
           }
         },
         {
-          "team": "FC Pipinsried",
+          "team": "FSV Pfaffenhofen/Ilm",
           "level": 1,
           "penalty_points": 0,
           "published": {
             "rank": 3,
+            "matches": 21,
+            "points": 39,
+            "ownGoals": 40,
+            "againstGoals": 36
+          }
+        },
+        {
+          "team": "FC Pipinsried",
+          "level": 1,
+          "penalty_points": 0,
+          "published": {
+            "rank": 4,
             "matches": 19,
             "points": 38,
             "ownGoals": 48,
@@ -28150,7 +29082,7 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 4,
+            "rank": 5,
             "matches": 20,
             "points": 37,
             "ownGoals": 39,
@@ -28158,15 +29090,15 @@
           }
         },
         {
-          "team": "FSV Pfaffenhofen/Ilm",
+          "team": "FC Ismaning",
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 5,
-            "matches": 20,
-            "points": 36,
-            "ownGoals": 38,
-            "againstGoals": 35
+            "rank": 6,
+            "matches": 21,
+            "points": 33,
+            "ownGoals": 45,
+            "againstGoals": 33
           }
         },
         {
@@ -28174,7 +29106,7 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 6,
+            "rank": 7,
             "matches": 20,
             "points": 33,
             "ownGoals": 32,
@@ -28186,23 +29118,11 @@
           "level": 1,
           "penalty_points": 0,
           "published": {
-            "rank": 7,
+            "rank": 8,
             "matches": 20,
             "points": 30,
             "ownGoals": 39,
             "againstGoals": 24
-          }
-        },
-        {
-          "team": "FC Ismaning",
-          "level": 1,
-          "penalty_points": 0,
-          "published": {
-            "rank": 8,
-            "matches": 20,
-            "points": 30,
-            "ownGoals": 41,
-            "againstGoals": 32
           }
         },
         {
@@ -28235,10 +29155,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 11,
-            "matches": 19,
+            "matches": 20,
             "points": 23,
-            "ownGoals": 37,
-            "againstGoals": 37
+            "ownGoals": 38,
+            "againstGoals": 39
           }
         },
         {
@@ -28247,10 +29167,10 @@
           "penalty_points": 0,
           "published": {
             "rank": 12,
-            "matches": 20,
+            "matches": 21,
             "points": 22,
-            "ownGoals": 27,
-            "againstGoals": 41
+            "ownGoals": 28,
+            "againstGoals": 45
           }
         },
         {
@@ -29919,8 +30839,28 @@
           "home_goals": 4,
           "away_goals": 0,
           "awarded": false
+        },
+        {
+          "id": 14900363,
+          "kickoff": "2026-11-26T19:30:00+01:00",
+          "home": "TSV 1860 München II",
+          "away": "FSV Pfaffenhofen/Ilm",
+          "home_goals": 1,
+          "away_goals": 2,
+          "awarded": false
+        },
+        {
+          "id": 14900360,
+          "kickoff": "2026-11-28T14:00:00+01:00",
+          "home": "FC Ismaning",
+          "away": "FC Deisenhofen",
+          "home_goals": 4,
+          "away_goals": 1,
+          "awarded": false
         }
-      ]
+      ],
+      "cancelled_matches": [],
+      "table_corrections": []
     }
   ],
   "valuation_note": "Rekonstruktion aus datierten Ergebnissen mit heutigem Spielwertungs- und Punktabzugsstand; spätere Sportgerichtsentscheidungen können von den damals veröffentlichten Tabellen abweichen."

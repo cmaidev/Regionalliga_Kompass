@@ -7,6 +7,7 @@ from collections import Counter, defaultdict
 from contextlib import contextmanager, redirect_stdout
 import csv
 from datetime import date, datetime, time, timedelta, timezone
+from functools import lru_cache
 import json
 from pathlib import Path
 import re
@@ -55,6 +56,7 @@ def normalize_league(raw, spec):
     if len(set(names.values())) != len(rows):
         raise ValueError(f"Duplicate roster in {spec['name']}")
     matches = []
+    cancelled_matches = []
     seen = set()
     for match in raw["matches"]:
         if match["id"] in seen:
@@ -63,14 +65,19 @@ def normalize_league(raw, spec):
         if (match.get("category") != "league" or match.get("section") != "POST"
                 or match.get("homeGoal") is None or match.get("awayGoal") is None):
             continue
-        if any(flag in (match.get("flags") or []) for flag in ("cancelled", "aborted")):
-            raise ValueError(f"Unresolved completed match: {match['slug']}")
-        matches.append({
+        flags = match.get("flags") or []
+        normalized = {
             "id": match["id"], "kickoff": match["kickoff"],
             "home": names[match["homeTeam"]["id"]], "away": names[match["awayTeam"]["id"]],
             "home_goals": match["homeGoal"], "away_goals": match["awayGoal"],
-            "awarded": "verdict" in (match.get("flags") or []),
-        })
+            "awarded": "verdict" in flags,
+        }
+        if "cancelled" in flags and not normalized["awarded"]:
+            cancelled_matches.append(dict(normalized, slug=match["slug"], flags=flags))
+            continue
+        if "aborted" in flags and not normalized["awarded"]:
+            raise ValueError(f"Unresolved completed match: {match['slug']}")
+        matches.append(normalized)
     league = {
         "name": spec["name"], "kind": spec["kind"], "sources": spec["sources"],
         "table_key": json.dumps([spec["sources"], spec["table_pick"]], sort_keys=True),
@@ -81,12 +88,13 @@ def normalize_league(raw, spec):
                        "rank", "matches", "points", "ownGoals", "againstGoals")}}
                   for row in rows],
         "matches": sorted(matches, key=lambda match: (match["kickoff"], match["id"])),
+        "cancelled_matches": cancelled_matches,
     }
     if league["second_sort"] not in ("goal_diff", "direct_comparison"):
         raise ValueError(f"Unsupported table ordering in {league['name']}: {league['second_sort']}")
     if any(row["team"].get("flags") for row in rows):
         raise ValueError(f"Special team status needs review: {league['name']}")
-    validate_current_totals(league)
+    league["table_corrections"] = validate_current_totals(league)
     return league
 
 
@@ -134,20 +142,57 @@ def aggregate(teams, matches):
     return rows
 
 
-def validate_current_totals(league):
-    stats = aggregate([team["team"] for team in league["teams"]], league["matches"])
+def cancelled_draws_in_published_table(league, stats):
+    names = list(stats)
+    indices = {name: index for index, name in enumerate(names)}
+    missing = [0] * len(names)
     for team in league["teams"]:
         actual, published = stats[team["team"]], team["published"]
         values = [actual["games"], actual["points"] - team["penalty_points"],
                   actual["goals_for"], actual["goals_against"]]
         expected = [published[key] for key in ("matches", "points", "ownGoals", "againstGoals")]
-        if values != expected:
+        extra_games = expected[0] - values[0]
+        if extra_games < 0 or expected != [values[0] + extra_games, values[1] + extra_games, *values[2:]]:
             raise ValueError(f"Results do not reproduce the published table: {league['name']} / {team['team']}: {values} != {expected}")
-    rebuilt = reconstruct_table(league, date.max)
+        missing[indices[team["team"]]] = extra_games
+    candidates = [match for match in league.get("cancelled_matches", [])
+                  if "cancelled" in match["flags"] and not match["awarded"]
+                  and match["home_goals"] == match["away_goals"] == 0]
+
+    @lru_cache(maxsize=None)
+    def select(index, remaining):
+        if not any(remaining):
+            return ()
+        if index == len(candidates):
+            return None
+        match = candidates[index]
+        home, away = indices[match["home"]], indices[match["away"]]
+        if remaining[home] and remaining[away]:
+            reduced = list(remaining)
+            reduced[home] -= 1
+            reduced[away] -= 1
+            selected = select(index + 1, tuple(reduced))
+            if selected is not None:
+                return (index, *selected)
+        return select(index + 1, remaining)
+
+    selected = select(0, tuple(missing))
+    if selected is None:
+        raise ValueError(f"Results do not reproduce the published table: {league['name']}; "
+                         "differences are not explained by cancelled 0-0 placeholders")
+    return [candidates[index] for index in selected]
+
+
+def validate_current_totals(league):
+    stats = aggregate([team["team"] for team in league["teams"]], league["matches"])
+    corrections = cancelled_draws_in_published_table(league, stats)
+    validation_league = dict(league, matches=league["matches"] + corrections)
+    rebuilt = reconstruct_table(validation_league, date.max)
     expected_order = sorted(league["teams"], key=lambda team: team["published"]["rank"])
     for actual, expected in zip(rebuilt, expected_order):
         if actual["team"] != expected["team"] and expected["team"] not in actual["ranking_tie"]:
             raise ValueError(f"Interim table order needs review: {league['name']} / {actual['team']}")
+    return corrections
 
 
 def reconstruct_table(league, cutoff):
@@ -347,6 +392,9 @@ def build_weekly_projections(dataset, weeks, openings, work_dir, runs):
                "generated_at": datetime.now(timezone.utc).isoformat(), "result_source_retrieved_at": dataset["retrieved_at"],
                "start_policy": "all_20_leagues_started", "cutoff_timezone": "Europe/Berlin",
                "valuation_note": VALUATION_NOTE, "league_openings": openings,
+               "source_corrections": [{"league": league["name"], "source_url": league["source_url"],
+                                       "matches": league["table_corrections"]}
+                                      for league in dataset["leagues"] if league.get("table_corrections")],
                "search_profile": solution["search_config"], "snapshots": snapshots, "summary": summary}
     WEEKLY_DIR.mkdir(parents=True, exist_ok=True)
     path = WEEKLY_DIR / f"{kompass.SEASON_SLUG}_to_{target_season.replace('/', '_')}.json"
@@ -392,7 +440,9 @@ def export_weekly_metrics(payload, output_dir=Path("outputs")):
     path = output_dir / "json/kompass_weekly_changes.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"source_season": payload["source_season"], "target_season": payload["target_season"],
-                               "valuation_note": payload["valuation_note"], "weeks": rows, "summary": summary},
+                               "valuation_note": payload["valuation_note"],
+                               "source_corrections": payload.get("source_corrections", []),
+                               "weeks": rows, "summary": summary},
                               ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

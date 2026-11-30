@@ -179,6 +179,93 @@ def test_only_completed_league_results_enter_reconstruction():
         weekly.normalize_league(raw, spec)
 
 
+@pytest.fixture
+def cancellation_source():
+    teams = [{"id": index, "name": {"full": name}, "level": "1"}
+             for index, name in enumerate("AB", 1)]
+    rows = [dict(team=teams[0], rank=1, matches=2, points=4, ownGoals=2, againstGoals=0, penaltyPoints=0),
+            dict(team=teams[1], rank=2, matches=2, points=1, ownGoals=0, againstGoals=2, penaltyPoints=0)]
+    played = dict(id=1, slug="played", kickoff="2026-11-01T12:00:00Z", category="league",
+                  section="POST", homeTeam={"id": 1}, awayTeam={"id": 2}, homeGoal=2, awayGoal=0, flags=[])
+    cancelled = dict(played, id=2, slug="cancelled", kickoff="2026-11-28T12:00:00Z",
+                     homeGoal=0, awayGoal=0, flags=["cancelled"])
+    raw = {"table": {"standings": rows, "secondSort": "goal_diff"}, "matches": [played, cancelled]}
+    spec = dict(name="Test", kind="regionalliga", sources={"fupa": "https://example.org"}, table_pick=0)
+    return raw, spec
+
+
+def test_cancelled_placeholder_is_audited_but_never_counted_as_a_played_draw(cancellation_source):
+    raw, spec = cancellation_source
+    original = copy.deepcopy(raw)
+    result = weekly.normalize_league(raw, spec)
+    assert raw == original
+    assert [item["id"] for item in result["matches"]] == [1]
+    assert [item["id"] for item in result["table_corrections"]] == [2]
+    assert result["teams"][0]["published"]["points"] == 4
+    rebuilt = weekly.reconstruct_table(result, date(2026, 11, 29))
+    assert [(row["team"], row["games"], row["points"]) for row in rebuilt] == [("A", 1, 3), ("B", 1, 0)]
+    weekly.validate_current_totals(json.loads(json.dumps(result)))
+
+
+@pytest.mark.parametrize("score", [(None, None), (0, 0), (3, 1)])
+def test_cancelled_scores_are_ignored_when_table_already_excludes_fixture(cancellation_source, score):
+    raw, spec = cancellation_source
+    for row in raw["table"]["standings"]:
+        row["matches"] -= 1
+        row["points"] -= 1
+    raw["matches"][1].update(homeGoal=score[0], awayGoal=score[1])
+    result = weekly.normalize_league(raw, spec)
+    assert [item["id"] for item in result["matches"]] == [1]
+    assert result["table_corrections"] == []
+
+
+def test_table_can_count_only_some_cancelled_placeholders(cancellation_source):
+    raw, spec = cancellation_source
+    raw["matches"].append(dict(raw["matches"][1], id=3, slug="other-cancellation"))
+    result = weekly.normalize_league(raw, spec)
+    assert len(result["cancelled_matches"]) == 2
+    assert len(result["table_corrections"]) == 1
+    assert len(result["matches"]) == 1
+
+
+@pytest.mark.parametrize("flags", [["cancelled", "verdict"], ["aborted", "verdict"], []])
+def test_explicit_awards_and_played_goalless_draws_still_count(cancellation_source, flags):
+    raw, spec = cancellation_source
+    raw["matches"][1]["flags"] = flags
+    result = weekly.normalize_league(raw, spec)
+    assert len(result["matches"]) == 2
+    assert result["matches"][1]["awarded"] == ("verdict" in flags)
+    assert not result["table_corrections"]
+
+
+def test_rescheduled_fixture_counts_only_after_it_is_played(cancellation_source):
+    raw, spec = cancellation_source
+    raw["matches"].append(dict(raw["matches"][1], id=3, slug="rescheduled", flags=[],
+                               kickoff="2026-12-05T12:00:00Z"))
+    result = weekly.normalize_league(raw, spec)
+    assert not result["table_corrections"]
+    assert weekly.reconstruct_table(result, date(2026, 11, 29))[0]["games"] == 1
+    assert weekly.reconstruct_table(result, date(2026, 12, 6))[0]["games"] == 2
+
+
+@pytest.mark.parametrize("problem", ["points", "goals", "unexplained_draw", "rank", "aborted"])
+def test_cancellation_handling_does_not_hide_other_source_errors(cancellation_source, problem):
+    raw, spec = cancellation_source
+    if problem == "points":
+        raw["table"]["standings"][0]["points"] += 1
+    elif problem == "goals":
+        raw["table"]["standings"][0]["ownGoals"] += 1
+    elif problem == "unexplained_draw":
+        raw["matches"].pop()
+    elif problem == "rank":
+        for row in raw["table"]["standings"]:
+            row["rank"] = 3 - row["rank"]
+    else:
+        raw["matches"][1]["flags"] = ["aborted"]
+    with pytest.raises(ValueError):
+        weekly.normalize_league(raw, spec)
+
+
 def test_historical_inputs_never_fall_back_and_restore_live_state(tmp_path):
     sources = {"fupa": "https://example.org/table"}
     key = json.dumps([sources, 0], sort_keys=True)
@@ -235,3 +322,12 @@ def test_weekly_csv_baseline_is_blank_and_group_renaming_is_ignored(tmp_path):
     assert rows[0]["switch_count"] == "" and rows[1]["switch_count"] == "0"
     assert "weekly-date" in render_weekly_history(payload)
     assert "Spielwertungs- und Punktabzugsstand" in render_weekly_history(payload)
+    payload["source_corrections"] = [{"league": "Test", "source_url": "https://example.org",
+                                      "matches": [dict(home="A<script>", away="B", kickoff="2026-11-28T12:00:00Z")]}]
+    weekly.export_weekly_metrics(payload, tmp_path)
+    exported = json.loads((tmp_path / "json/kompass_weekly_changes.json").read_text(encoding="utf-8"))
+    assert exported["source_corrections"] == payload["source_corrections"]
+    rendered = render_weekly_history(payload)
+    assert 'id="weekly-source-corrections"' in rendered
+    assert "28.11.2026" in rendered and "A&lt;script&gt;" in rendered
+    assert "weder als Spiel noch als Punkt" in rendered
