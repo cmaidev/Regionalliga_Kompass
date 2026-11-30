@@ -505,11 +505,22 @@
     "geocode_query": "Elmstadion, Schöningen"
   },
   "SSVg Velbert": {
-    "lat": 51.34498310076768,
-    "lon": 7.062513524884038,
+    "lat": 51.3450034,
+    "lon": 7.0623847,
     "stadium": "IMS Arena",
-    "address": "Bahnhofstr. 116, 42551 Velbert",
-    "source_url": "https://www.ssvg.de/matchcenter/spiel/7969"
+    "address": "Bahnhofstraße 116, 42551 Velbert",
+    "source_url": "https://www.openstreetmap.org/way/801911757",
+    "venue_source_url": "https://www.fupa.net/match/ssvg-velbert-m1-fortuna-duesseldorf-m2-261113/info",
+    "additional_venue_source_urls": [
+      "https://www.fupa.net/match/ssvg-velbert-m1-holzheimer-sg-m1-261025/info",
+      "https://www.fupa.net/match/ssvg-velbert-m1-sc-st-toenis-191120-m1-261011/info"
+    ],
+    "club_source_url": "https://www.fupa.net/club/ssvg-velbert",
+    "coordinate_source": "openstreetmap.verified_ground",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-11-30",
+    "notes": "Drei zuletzt gespielte Heimspiele bestätigen dieselbe Anlage. Wikipedia/Wikidata lieferten keinen geeigneten Stadionpunkt; nach Nominatim-Suche mit OSM-Sportanlagen-/Spielfeldobjekt abgeglichen."
   },
   "1. FC Bocholt": {
     "lat": 51.85734,
@@ -1952,5 +1963,260 @@
     "verified_at": "2026-10-21",
     "notes": "Erste Mannschaft in der EWV-Arena; Koordinate des kleinen Sportpark-Komplexes mit zwei Fußballfeldern, keine exakte Zuordnung zu Feld 2.",
     "additional_venue_source_url": "https://vfl08.de/sportpark/"
+  },
+  "HT 16": {
+    "lat": 53.5562552,
+    "lon": 10.1081196,
+    "stadium": "Legienstraße 1 (Rasen)",
+    "address": "Legienstraße 210, 22119 Hamburg",
+    "source_url": "https://www.openstreetmap.org/way/107030383",
+    "venue_source_url": "https://www.fupa.net/match/ht-16-m1-fc-eintracht-norderstedt-m2-261114/info",
+    "additional_venue_source_urls": [
+      "https://www.fupa.net/match/ht-16-m1-altona-93-m1-261031/info",
+      "https://www.fupa.net/match/ht-16-m1-etsv-hamburg-m1-261017/info"
+    ],
+    "club_source_url": "https://www.fupa.net/club/ht-16",
+    "coordinate_source": "openstreetmap.verified_ground",
+    "coordinate_precision": "ground_complex",
+    "verified_season": "2026/27",
+    "verified_at": "2026-11-30",
+    "notes": "Aktuelle Heimspiele nennen Legienstraße 1 (Rasen), nicht den im Clubprofil gelisteten Von-Elm-Weg. Punkt im namentlich zugeordneten HT16-Sportgelände; einzelne Spielfelder nicht parzellenscharf zugeordnet. Wikipedia/Wikidata lieferten keinen geeigneten Stadionpunkt; nach Nominatim-Suche mit OSM-Sportanlagen-/Spielfeldobjekt abgeglichen.",
+    "additional_venue_source_url": "https://www.ht16.de/verein/sportanlage-legienstrasse/"
+  },
+  "Brinkumer SV": {
+    "lat": 53.0067751,
+    "lon": 8.7776254,
+    "stadium": "BSV-Arena",
+    "address": "Brunnenweg, 28816  Stuhr-Brinkum",
+    "source_url": "https://www.openstreetmap.org/way/315402392",
+    "venue_source_url": "https://www.fupa.net/match/brinkumer-sv-m1-fc-oberneuland-m1-261114/info",
+    "additional_venue_source_urls": [
+      "https://www.fupa.net/match/brinkumer-sv-m1-sv-grohn-m1-261023/info",
+      "https://www.fupa.net/match/brinkumer-sv-m1-sv-werder-bremen-m3-261010/info"
+    ],
+    "club_source_url": "https://www.fupa.net/club/brinkumer-sv",
+    "coordinate_source": "openstreetmap.verified_ground",
+    "coordinate_precision": "ground_complex",
+    "verified_season": "2026/27",
+    "verified_at": "2026-11-30",
+    "notes": "Drei zuletzt gespielte Heimspiele bestätigen dieselbe Anlage. Wikipedia/Wikidata lieferten keinen geeigneten Stadionpunkt; nach Nominatim-Suche mit OSM-Sportanlagen-/Spielfeldobjekt abgeglichen."
+  },
+  "SC RW Maaslingen": {
+    "lat": 52.3872337,
+    "lon": 8.9105297,
+    "stadium": "Ösper-Sport-Park",
+    "address": "Maaslinger Str. 24, 32469 Petershagen/Weser-Maaslingen",
+    "source_url": "https://www.openstreetmap.org/way/45070221",
+    "venue_source_url": "https://www.fupa.net/match/sc-rot-weiss-maaslingen-m1-sv-lippstadt-08-m1-261107/info",
+    "additional_venue_source_urls": [
+      "https://www.fupa.net/match/sc-rot-weiss-maaslingen-m1-sv-schermbeck-2020-m1-261018/info",
+      "https://www.fupa.net/match/sc-rot-weiss-maaslingen-m1-fc-eintracht-rheine-m1-261004/info"
+    ],
+    "club_source_url": "https://www.fupa.net/club/sc-rot-weiss-maaslingen",
+    "coordinate_source": "openstreetmap.verified_ground",
+    "coordinate_precision": "ground_complex",
+    "verified_season": "2026/27",
+    "verified_at": "2026-11-30",
+    "notes": "Punkt auf einem Fußballfeld des bestätigten Maaslinger Sportgeländes; Zuordnung zum einzelnen Spielplatz nicht gesondert belegt. Wikipedia/Wikidata lieferten keinen geeigneten Stadionpunkt; nach Nominatim-Suche mit OSM-Sportanlagen-/Spielfeldobjekt abgeglichen."
+  },
+  "DSC Arminia Bielefeld II": {
+    "lat": 52.0206524,
+    "lon": 8.562727,
+    "stadium": "BZA Stadion Rußheide",
+    "address": "Mühlenstr. 121, 33607 Bielefeld",
+    "source_url": "https://de.wikipedia.org/wiki/Stadion_Ru%C3%9Fheide",
+    "venue_source_url": "https://www.fupa.net/match/dsc-arminia-bielefeld-m2-sc-rot-weiss-maaslingen-m1-261025/info",
+    "additional_venue_source_urls": [
+      "https://www.fupa.net/match/dsc-arminia-bielefeld-m2-sc-preussen-muenster-m2-261011/info",
+      "https://www.fupa.net/match/dsc-arminia-bielefeld-m2-spvgg-erkenschwick-m1-260927/info"
+    ],
+    "club_source_url": "https://www.fupa.net/club/dsc-arminia-bielefeld",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-11-30",
+    "notes": "Zweite Mannschaft anhand ihrer eigenen Heimspiele geprüft; nicht die SchücoArena der ersten Mannschaft."
+  },
+  "Fortuna Düsseldorf II": {
+    "lat": 51.225,
+    "lon": 6.82722222,
+    "stadium": "Paul-Janes-Stadion",
+    "address": "Flinger Broich 87, 40235 Düsseldorf",
+    "source_url": "https://de.wikipedia.org/wiki/Paul-Janes-Stadion",
+    "venue_source_url": "https://www.fupa.net/match/fortuna-duesseldorf-m2-sc-st-toenis-191120-m1-261023/info",
+    "additional_venue_source_urls": [
+      "https://www.fupa.net/match/fortuna-duesseldorf-m2-fc-buederich-m1-261009/info",
+      "https://www.fupa.net/match/fortuna-duesseldorf-m2-wuppertaler-sv-m1-260915/info"
+    ],
+    "club_source_url": "https://www.fupa.net/club/fortuna-duesseldorf",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-11-30",
+    "notes": "Zweite Mannschaft anhand ihrer eigenen Heimspiele geprüft; nicht die Arena der ersten Mannschaft."
+  },
+  "SC Fortuna Köln II": {
+    "lat": 50.9169557,
+    "lon": 6.944939,
+    "stadium": "Jean Löring Sportpark KR",
+    "address": "Am Vorgebirgstor 2, 50969 Köln",
+    "source_url": "https://www.openstreetmap.org/way/1305561505",
+    "venue_source_url": "https://www.fupa.net/match/sc-fortuna-koeln-m2-fc-huerth-m1-261115/info",
+    "additional_venue_source_urls": [
+      "https://www.fupa.net/match/sc-fortuna-koeln-m2-tus-blau-weiss-koenigsdorf-m1-261028/info",
+      "https://www.fupa.net/match/sc-fortuna-koeln-m2-vfl-08-vichttal-mausbach-vicht-zweifall-m1-261025/info"
+    ],
+    "club_source_url": "https://www.fupa.net/club/sc-fortuna-koeln",
+    "coordinate_source": "openstreetmap.verified_ground",
+    "coordinate_precision": "ground_complex",
+    "verified_season": "2026/27",
+    "verified_at": "2026-11-30",
+    "notes": "Zweite Mannschaft spielt auf dem Kunstrasen im Jean-Löring-Sportpark; nicht das Südstadion. Punkt der Sportanlage. Wikipedia/Wikidata lieferten keinen geeigneten Stadionpunkt; nach Nominatim-Suche mit OSM-Sportanlagen-/Spielfeldobjekt abgeglichen."
+  },
+  "FC Hertha 03 Zehlendorf": {
+    "lat": 52.4430072,
+    "lon": 13.2531511,
+    "stadium": "Ernst-Reuter-Sportplatz",
+    "address": "Onkel-Tom-Straße 40, 14169 Berlin",
+    "source_url": "https://www.openstreetmap.org/way/25960129",
+    "venue_source_url": "https://www.fupa.net/match/fc-hertha-03-zehlendorf-m1-1-fc-lok-stendal-m1-261129/info",
+    "additional_venue_source_urls": [
+      "https://www.fupa.net/match/fc-hertha-03-zehlendorf-m1-fc-mecklenburg-schwerin-m1-261122/info",
+      "https://www.fupa.net/match/fc-hertha-03-zehlendorf-m1-tsg-neustrelitz-m1-261030/info"
+    ],
+    "club_source_url": "https://www.fupa.net/club/fc-hertha-03-zehlendorf",
+    "coordinate_source": "openstreetmap.verified_ground",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-11-30",
+    "notes": "Drei zuletzt gespielte Heimspiele bestätigen dieselbe Anlage. Wikipedia/Wikidata lieferten keinen geeigneten Stadionpunkt; nach Nominatim-Suche mit OSM-Sportanlagen-/Spielfeldobjekt abgeglichen."
+  },
+  "FSV Optik Rathenow": {
+    "lat": 52.597412,
+    "lon": 12.368667,
+    "stadium": "Stadion Vogelgesang",
+    "address": "Birkenweg 45, 14712 Rathenow",
+    "source_url": "https://de.wikipedia.org/wiki/Stadion_Vogelgesang",
+    "venue_source_url": "https://www.fupa.net/match/fsv-optik-rathenow-m1-sv-lichtenberg-47-m1-261107/info",
+    "additional_venue_source_urls": [
+      "https://www.fupa.net/match/fsv-optik-rathenow-m1-fc-anker-wismar-m1-261024/info",
+      "https://www.fupa.net/match/fsv-optik-rathenow-m1-tus-makkabi-berlin-m1-261010/info"
+    ],
+    "club_source_url": "https://www.fupa.net/club/fsv-optik-rathenow",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-11-30",
+    "notes": "Drei zuletzt gespielte Heimspiele bestätigen dieselbe Anlage."
+  },
+  "Bahlinger SC": {
+    "lat": 48.119066,
+    "lon": 7.743514,
+    "stadium": "Kaiserstuhlstadion",
+    "address": "Stadenweg 21, 79353 Bahlingen a.K.",
+    "source_url": "https://de.wikipedia.org/wiki/Kaiserstuhlstadion",
+    "venue_source_url": "https://www.fupa.net/match/bahlinger-sc-m1-tsv-essingen-m1-261114/info",
+    "additional_venue_source_urls": [
+      "https://www.fupa.net/match/bahlinger-sc-m1-tuerkischer-sv-singen-m1-261031/info",
+      "https://www.fupa.net/match/bahlinger-sc-m1-sv-oberachern-m1-261010/info"
+    ],
+    "club_source_url": "https://www.fupa.net/club/bahlinger-sc",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-11-30",
+    "notes": "Drei zuletzt gespielte Heimspiele bestätigen dieselbe Anlage."
+  },
+  "Türk Gücü Friedberg": {
+    "lat": 50.2980252,
+    "lon": 8.683277,
+    "stadium": "Sportanlage Eisenkrain",
+    "address": "Jahnstraße 35, 61191 Rosbach vor der Höhe",
+    "source_url": "https://www.openstreetmap.org/way/23602596",
+    "venue_source_url": "https://www.fupa.net/match/tuerk-guecue-friedberg-m1-sv-hummetroth-m1-261128/info",
+    "additional_venue_source_urls": [
+      "https://www.fupa.net/match/tuerk-guecue-friedberg-m1-csc-03-kassel-m1-261114/info",
+      "https://www.fupa.net/match/tuerk-guecue-friedberg-m1-vfb-marburg-m1-261107/info"
+    ],
+    "club_source_url": "https://www.fupa.net/club/tuerk-guecue-friedberg",
+    "coordinate_source": "openstreetmap.verified_ground",
+    "coordinate_precision": "ground_complex",
+    "verified_season": "2026/27",
+    "verified_at": "2026-11-30",
+    "notes": "Alle drei zuletzt gespielten Heimspiele nennen Sportanlage Eisenkrain in Rosbach. Das Clubprofil nennt abweichend Burgfeld in Friedberg. Verwendet wird die aktuell belegte Spielstätte; Fußballfeldpunkt innerhalb der Anlage, kein Nachweis eines dauerhaft exklusiven Hauptplatzes. Wikipedia/Wikidata lieferten keinen geeigneten Stadionpunkt; nach Nominatim-Suche mit OSM-Sportanlagen-/Spielfeldobjekt abgeglichen."
+  },
+  "SV Gonsenheim": {
+    "lat": 50.0059367,
+    "lon": 8.2012947,
+    "stadium": "Sportplatz Am Wildpark",
+    "address": "Kapellenstr. 40, 55124 Mainz",
+    "source_url": "https://www.openstreetmap.org/way/1069562777",
+    "venue_source_url": "https://www.fupa.net/match/sv-gonsenheim-m1-ahrweiler-bc-1920-m1-261115/info",
+    "additional_venue_source_urls": [
+      "https://www.fupa.net/match/sv-gonsenheim-m1-sv-elversberg-m2-261031/info",
+      "https://www.fupa.net/match/sv-gonsenheim-m1-fc-rot-weiss-koblenz-m1-261017/info"
+    ],
+    "club_source_url": "https://www.fupa.net/club/sv-gonsenheim",
+    "coordinate_source": "openstreetmap.verified_ground",
+    "coordinate_precision": "ground_complex",
+    "verified_season": "2026/27",
+    "verified_at": "2026-11-30",
+    "notes": "Drei zuletzt gespielte Heimspiele bestätigen dieselbe Anlage. Wikipedia/Wikidata lieferten keinen geeigneten Stadionpunkt; nach Nominatim-Suche mit OSM-Sportanlagen-/Spielfeldobjekt abgeglichen."
+  },
+  "Würzburger FV": {
+    "lat": 49.8017067,
+    "lon": 9.9080815,
+    "stadium": "Sepp-Endres-Sportanlage",
+    "address": "Mainaustraße 32, 97082 Würzburg",
+    "source_url": "https://www.openstreetmap.org/way/737202244",
+    "venue_source_url": "https://www.fupa.net/match/wuerzburger-fv-m1-tsv-grossbardorf-m1-261121/info",
+    "additional_venue_source_urls": [
+      "https://www.fupa.net/match/wuerzburger-fv-m1-viktoria-aschaffenburg-m1-261114/info",
+      "https://www.fupa.net/match/wuerzburger-fv-m1-fsv-stadeln-m1-261024/info"
+    ],
+    "club_source_url": "https://www.fupa.net/club/wuerzburger-fv",
+    "coordinate_source": "openstreetmap.verified_ground",
+    "coordinate_precision": "ground_complex",
+    "verified_season": "2026/27",
+    "verified_at": "2026-11-30",
+    "notes": "Punkt der bestätigten Sepp-Endres-Sportanlage; kein Nachweis eines exklusiv verwendeten einzelnen Spielfelds. Wikipedia/Wikidata lieferten keinen geeigneten Stadionpunkt; nach Nominatim-Suche mit OSM-Sportanlagen-/Spielfeldobjekt abgeglichen.",
+    "additional_venue_source_url": "https://www.wuerzburgerfv.de/verein/stadion"
+  },
+  "SSV Jahn Regensburg II": {
+    "lat": 49.0025359,
+    "lon": 12.074707,
+    "stadium": "Sportpark Kaulbachweg",
+    "address": "Kaulbachweg 31, 93051 Regensburg",
+    "source_url": "https://www.openstreetmap.org/way/28984131",
+    "venue_source_url": "https://www.fupa.net/match/ssv-jahn-regensburg-m2-fc-ingolstadt-04-m2-261121/info",
+    "additional_venue_source_urls": [
+      "https://www.fupa.net/match/ssv-jahn-regensburg-m2-wuerzburger-fv-m1-261107/info",
+      "https://www.fupa.net/match/ssv-jahn-regensburg-m2-viktoria-aschaffenburg-m1-261031/info"
+    ],
+    "club_source_url": "https://www.fupa.net/club/ssv-jahn-regensburg",
+    "coordinate_source": "openstreetmap.verified_ground",
+    "coordinate_precision": "ground_complex",
+    "verified_season": "2026/27",
+    "verified_at": "2026-11-30",
+    "notes": "Zweite Mannschaft anhand ihrer eigenen Heimspiele geprüft; nicht das Jahnstadion. Punkt des Sportparks Kaulbachweg. Wikipedia/Wikidata lieferten keinen geeigneten Stadionpunkt; nach Nominatim-Suche mit OSM-Sportanlagen-/Spielfeldobjekt abgeglichen."
+  },
+  "FSV Pfaffenhofen/Ilm": {
+    "lat": 48.5352904,
+    "lon": 11.5102516,
+    "stadium": "Städt. Stadion Pfaffenhofen",
+    "address": "Ingolstädter Str. 50, 85276  Pfaffenhofen ",
+    "source_url": "https://www.openstreetmap.org/way/374400096",
+    "venue_source_url": "https://www.fupa.net/match/fsv-pfaffenhofenilm-m1-tsv-kottern-m1-261121/info",
+    "additional_venue_source_urls": [
+      "https://www.fupa.net/match/fsv-pfaffenhofenilm-m1-fc-ismaning-m1-261107/info",
+      "https://www.fupa.net/match/fsv-pfaffenhofenilm-m1-sv-erlbach-m1-261031/info"
+    ],
+    "club_source_url": "https://www.fupa.net/club/fsv-pfaffenhofenilm",
+    "coordinate_source": "openstreetmap.verified_ground",
+    "coordinate_precision": "ground_complex",
+    "verified_season": "2026/27",
+    "verified_at": "2026-11-30",
+    "notes": "Punkt auf einem Fußballfeld der bestätigten Anlage an der Ingolstädter Straße 50; Zuordnung zum einzelnen Hauptspielfeld nicht gesondert belegt. Wikipedia/Wikidata lieferten keinen geeigneten Stadionpunkt; nach Nominatim-Suche mit OSM-Sportanlagen-/Spielfeldobjekt abgeglichen.",
+    "additional_venue_source_url": "https://pfaffenhofen.de/artikel/staedtisches-stadion-sportgelaende/"
   }
 }

@@ -220,7 +220,7 @@
   "source_season": "2026/27",
   "target_season": "2027/28",
   "is_projection": true,
-  "generated_at": "2026-11-30T09:22:19.418555+00:00",
+  "generated_at": "2026-11-30T11:02:45.202637+00:00",
   "source_priority": [
     "fupa",
     "wikipedia"
@@ -449,7 +449,7 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-11-30T09:22:19.418555+00:00",
+      "generated_at": "2026-11-30T11:02:45.202637+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"
@@ -653,7 +653,7 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-11-30T09:22:19.418566+00:00",
+      "generated_at": "2026-11-30T11:02:45.202647+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"
@@ -1102,7 +1102,143 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-11-30T09:22:19.418570+00:00",
+      "generated_at": "2026-11-30T11:02:45.202651+00:00",
+      "source_priority": [
+        "fupa",
+        "wikipedia"
+      ]
+    },
+    "fourth_tier_fixed": {
+      "reform_rule": "Neue 4. Liga, 2x18, gemeinsamer Qualifikationspool",
+      "promoted_to_3liga": [
+        "FC Rot-Weiß Erfurt",
+        "Hannover 96 II",
+        "Rot-Weiß Oberhausen",
+        "VfR Mannheim"
+      ],
+      "promoted_to_3liga_league": {
+        "Rot-Weiß Oberhausen": "West",
+        "VfR Mannheim": "Südwest",
+        "FC Rot-Weiß Erfurt": "Nordost",
+        "Hannover 96 II": "Nord"
+      },
+      "relegated_from_3liga": [
+        "SC Fortuna Köln",
+        "SC Verl",
+        "SG Sonnenhof Großaspach",
+        "TSV Havelse"
+      ],
+      "origins": {
+        "Borussia Dortmund II": "West",
+        "Sportfreunde Siegen": "West",
+        "Borussia Mönchengladbach II": "West",
+        "FC Gütersloh": "West",
+        "SC Paderborn 07 II": "West",
+        "1. FC Köln II": "West",
+        "Bonner SC": "West",
+        "Westfalia Rhynern": "West",
+        "SGV Heilbronn-Freiberg": "Südwest",
+        "VfR Aalen": "Südwest",
+        "Stuttgarter Kickers": "Südwest",
+        "Kickers Offenbach": "Südwest",
+        "FC 08 Homburg": "Südwest",
+        "SV Eintracht Trier": "Südwest",
+        "TSV Steinbach Haiger": "Südwest",
+        "SC Fortuna Köln": "West",
+        "SC Verl": "West",
+        "SG Sonnenhof Großaspach": "Südwest",
+        "VfB Oldenburg": "Nord",
+        "SC Weiche Flensburg 08": "Nord",
+        "SV Drochtersen/Assel": "Nord",
+        "1. FC Phönix Lübeck": "Nord",
+        "FSV Schöningen": "Nord",
+        "Chemnitzer FC": "Nordost",
+        "Hallescher FC": "Nordost",
+        "FC Erzgebirge Aue": "Nordost",
+        "Greifswalder FC": "Nordost",
+        "BFC Dynamo": "Nordost",
+        "1. FC Lokomotive Leipzig": "Nordost",
+        "FC Memmingen": "Bayern",
+        "TSV 1860 München": "Bayern",
+        "TSV Buchbach": "Bayern",
+        "1. FC Nürnberg II": "Bayern",
+        "FV Illertissen": "Bayern",
+        "SpVgg Unterhaching": "Bayern",
+        "TSV Havelse": "Nord"
+      },
+      "playoff_winner_assumption": "Nord",
+      "source_season": "2026/27",
+      "target_season": "2027/28",
+      "is_projection": true,
+      "generated_at": "2026-11-30T11:02:45.202654+00:00",
+      "source_priority": [
+        "fupa",
+        "wikipedia"
+      ]
+    },
+    "fourth_tier_optimized": {
+      "reform_rule": "Neue 4. Liga, 2x18, gemeinsamer Qualifikationspool",
+      "promoted_to_3liga": [
+        "FC Rot-Weiß Erfurt",
+        "Hannover 96 II",
+        "Rot-Weiß Oberhausen",
+        "VfR Mannheim"
+      ],
+      "promoted_to_3liga_league": {
+        "Rot-Weiß Oberhausen": "West",
+        "VfR Mannheim": "Südwest",
+        "FC Rot-Weiß Erfurt": "Nordost",
+        "Hannover 96 II": "Nord"
+      },
+      "relegated_from_3liga": [
+        "SC Fortuna Köln",
+        "SC Verl",
+        "SG Sonnenhof Großaspach",
+        "TSV Havelse"
+      ],
+      "origins": {
+        "Borussia Dortmund II": "West",
+        "Sportfreunde Siegen": "West",
+        "Borussia Mönchengladbach II": "West",
+        "FC Gütersloh": "West",
+        "SC Paderborn 07 II": "West",
+        "1. FC Köln II": "West",
+        "Bonner SC": "West",
+        "Westfalia Rhynern": "West",
+        "SGV Heilbronn-Freiberg": "Südwest",
+        "VfR Aalen": "Südwest",
+        "Stuttgarter Kickers": "Südwest",
+        "Kickers Offenbach": "Südwest",
+        "FC 08 Homburg": "Südwest",
+        "SV Eintracht Trier": "Südwest",
+        "TSV Steinbach Haiger": "Südwest",
+        "SC Fortuna Köln": "West",
+        "SC Verl": "West",
+        "SG Sonnenhof Großaspach": "Südwest",
+        "VfB Oldenburg": "Nord",
+        "SC Weiche Flensburg 08": "Nord",
+        "SV Drochtersen/Assel": "Nord",
+        "1. FC Phönix Lübeck": "Nord",
+        "FSV Schöningen": "Nord",
+        "Chemnitzer FC": "Nordost",
+        "Hallescher FC": "Nordost",
+        "FC Erzgebirge Aue": "Nordost",
+        "Greifswalder FC": "Nordost",
+        "BFC Dynamo": "Nordost",
+        "1. FC Lokomotive Leipzig": "Nordost",
+        "FC Memmingen": "Bayern",
+        "TSV 1860 München": "Bayern",
+        "TSV Buchbach": "Bayern",
+        "1. FC Nürnberg II": "Bayern",
+        "FV Illertissen": "Bayern",
+        "SpVgg Unterhaching": "Bayern",
+        "TSV Havelse": "Nord"
+      },
+      "playoff_winner_assumption": "Nord",
+      "source_season": "2026/27",
+      "target_season": "2027/28",
+      "is_projection": true,
+      "generated_at": "2026-11-30T11:02:45.202657+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"

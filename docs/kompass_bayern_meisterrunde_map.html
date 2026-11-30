@@ -3,6 +3,7 @@
 <head>
 
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <title>Bayernmodell · Meisterrunde · 4 × 10 · 4. Ebene</title>
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -17,7 +18,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_66cd3c45df3fd2314ca4ea76f3b37e8a {
+                #map_9feb62b84832bffadcf1b9118b6f4e92 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -53,6 +54,7 @@
 </head>
 <body>
 
+    <div class="kompass-map-heading" style="position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1000;max-width:60%;padding:8px 12px;background:white;border:1px solid #ccc;border-radius:6px;font:13px/1.4 sans-serif;text-align:center;"><strong>Bayernmodell · Meisterrunde · 4 × 10 · 4. Ebene</strong></div>
 
     <div style="
       position: fixed;
@@ -68,22 +70,24 @@
       <b>Farben: RL-Herkunft</b><br>
       <span style="color:#2563eb;">●</span> Nord<br><span style="color:#dc2626;">●</span> West<br><span style="color:#16a34a;">●</span> Ost<br><span style="color:#f59e0b;">●</span> Süd / Südwest<br>
       <hr style="border:0;border-top:1px solid #d9e1eb;margin:8px 0;">
+
       <span style="color:gray;">◯</span> Absteiger RL<br>
       <span style="color:#ffd700;">▲</span> Aufsteiger in 3. Liga<br>
       <span style="color:#2f2f2f;">□</span> Absteiger aus 3. Liga (nur Form)<br>
       <span style="color:#2f2f2f;">⬟</span> Aufsteiger aus Oberliga (nur Form)<br>
       <span style="color:#111;">◯</span> Unterschied STD/MATRIX
+
     </div>
 
 
-            <div class="folium-map" id="map_66cd3c45df3fd2314ca4ea76f3b37e8a" ></div>
+            <div class="folium-map" id="map_9feb62b84832bffadcf1b9118b6f4e92" ></div>
 
 </body>
 <script>
 
 
-            var map_66cd3c45df3fd2314ca4ea76f3b37e8a = L.map(
-                "map_66cd3c45df3fd2314ca4ea76f3b37e8a",
+            var map_9feb62b84832bffadcf1b9118b6f4e92 = L.map(
+                "map_9feb62b84832bffadcf1b9118b6f4e92",
                 {
                     center: [50.90635230125, 9.88558842325],
                     crs: L.CRS.EPSG3857,
@@ -100,7 +104,7 @@
 
 
 
-            var tile_layer_2c69540e292ca3508407531ae7811086 = L.tileLayer(
+            var tile_layer_e7aa64a40678442ea072007d8ff28fc8 = L.tileLayer(
                 "https://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -117,33 +121,33 @@
             );
 
 
-            tile_layer_2c69540e292ca3508407531ae7811086.addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            tile_layer_e7aa64a40678442ea072007d8ff28fc8.addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-            var circle_marker_62c52532919876da13941a978defa675 = L.circleMarker(
+            var circle_marker_2eff0b639edb4f556b05c5814698b2cc = L.circleMarker(
                 [53.85827778, 10.68133333],
                 {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_a99458e116daf84f213d53e2f721ba22 = L.popup({
+        var popup_af9cb96ba088d45320297f0fce0f0c84 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_6e3930e3f4c02d5c21d494790343ee49 = $(`<div id="html_6e3930e3f4c02d5c21d494790343ee49" style="width: 100.0%; height: 100.0%;">1. FC Phönix Lübeck (Nord)<br>Stadion: Buniamshof<br><a href="https://www.fussball.de/mannschaft/1fc-phoenix-luebeck-1-fc-phoenix-luebeck-schleswig-holstein/-/saison/2627/team-id/011MIETO5K000000VTVG0001VTR8C1K7" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Buniamshof" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_a99458e116daf84f213d53e2f721ba22.setContent(html_6e3930e3f4c02d5c21d494790343ee49);
+                var html_4ab87b406e01ba90d91ae2dba46129b7 = $(`<div id="html_4ab87b406e01ba90d91ae2dba46129b7" style="width: 100.0%; height: 100.0%;">1. FC Phönix Lübeck (Nord)<br>Stadion: Buniamshof<br><a href="https://www.fussball.de/mannschaft/1fc-phoenix-luebeck-1-fc-phoenix-luebeck-schleswig-holstein/-/saison/2627/team-id/011MIETO5K000000VTVG0001VTR8C1K7" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Buniamshof" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_af9cb96ba088d45320297f0fce0f0c84.setContent(html_4ab87b406e01ba90d91ae2dba46129b7);
 
 
 
-        circle_marker_62c52532919876da13941a978defa675.bindPopup(popup_a99458e116daf84f213d53e2f721ba22)
+        circle_marker_2eff0b639edb4f556b05c5814698b2cc.bindPopup(popup_af9cb96ba088d45320297f0fce0f0c84)
         ;
 
 
 
 
-            circle_marker_62c52532919876da13941a978defa675.bindTooltip(
+            circle_marker_2eff0b639edb4f556b05c5814698b2cc.bindTooltip(
                 `<div>
                      1. FC Phönix Lübeck | Nord
                  </div>`,
@@ -153,30 +157,30 @@
             );
 
 
-            var circle_marker_97bced1727571d41dbd7b99ca646a1d7 = L.circleMarker(
+            var circle_marker_724ebd40e9f1b1155e6ab8517a053265 = L.circleMarker(
                 [51.4925, 7.45444444],
                 {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_ec43e57036c46df60a9b0d26138924ed = L.popup({
+        var popup_125638bc5c887579dbe6181aa6279870 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_21623cc9759c592239f183f3e824e31f = $(`<div id="html_21623cc9759c592239f183f3e824e31f" style="width: 100.0%; height: 100.0%;">Borussia Dortmund II (Nord)<br>RL-Herkunft: West<br>Stadion: Stadion Rote Erde<br><a href="https://www.fupa.net/match/borussia-dortmund-m2-sg-wattenscheid-09-m1-261010/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_Rote_Erde" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_ec43e57036c46df60a9b0d26138924ed.setContent(html_21623cc9759c592239f183f3e824e31f);
+                var html_4dd1913ace60eb8c04c0e61b0f3efb2e = $(`<div id="html_4dd1913ace60eb8c04c0e61b0f3efb2e" style="width: 100.0%; height: 100.0%;">Borussia Dortmund II (Nord)<br>RL-Herkunft: West<br>Stadion: Stadion Rote Erde<br><a href="https://www.fupa.net/match/borussia-dortmund-m2-sg-wattenscheid-09-m1-261010/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_Rote_Erde" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_125638bc5c887579dbe6181aa6279870.setContent(html_4dd1913ace60eb8c04c0e61b0f3efb2e);
 
 
 
-        circle_marker_97bced1727571d41dbd7b99ca646a1d7.bindPopup(popup_ec43e57036c46df60a9b0d26138924ed)
+        circle_marker_724ebd40e9f1b1155e6ab8517a053265.bindPopup(popup_125638bc5c887579dbe6181aa6279870)
         ;
 
 
 
 
-            circle_marker_97bced1727571d41dbd7b99ca646a1d7.bindTooltip(
+            circle_marker_724ebd40e9f1b1155e6ab8517a053265.bindTooltip(
                 `<div>
                      Borussia Dortmund II | Nord | RL-Herkunft: West
                  </div>`,
@@ -186,30 +190,30 @@
             );
 
 
-            var circle_marker_194d8e8d5229c3de4d92af3a2d279eff = L.circleMarker(
+            var circle_marker_0d4aacb6576052ca68d0779ee6ad6e8b = L.circleMarker(
                 [51.891765, 8.388059],
                 {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_5c94cd8770fef56b565d5ecbea654507 = L.popup({
+        var popup_369a2c55bee1d18e8820d5881298e6c8 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_8c2e2b73a9e117c30b33d6bfa9bd9c20 = $(`<div id="html_8c2e2b73a9e117c30b33d6bfa9bd9c20" style="width: 100.0%; height: 100.0%;">FC Gütersloh (Nord)<br>RL-Herkunft: West<br>Stadion: Heidewaldstadion<br><a href="https://www.fupa.net/match/fc-guetersloh-m1-sportfreunde-siegen-m1-261010/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Heidewaldstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_5c94cd8770fef56b565d5ecbea654507.setContent(html_8c2e2b73a9e117c30b33d6bfa9bd9c20);
+                var html_cbe84a656dbc33651c68fe75df793d8b = $(`<div id="html_cbe84a656dbc33651c68fe75df793d8b" style="width: 100.0%; height: 100.0%;">FC Gütersloh (Nord)<br>RL-Herkunft: West<br>Stadion: Heidewaldstadion<br><a href="https://www.fupa.net/match/fc-guetersloh-m1-sportfreunde-siegen-m1-261010/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Heidewaldstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_369a2c55bee1d18e8820d5881298e6c8.setContent(html_cbe84a656dbc33651c68fe75df793d8b);
 
 
 
-        circle_marker_194d8e8d5229c3de4d92af3a2d279eff.bindPopup(popup_5c94cd8770fef56b565d5ecbea654507)
+        circle_marker_0d4aacb6576052ca68d0779ee6ad6e8b.bindPopup(popup_369a2c55bee1d18e8820d5881298e6c8)
         ;
 
 
 
 
-            circle_marker_194d8e8d5229c3de4d92af3a2d279eff.bindTooltip(
+            circle_marker_0d4aacb6576052ca68d0779ee6ad6e8b.bindTooltip(
                 `<div>
                      FC Gütersloh | Nord | RL-Herkunft: West
                  </div>`,
@@ -219,30 +223,30 @@
             );
 
 
-            var circle_marker_411202ed126f825be84f899c494d5941 = L.circleMarker(
+            var circle_marker_c918a9fe1ca7dde5ef6f49b50db64fe4 = L.circleMarker(
                 [52.37658889, 9.7729],
                 {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_1fb5d6279b21331a6cf2fb8463975cdd = L.popup({
+        var popup_07ae5cb02a5c2636bd0ef6c7d7d3f69c = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_445c4f646ed6f496e8bbdc47c744e48d = $(`<div id="html_445c4f646ed6f496e8bbdc47c744e48d" style="width: 100.0%; height: 100.0%;">Hannover 96 II (Nord)<br>Stadion: Eilenriedestadion<br><a href="https://www.fupa.net/match/hannover-96-m2-fsv-schoeningen-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Eilenriedestadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_1fb5d6279b21331a6cf2fb8463975cdd.setContent(html_445c4f646ed6f496e8bbdc47c744e48d);
+                var html_6a657706100374c0e6a72c9481178828 = $(`<div id="html_6a657706100374c0e6a72c9481178828" style="width: 100.0%; height: 100.0%;">Hannover 96 II (Nord)<br>Stadion: Eilenriedestadion<br><a href="https://www.fupa.net/match/hannover-96-m2-fsv-schoeningen-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Eilenriedestadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_07ae5cb02a5c2636bd0ef6c7d7d3f69c.setContent(html_6a657706100374c0e6a72c9481178828);
 
 
 
-        circle_marker_411202ed126f825be84f899c494d5941.bindPopup(popup_1fb5d6279b21331a6cf2fb8463975cdd)
+        circle_marker_c918a9fe1ca7dde5ef6f49b50db64fe4.bindPopup(popup_07ae5cb02a5c2636bd0ef6c7d7d3f69c)
         ;
 
 
 
 
-            circle_marker_411202ed126f825be84f899c494d5941.bindTooltip(
+            circle_marker_c918a9fe1ca7dde5ef6f49b50db64fe4.bindTooltip(
                 `<div>
                      Hannover 96 II | Nord
                  </div>`,
@@ -252,30 +256,30 @@
             );
 
 
-            var circle_marker_8b8ae8eb8b75ca6d6f3397ffe4e365aa = L.circleMarker(
+            var circle_marker_041a20252d91d8fcf8870f2c18edd27a = L.circleMarker(
                 [53.37920556, 7.20337222],
                 {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_4e41b1c0d1e994582657371e7fd2a004 = L.popup({
+        var popup_7116d9ace46051be1b3db755e5fee7f9 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_f00b21359715ea952d391e9d09a62cee = $(`<div id="html_f00b21359715ea952d391e9d09a62cee" style="width: 100.0%; height: 100.0%;">Kickers Emden (Nord)<br>Stadion: Ostfriesland-Stadion<br><a href="https://www.fupa.net/match/bsv-kickers-emden-m1-1-fc-phoenix-luebeck-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Ostfriesland-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_4e41b1c0d1e994582657371e7fd2a004.setContent(html_f00b21359715ea952d391e9d09a62cee);
+                var html_d96cdd45bc6b864e62a5076018395b96 = $(`<div id="html_d96cdd45bc6b864e62a5076018395b96" style="width: 100.0%; height: 100.0%;">Kickers Emden (Nord)<br>Stadion: Ostfriesland-Stadion<br><a href="https://www.fupa.net/match/bsv-kickers-emden-m1-1-fc-phoenix-luebeck-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Ostfriesland-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_7116d9ace46051be1b3db755e5fee7f9.setContent(html_d96cdd45bc6b864e62a5076018395b96);
 
 
 
-        circle_marker_8b8ae8eb8b75ca6d6f3397ffe4e365aa.bindPopup(popup_4e41b1c0d1e994582657371e7fd2a004)
+        circle_marker_041a20252d91d8fcf8870f2c18edd27a.bindPopup(popup_7116d9ace46051be1b3db755e5fee7f9)
         ;
 
 
 
 
-            circle_marker_8b8ae8eb8b75ca6d6f3397ffe4e365aa.bindTooltip(
+            circle_marker_041a20252d91d8fcf8870f2c18edd27a.bindTooltip(
                 `<div>
                      Kickers Emden | Nord
                  </div>`,
@@ -285,30 +289,30 @@
             );
 
 
-            var circle_marker_3b630a3aa37b2567a578d090f51545fc = L.circleMarker(
+            var circle_marker_73559dcb8d4baa027391f6fc8f2ce5fd = L.circleMarker(
                 [51.73138889, 8.71083333],
                 {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_a81f532b0138af044412b05efe266cac = L.popup({
+        var popup_ef63c6a1a35f005c04bedb3315688fd4 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_a9f647971d058400695f28d0c62c13be = $(`<div id="html_a9f647971d058400695f28d0c62c13be" style="width: 100.0%; height: 100.0%;">SC Paderborn 07 II (Nord)<br>RL-Herkunft: West<br>Stadion: Home-Deluxe-Arena<br><a href="https://www.scp07.de/U21/U21.html" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Home-Deluxe-Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_a81f532b0138af044412b05efe266cac.setContent(html_a9f647971d058400695f28d0c62c13be);
+                var html_933496301b839a66e605e6dc4e2e831c = $(`<div id="html_933496301b839a66e605e6dc4e2e831c" style="width: 100.0%; height: 100.0%;">SC Paderborn 07 II (Nord)<br>RL-Herkunft: West<br>Stadion: Home-Deluxe-Arena<br><a href="https://www.scp07.de/U21/U21.html" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Home-Deluxe-Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_ef63c6a1a35f005c04bedb3315688fd4.setContent(html_933496301b839a66e605e6dc4e2e831c);
 
 
 
-        circle_marker_3b630a3aa37b2567a578d090f51545fc.bindPopup(popup_a81f532b0138af044412b05efe266cac)
+        circle_marker_73559dcb8d4baa027391f6fc8f2ce5fd.bindPopup(popup_ef63c6a1a35f005c04bedb3315688fd4)
         ;
 
 
 
 
-            circle_marker_3b630a3aa37b2567a578d090f51545fc.bindTooltip(
+            circle_marker_73559dcb8d4baa027391f6fc8f2ce5fd.bindTooltip(
                 `<div>
                      SC Paderborn 07 II | Nord | RL-Herkunft: West
                  </div>`,
@@ -318,30 +322,30 @@
             );
 
 
-            var circle_marker_70585ed20c55ffffb6b1f91b35e97d51 = L.circleMarker(
+            var circle_marker_d00842310d49a9771470a4eaa66d1cfe = L.circleMarker(
                 [54.7603613, 9.4068663],
                 {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_ed7daf1b40d107be864f7c8aac444659 = L.popup({
+        var popup_e474bb14e940194315fb0b7e3b9b8776 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_1e1d1aba7b3664180624165e7996814b = $(`<div id="html_1e1d1aba7b3664180624165e7996814b" style="width: 100.0%; height: 100.0%;">SC Weiche Flensburg 08 (Nord)<br>Stadion: Manfred-Werner-Stadion<br><a href="https://www.fupa.net/match/sc-weiche-flensburg-08-m1-sv-drochtersenassel-m1-261016/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/159639086" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_ed7daf1b40d107be864f7c8aac444659.setContent(html_1e1d1aba7b3664180624165e7996814b);
+                var html_c226a8f8b44fa306e4db915c3f179802 = $(`<div id="html_c226a8f8b44fa306e4db915c3f179802" style="width: 100.0%; height: 100.0%;">SC Weiche Flensburg 08 (Nord)<br>Stadion: Manfred-Werner-Stadion<br><a href="https://www.fupa.net/match/sc-weiche-flensburg-08-m1-sv-drochtersenassel-m1-261016/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/159639086" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_e474bb14e940194315fb0b7e3b9b8776.setContent(html_c226a8f8b44fa306e4db915c3f179802);
 
 
 
-        circle_marker_70585ed20c55ffffb6b1f91b35e97d51.bindPopup(popup_ed7daf1b40d107be864f7c8aac444659)
+        circle_marker_d00842310d49a9771470a4eaa66d1cfe.bindPopup(popup_e474bb14e940194315fb0b7e3b9b8776)
         ;
 
 
 
 
-            circle_marker_70585ed20c55ffffb6b1f91b35e97d51.bindTooltip(
+            circle_marker_d00842310d49a9771470a4eaa66d1cfe.bindTooltip(
                 `<div>
                      SC Weiche Flensburg 08 | Nord
                  </div>`,
@@ -351,30 +355,30 @@
             );
 
 
-            var circle_marker_822c57d22a0a931746e6931f5af28420 = L.circleMarker(
+            var circle_marker_45435966fb81543c1bd9b401ec76215d = L.circleMarker(
                 [53.7038101, 9.3804659],
                 {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_ba4def50dc6e4220635816a84b93eae3 = L.popup({
+        var popup_8b0e6ee056b95b57386aad6649c894ea = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_d3dcd0d6d356f02ca3f4a0192f19f2a5 = $(`<div id="html_d3dcd0d6d356f02ca3f4a0192f19f2a5" style="width: 100.0%; height: 100.0%;">SV Drochtersen/Assel (Nord)<br>Stadion: Kehdinger Stadion<br><a href="https://www.fupa.net/match/sv-drochtersenassel-m1-sv-todesfelde-m1-261024/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/1110584842" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_ba4def50dc6e4220635816a84b93eae3.setContent(html_d3dcd0d6d356f02ca3f4a0192f19f2a5);
+                var html_f670870274fb5ca9446f90ea2044bbdf = $(`<div id="html_f670870274fb5ca9446f90ea2044bbdf" style="width: 100.0%; height: 100.0%;">SV Drochtersen/Assel (Nord)<br>Stadion: Kehdinger Stadion<br><a href="https://www.fupa.net/match/sv-drochtersenassel-m1-sv-todesfelde-m1-261024/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/1110584842" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_8b0e6ee056b95b57386aad6649c894ea.setContent(html_f670870274fb5ca9446f90ea2044bbdf);
 
 
 
-        circle_marker_822c57d22a0a931746e6931f5af28420.bindPopup(popup_ba4def50dc6e4220635816a84b93eae3)
+        circle_marker_45435966fb81543c1bd9b401ec76215d.bindPopup(popup_8b0e6ee056b95b57386aad6649c894ea)
         ;
 
 
 
 
-            circle_marker_822c57d22a0a931746e6931f5af28420.bindTooltip(
+            circle_marker_45435966fb81543c1bd9b401ec76215d.bindTooltip(
                 `<div>
                      SV Drochtersen/Assel | Nord
                  </div>`,
@@ -384,30 +388,30 @@
             );
 
 
-            var circle_marker_ddfb2ea2d1c0fa424197cb1d2e54fe3c = L.circleMarker(
+            var circle_marker_28fc2c03ee2051f3659b764a4ef44c74 = L.circleMarker(
                 [53.88111111, 10.66888889],
                 {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_2d4c33beb006c4bf4a6e63e67a99c5b9 = L.popup({
+        var popup_774ad5d4e28406de702fa3f6dc4c782a = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_3cd1703829907bbea07724f60c4b2e64 = $(`<div id="html_3cd1703829907bbea07724f60c4b2e64" style="width: 100.0%; height: 100.0%;">VfB Lübeck (Nord)<br>Stadion: Stadion an der Lohmühle<br><a href="https://www.fupa.net/match/vfb-luebeck-m1-fc-st-pauli-m2-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_an_der_Lohmühle" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_2d4c33beb006c4bf4a6e63e67a99c5b9.setContent(html_3cd1703829907bbea07724f60c4b2e64);
+                var html_1bc249a4e95fbf4dbd2ba338e2ee4db0 = $(`<div id="html_1bc249a4e95fbf4dbd2ba338e2ee4db0" style="width: 100.0%; height: 100.0%;">VfB Lübeck (Nord)<br>Stadion: Stadion an der Lohmühle<br><a href="https://www.fupa.net/match/vfb-luebeck-m1-fc-st-pauli-m2-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_an_der_Lohmühle" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_774ad5d4e28406de702fa3f6dc4c782a.setContent(html_1bc249a4e95fbf4dbd2ba338e2ee4db0);
 
 
 
-        circle_marker_ddfb2ea2d1c0fa424197cb1d2e54fe3c.bindPopup(popup_2d4c33beb006c4bf4a6e63e67a99c5b9)
+        circle_marker_28fc2c03ee2051f3659b764a4ef44c74.bindPopup(popup_774ad5d4e28406de702fa3f6dc4c782a)
         ;
 
 
 
 
-            circle_marker_ddfb2ea2d1c0fa424197cb1d2e54fe3c.bindTooltip(
+            circle_marker_28fc2c03ee2051f3659b764a4ef44c74.bindTooltip(
                 `<div>
                      VfB Lübeck | Nord
                  </div>`,
@@ -417,30 +421,30 @@
             );
 
 
-            var circle_marker_b70184b5fbb8bba568e4f1c9eded9abd = L.circleMarker(
+            var circle_marker_c753f598fe7cb5b95f8f921645dafa97 = L.circleMarker(
                 [53.12916667, 8.20638889],
                 {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_e8670b6fbbccfc9e54c50127c6b745aa = L.popup({
+        var popup_c8ad1bde3fe98fe3d3d5afd6cfd6151d = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_f495b77bab5ca781005b874854894a62 = $(`<div id="html_f495b77bab5ca781005b874854894a62" style="width: 100.0%; height: 100.0%;">VfB Oldenburg (Nord)<br>Stadion: Marschweg-Stadion<br><a href="https://www.fupa.net/match/vfb-oldenburg-m1-bsv-kickers-emden-m1-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Marschweg-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_e8670b6fbbccfc9e54c50127c6b745aa.setContent(html_f495b77bab5ca781005b874854894a62);
+                var html_939421a95bd9d7053f24528c73f49d90 = $(`<div id="html_939421a95bd9d7053f24528c73f49d90" style="width: 100.0%; height: 100.0%;">VfB Oldenburg (Nord)<br>Stadion: Marschweg-Stadion<br><a href="https://www.fupa.net/match/vfb-oldenburg-m1-bsv-kickers-emden-m1-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Marschweg-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_c8ad1bde3fe98fe3d3d5afd6cfd6151d.setContent(html_939421a95bd9d7053f24528c73f49d90);
 
 
 
-        circle_marker_b70184b5fbb8bba568e4f1c9eded9abd.bindPopup(popup_e8670b6fbbccfc9e54c50127c6b745aa)
+        circle_marker_c753f598fe7cb5b95f8f921645dafa97.bindPopup(popup_c8ad1bde3fe98fe3d3d5afd6cfd6151d)
         ;
 
 
 
 
-            circle_marker_b70184b5fbb8bba568e4f1c9eded9abd.bindTooltip(
+            circle_marker_c753f598fe7cb5b95f8f921645dafa97.bindTooltip(
                 `<div>
                      VfB Oldenburg | Nord
                  </div>`,
@@ -450,30 +454,30 @@
             );
 
 
-            var circle_marker_148729217f5c82f1854faac6234071d4 = L.circleMarker(
+            var circle_marker_50d49f942d0068ae9043097d6c8f990d = L.circleMarker(
                 [51.30290278, 12.41924167],
                 {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_08499681df42617157a2766db3288252 = L.popup({
+        var popup_854e1ea7ebcd559bfe8494710b1b8ee4 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_1938f7aa58b4f913ea70fcb9b7896780 = $(`<div id="html_1938f7aa58b4f913ea70fcb9b7896780" style="width: 100.0%; height: 100.0%;">1. FC Lokomotive Leipzig (Ost)<br>RL-Herkunft: Nordost<br>Stadion: Bruno-Plache-Stadion<br><a href="https://www.fupa.net/match/1-fc-lokomotive-leipzig-m1-bsg-chemie-leipzig-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Bruno-Plache-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_08499681df42617157a2766db3288252.setContent(html_1938f7aa58b4f913ea70fcb9b7896780);
+                var html_15cde643405912e535a760cdd70b33d9 = $(`<div id="html_15cde643405912e535a760cdd70b33d9" style="width: 100.0%; height: 100.0%;">1. FC Lokomotive Leipzig (Ost)<br>RL-Herkunft: Nordost<br>Stadion: Bruno-Plache-Stadion<br><a href="https://www.fupa.net/match/1-fc-lokomotive-leipzig-m1-bsg-chemie-leipzig-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Bruno-Plache-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_854e1ea7ebcd559bfe8494710b1b8ee4.setContent(html_15cde643405912e535a760cdd70b33d9);
 
 
 
-        circle_marker_148729217f5c82f1854faac6234071d4.bindPopup(popup_08499681df42617157a2766db3288252)
+        circle_marker_50d49f942d0068ae9043097d6c8f990d.bindPopup(popup_854e1ea7ebcd559bfe8494710b1b8ee4)
         ;
 
 
 
 
-            circle_marker_148729217f5c82f1854faac6234071d4.bindTooltip(
+            circle_marker_50d49f942d0068ae9043097d6c8f990d.bindTooltip(
                 `<div>
                      1. FC Lokomotive Leipzig | Ost | RL-Herkunft: Nordost
                  </div>`,
@@ -483,30 +487,30 @@
             );
 
 
-            var circle_marker_2423a2199919e093c1193dc0c2ae3ea0 = L.circleMarker(
+            var circle_marker_c8924aabd677f5e1f3c34677cfe87685 = L.circleMarker(
                 [52.54, 13.4764],
                 {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_6fc2087f2c477b06b06df08a56d5ce2a = L.popup({
+        var popup_e99ca118841f7b4a95f295db9c3d8433 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_723c1c135501b28c29c5d088f8881f83 = $(`<div id="html_723c1c135501b28c29c5d088f8881f83" style="width: 100.0%; height: 100.0%;">BFC Dynamo (Ost)<br>RL-Herkunft: Nordost<br>Stadion: Stadion im Sportforum<br><a href="https://www.fupa.net/match/bfc-dynamo-m1-chemnitzer-fc-m1-261018/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.wikidata.org/wiki/Q551837" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_6fc2087f2c477b06b06df08a56d5ce2a.setContent(html_723c1c135501b28c29c5d088f8881f83);
+                var html_a425c64a5019841aed0620f8c549db13 = $(`<div id="html_a425c64a5019841aed0620f8c549db13" style="width: 100.0%; height: 100.0%;">BFC Dynamo (Ost)<br>RL-Herkunft: Nordost<br>Stadion: Stadion im Sportforum<br><a href="https://www.fupa.net/match/bfc-dynamo-m1-chemnitzer-fc-m1-261018/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.wikidata.org/wiki/Q551837" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_e99ca118841f7b4a95f295db9c3d8433.setContent(html_a425c64a5019841aed0620f8c549db13);
 
 
 
-        circle_marker_2423a2199919e093c1193dc0c2ae3ea0.bindPopup(popup_6fc2087f2c477b06b06df08a56d5ce2a)
+        circle_marker_c8924aabd677f5e1f3c34677cfe87685.bindPopup(popup_e99ca118841f7b4a95f295db9c3d8433)
         ;
 
 
 
 
-            circle_marker_2423a2199919e093c1193dc0c2ae3ea0.bindTooltip(
+            circle_marker_c8924aabd677f5e1f3c34677cfe87685.bindTooltip(
                 `<div>
                      BFC Dynamo | Ost | RL-Herkunft: Nordost
                  </div>`,
@@ -516,30 +520,30 @@
             );
 
 
-            var circle_marker_bf8b6f11ab0b2bcc7689a8e45740d972 = L.circleMarker(
+            var circle_marker_63d1666ba1001a84dabb15f6a116815d = L.circleMarker(
                 [50.84218611, 12.94566944],
                 {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_444b33991d0f4364b9b37007a3d24a59 = L.popup({
+        var popup_77f22be6ecc56625da01c47623d45a99 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_c47c1167220df8c4148dcb1bfe738dcc = $(`<div id="html_c47c1167220df8c4148dcb1bfe738dcc" style="width: 100.0%; height: 100.0%;">Chemnitzer FC (Ost)<br>RL-Herkunft: Nordost<br>Stadion: eins-Stadion an der Gellertstraße<br><a href="https://www.fupa.net/match/chemnitzer-fc-m1-fc-rot-weiss-erfurt-m1-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_an_der_Gellertstraße" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_444b33991d0f4364b9b37007a3d24a59.setContent(html_c47c1167220df8c4148dcb1bfe738dcc);
+                var html_8866470828c9a670e1d1d034707e2c16 = $(`<div id="html_8866470828c9a670e1d1d034707e2c16" style="width: 100.0%; height: 100.0%;">Chemnitzer FC (Ost)<br>RL-Herkunft: Nordost<br>Stadion: eins-Stadion an der Gellertstraße<br><a href="https://www.fupa.net/match/chemnitzer-fc-m1-fc-rot-weiss-erfurt-m1-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_an_der_Gellertstraße" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_77f22be6ecc56625da01c47623d45a99.setContent(html_8866470828c9a670e1d1d034707e2c16);
 
 
 
-        circle_marker_bf8b6f11ab0b2bcc7689a8e45740d972.bindPopup(popup_444b33991d0f4364b9b37007a3d24a59)
+        circle_marker_63d1666ba1001a84dabb15f6a116815d.bindPopup(popup_77f22be6ecc56625da01c47623d45a99)
         ;
 
 
 
 
-            circle_marker_bf8b6f11ab0b2bcc7689a8e45740d972.bindTooltip(
+            circle_marker_63d1666ba1001a84dabb15f6a116815d.bindTooltip(
                 `<div>
                      Chemnitzer FC | Ost | RL-Herkunft: Nordost
                  </div>`,
@@ -549,30 +553,30 @@
             );
 
 
-            var circle_marker_fe9a94cf677e6dd66e1d4b621799bd67 = L.circleMarker(
+            var circle_marker_29ac4bbdbfab5cc5dbd9a3d0fe57411a = L.circleMarker(
                 [50.597755, 12.711264],
                 {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_7b0a0e5ef611ae26f3b0e13205ad928d = L.popup({
+        var popup_27790d3c14521fadded227ce79d7c7a2 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_a67f07d03afde48e04c62d50caae4440 = $(`<div id="html_a67f07d03afde48e04c62d50caae4440" style="width: 100.0%; height: 100.0%;">FC Erzgebirge Aue (Ost)<br>RL-Herkunft: Nordost<br>Stadion: eins-Erzgebirgsstadion<br><a href="https://www.fupa.net/match/fc-erzgebirge-aue-m1-hallescher-fc-m1-261018/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Erzgebirgsstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_7b0a0e5ef611ae26f3b0e13205ad928d.setContent(html_a67f07d03afde48e04c62d50caae4440);
+                var html_adb0258fd6199862b5982f06878d1e3f = $(`<div id="html_adb0258fd6199862b5982f06878d1e3f" style="width: 100.0%; height: 100.0%;">FC Erzgebirge Aue (Ost)<br>RL-Herkunft: Nordost<br>Stadion: eins-Erzgebirgsstadion<br><a href="https://www.fupa.net/match/fc-erzgebirge-aue-m1-hallescher-fc-m1-261018/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Erzgebirgsstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_27790d3c14521fadded227ce79d7c7a2.setContent(html_adb0258fd6199862b5982f06878d1e3f);
 
 
 
-        circle_marker_fe9a94cf677e6dd66e1d4b621799bd67.bindPopup(popup_7b0a0e5ef611ae26f3b0e13205ad928d)
+        circle_marker_29ac4bbdbfab5cc5dbd9a3d0fe57411a.bindPopup(popup_27790d3c14521fadded227ce79d7c7a2)
         ;
 
 
 
 
-            circle_marker_fe9a94cf677e6dd66e1d4b621799bd67.bindTooltip(
+            circle_marker_29ac4bbdbfab5cc5dbd9a3d0fe57411a.bindTooltip(
                 `<div>
                      FC Erzgebirge Aue | Ost | RL-Herkunft: Nordost
                  </div>`,
@@ -582,30 +586,30 @@
             );
 
 
-            var circle_marker_952fa689b6690548c2ec9a749cd72b2b = L.circleMarker(
+            var circle_marker_052e057e150b487b9fea69528cb35977 = L.circleMarker(
                 [50.960227, 11.037247],
                 {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_c8c95e657005bc993fb00f1c70df971a = L.popup({
+        var popup_b51f3e26c8990747f80fa090fd0af4a0 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_c53bbbc38ffbc9ebca4137ab3beed0f1 = $(`<div id="html_c53bbbc38ffbc9ebca4137ab3beed0f1" style="width: 100.0%; height: 100.0%;">FC Rot-Weiß Erfurt (Ost)<br>RL-Herkunft: Nordost<br>Stadion: Steigerwaldstadion<br><a href="https://www.fupa.net/match/fc-rot-weiss-erfurt-m1-fsv-zwickau-m1-261016/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Steigerwaldstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_c8c95e657005bc993fb00f1c70df971a.setContent(html_c53bbbc38ffbc9ebca4137ab3beed0f1);
+                var html_9cc0565457d9165e87d00639db34abb8 = $(`<div id="html_9cc0565457d9165e87d00639db34abb8" style="width: 100.0%; height: 100.0%;">FC Rot-Weiß Erfurt (Ost)<br>RL-Herkunft: Nordost<br>Stadion: Steigerwaldstadion<br><a href="https://www.fupa.net/match/fc-rot-weiss-erfurt-m1-fsv-zwickau-m1-261016/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Steigerwaldstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_b51f3e26c8990747f80fa090fd0af4a0.setContent(html_9cc0565457d9165e87d00639db34abb8);
 
 
 
-        circle_marker_952fa689b6690548c2ec9a749cd72b2b.bindPopup(popup_c8c95e657005bc993fb00f1c70df971a)
+        circle_marker_052e057e150b487b9fea69528cb35977.bindPopup(popup_b51f3e26c8990747f80fa090fd0af4a0)
         ;
 
 
 
 
-            circle_marker_952fa689b6690548c2ec9a749cd72b2b.bindTooltip(
+            circle_marker_052e057e150b487b9fea69528cb35977.bindTooltip(
                 `<div>
                      FC Rot-Weiß Erfurt | Ost | RL-Herkunft: Nordost
                  </div>`,
@@ -615,30 +619,30 @@
             );
 
 
-            var circle_marker_cdea5f054d301e2340da29a71049ca21 = L.circleMarker(
+            var circle_marker_4e99ec1c5bd393637a41ff34190c05f7 = L.circleMarker(
                 [52.1435218, 10.9545348],
                 {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_ca212c6e8d6963dea5f222784a2dfb35 = L.popup({
+        var popup_1a8cdc784c44a655e584a5143a76e77c = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_0ca060281dbf5017684d7bdb17996156 = $(`<div id="html_0ca060281dbf5017684d7bdb17996156" style="width: 100.0%; height: 100.0%;">FSV Schöningen (Ost)<br>RL-Herkunft: Nord<br>Stadion: Elm-Stadion<br><a href="https://www.fupa.net/match/fsv-schoeningen-m1-hamburger-sv-m2-261010/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/237007153" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Punkt innerhalb der Sportanlage<br>Geprüft: 2026-10-14</div>`)[0];
-                popup_ca212c6e8d6963dea5f222784a2dfb35.setContent(html_0ca060281dbf5017684d7bdb17996156);
+                var html_9f0e65b3a2c6958924c5a91d397878be = $(`<div id="html_9f0e65b3a2c6958924c5a91d397878be" style="width: 100.0%; height: 100.0%;">FSV Schöningen (Ost)<br>RL-Herkunft: Nord<br>Stadion: Elm-Stadion<br><a href="https://www.fupa.net/match/fsv-schoeningen-m1-hamburger-sv-m2-261010/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/237007153" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Punkt innerhalb der Sportanlage<br>Geprüft: 2026-10-14</div>`)[0];
+                popup_1a8cdc784c44a655e584a5143a76e77c.setContent(html_9f0e65b3a2c6958924c5a91d397878be);
 
 
 
-        circle_marker_cdea5f054d301e2340da29a71049ca21.bindPopup(popup_ca212c6e8d6963dea5f222784a2dfb35)
+        circle_marker_4e99ec1c5bd393637a41ff34190c05f7.bindPopup(popup_1a8cdc784c44a655e584a5143a76e77c)
         ;
 
 
 
 
-            circle_marker_cdea5f054d301e2340da29a71049ca21.bindTooltip(
+            circle_marker_4e99ec1c5bd393637a41ff34190c05f7.bindTooltip(
                 `<div>
                      FSV Schöningen | Ost | RL-Herkunft: Nord
                  </div>`,
@@ -648,30 +652,30 @@
             );
 
 
-            var circle_marker_988f11fd323876b2361b719310fe0dc8 = L.circleMarker(
+            var circle_marker_7d346e6abe1392c85880a207973f0fd5 = L.circleMarker(
                 [54.09063, 13.41472],
                 {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_0b4221f19d5aa237a8823c90aeaf1400 = L.popup({
+        var popup_24fbb1c21d0fc5eff50ea3af6bd65050 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_e5b6f875cef2689eefc5efbcc96e1d28 = $(`<div id="html_e5b6f875cef2689eefc5efbcc96e1d28" style="width: 100.0%; height: 100.0%;">Greifswalder FC (Ost)<br>RL-Herkunft: Nordost<br>Stadion: Volksstadion Greifswald<br><a href="https://www.fupa.net/match/greifswalder-fc-m1-fc-erzgebirge-aue-m1-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Volksstadion_Greifswald" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_0b4221f19d5aa237a8823c90aeaf1400.setContent(html_e5b6f875cef2689eefc5efbcc96e1d28);
+                var html_7e662c2a7ca8fc3f0c6e12fbc3c87de3 = $(`<div id="html_7e662c2a7ca8fc3f0c6e12fbc3c87de3" style="width: 100.0%; height: 100.0%;">Greifswalder FC (Ost)<br>RL-Herkunft: Nordost<br>Stadion: Volksstadion Greifswald<br><a href="https://www.fupa.net/match/greifswalder-fc-m1-fc-erzgebirge-aue-m1-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Volksstadion_Greifswald" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_24fbb1c21d0fc5eff50ea3af6bd65050.setContent(html_7e662c2a7ca8fc3f0c6e12fbc3c87de3);
 
 
 
-        circle_marker_988f11fd323876b2361b719310fe0dc8.bindPopup(popup_0b4221f19d5aa237a8823c90aeaf1400)
+        circle_marker_7d346e6abe1392c85880a207973f0fd5.bindPopup(popup_24fbb1c21d0fc5eff50ea3af6bd65050)
         ;
 
 
 
 
-            circle_marker_988f11fd323876b2361b719310fe0dc8.bindTooltip(
+            circle_marker_7d346e6abe1392c85880a207973f0fd5.bindTooltip(
                 `<div>
                      Greifswalder FC | Ost | RL-Herkunft: Nordost
                  </div>`,
@@ -681,30 +685,30 @@
             );
 
 
-            var circle_marker_d6ade01b11537c324f6d782b6f156b26 = L.circleMarker(
+            var circle_marker_b9087d6f79befdbfd89a4370fe532d0f = L.circleMarker(
                 [51.46527778, 11.96194444],
                 {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_67d11f8b290aa116df4d0d2dd70037a1 = L.popup({
+        var popup_048e5a405c2cabf2fbe0db74b44ace5b = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_56d85ccbc93713b77cee05e6df4a61d1 = $(`<div id="html_56d85ccbc93713b77cee05e6df4a61d1" style="width: 100.0%; height: 100.0%;">Hallescher FC (Ost)<br>RL-Herkunft: Nordost<br>Stadion: Leuna-Chemie-Stadion<br><a href="https://www.fupa.net/match/hallescher-fc-m1-rsv-eintracht-1949-m1-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Leuna-Chemie-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_67d11f8b290aa116df4d0d2dd70037a1.setContent(html_56d85ccbc93713b77cee05e6df4a61d1);
+                var html_b56f8c4c6eafa897e0ffdd6b1ae87ed1 = $(`<div id="html_b56f8c4c6eafa897e0ffdd6b1ae87ed1" style="width: 100.0%; height: 100.0%;">Hallescher FC (Ost)<br>RL-Herkunft: Nordost<br>Stadion: Leuna-Chemie-Stadion<br><a href="https://www.fupa.net/match/hallescher-fc-m1-rsv-eintracht-1949-m1-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Leuna-Chemie-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_048e5a405c2cabf2fbe0db74b44ace5b.setContent(html_b56f8c4c6eafa897e0ffdd6b1ae87ed1);
 
 
 
-        circle_marker_d6ade01b11537c324f6d782b6f156b26.bindPopup(popup_67d11f8b290aa116df4d0d2dd70037a1)
+        circle_marker_b9087d6f79befdbfd89a4370fe532d0f.bindPopup(popup_048e5a405c2cabf2fbe0db74b44ace5b)
         ;
 
 
 
 
-            circle_marker_d6ade01b11537c324f6d782b6f156b26.bindTooltip(
+            circle_marker_b9087d6f79befdbfd89a4370fe532d0f.bindTooltip(
                 `<div>
                      Hallescher FC | Ost | RL-Herkunft: Nordost
                  </div>`,
@@ -714,30 +718,30 @@
             );
 
 
-            var circle_marker_87b9c061802954c2a7f0c3dd3ecb6fa8 = L.circleMarker(
+            var circle_marker_9f0f7f28c5f09177b23b5e3e16a393d9 = L.circleMarker(
                 [49.945331, 11.587192],
                 {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_a7796186bba224e508747e57189dff09 = L.popup({
+        var popup_6e781952aa9a3471aa294f0a963bbb0a = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_15a006da1564ec926c45654a384a5d32 = $(`<div id="html_15a006da1564ec926c45654a384a5d32" style="width: 100.0%; height: 100.0%;">SpVgg Bayreuth (Ost)<br>RL-Herkunft: Bayern<br>Stadion: Hans-Walter-Wild-Stadion<br><a href="https://www.fupa.net/match/spvgg-bayreuth-m1-vfb-eichstaett-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Hans-Walter-Wild-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_a7796186bba224e508747e57189dff09.setContent(html_15a006da1564ec926c45654a384a5d32);
+                var html_6457f548f478f38a3e23fd1ef9f3f0a1 = $(`<div id="html_6457f548f478f38a3e23fd1ef9f3f0a1" style="width: 100.0%; height: 100.0%;">SpVgg Bayreuth (Ost)<br>RL-Herkunft: Bayern<br>Stadion: Hans-Walter-Wild-Stadion<br><a href="https://www.fupa.net/match/spvgg-bayreuth-m1-vfb-eichstaett-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Hans-Walter-Wild-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_6e781952aa9a3471aa294f0a963bbb0a.setContent(html_6457f548f478f38a3e23fd1ef9f3f0a1);
 
 
 
-        circle_marker_87b9c061802954c2a7f0c3dd3ecb6fa8.bindPopup(popup_a7796186bba224e508747e57189dff09)
+        circle_marker_9f0f7f28c5f09177b23b5e3e16a393d9.bindPopup(popup_6e781952aa9a3471aa294f0a963bbb0a)
         ;
 
 
 
 
-            circle_marker_87b9c061802954c2a7f0c3dd3ecb6fa8.bindTooltip(
+            circle_marker_9f0f7f28c5f09177b23b5e3e16a393d9.bindTooltip(
                 `<div>
                      SpVgg Bayreuth | Ost | RL-Herkunft: Bayern
                  </div>`,
@@ -747,30 +751,30 @@
             );
 
 
-            var circle_marker_1befdfa859b9191dbe79c4371b7d4aa1 = L.circleMarker(
+            var circle_marker_b9ec07b4f4c33d9fc22cd3d854cab782 = L.circleMarker(
                 [52.3663274, 14.0352782],
                 {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_43cf34ed4e11c0fe7f5cade9e14ce476 = L.popup({
+        var popup_871da0552f716d928c9157c99c3840f0 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_516085a6576c277a853ce3d67307a736 = $(`<div id="html_516085a6576c277a853ce3d67307a736" style="width: 100.0%; height: 100.0%;">VSG Altglienicke (Ost)<br>RL-Herkunft: Nordost<br>Stadion: Spree-Arena<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_Nordost_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/96391455" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Punkt innerhalb der Sportanlage<br>Geprüft: 2026-10-14</div>`)[0];
-                popup_43cf34ed4e11c0fe7f5cade9e14ce476.setContent(html_516085a6576c277a853ce3d67307a736);
+                var html_4cce76ee5e1721cfac24c51a7f88050b = $(`<div id="html_4cce76ee5e1721cfac24c51a7f88050b" style="width: 100.0%; height: 100.0%;">VSG Altglienicke (Ost)<br>RL-Herkunft: Nordost<br>Stadion: Spree-Arena<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_Nordost_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/96391455" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Punkt innerhalb der Sportanlage<br>Geprüft: 2026-10-14</div>`)[0];
+                popup_871da0552f716d928c9157c99c3840f0.setContent(html_4cce76ee5e1721cfac24c51a7f88050b);
 
 
 
-        circle_marker_1befdfa859b9191dbe79c4371b7d4aa1.bindPopup(popup_43cf34ed4e11c0fe7f5cade9e14ce476)
+        circle_marker_b9ec07b4f4c33d9fc22cd3d854cab782.bindPopup(popup_871da0552f716d928c9157c99c3840f0)
         ;
 
 
 
 
-            circle_marker_1befdfa859b9191dbe79c4371b7d4aa1.bindTooltip(
+            circle_marker_b9ec07b4f4c33d9fc22cd3d854cab782.bindTooltip(
                 `<div>
                      VSG Altglienicke | Ost | RL-Herkunft: Nordost
                  </div>`,
@@ -780,30 +784,30 @@
             );
 
 
-            var circle_marker_c67e83c1756595526defe6cd4fdd7d8d = L.circleMarker(
+            var circle_marker_3de193bdb487c97536e11ba434370630 = L.circleMarker(
                 [49.43566111, 11.13218056],
                 {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_5746bf8e202d51c7e530019b3790d567 = L.popup({
+        var popup_17b1630eff969ba36be0604e0d5f8dbd = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_5d9a577426cfbe134415f7e4f9464cb9 = $(`<div id="html_5d9a577426cfbe134415f7e4f9464cb9" style="width: 100.0%; height: 100.0%;">1. FC Nürnberg II (Süd)<br>RL-Herkunft: Bayern<br>Stadion: Max-Morlock-Platz<br><a href="https://www.fupa.net/match/1-fc-nuernberg-m2-tsv-aubstadt-m1-261024/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/1._FC_Nürnberg" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_5746bf8e202d51c7e530019b3790d567.setContent(html_5d9a577426cfbe134415f7e4f9464cb9);
+                var html_b1f1af41bfb1ea3bf5682bffcaea6fcf = $(`<div id="html_b1f1af41bfb1ea3bf5682bffcaea6fcf" style="width: 100.0%; height: 100.0%;">1. FC Nürnberg II (Süd)<br>RL-Herkunft: Bayern<br>Stadion: Max-Morlock-Platz<br><a href="https://www.fupa.net/match/1-fc-nuernberg-m2-tsv-aubstadt-m1-261024/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/1._FC_Nürnberg" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_17b1630eff969ba36be0604e0d5f8dbd.setContent(html_b1f1af41bfb1ea3bf5682bffcaea6fcf);
 
 
 
-        circle_marker_c67e83c1756595526defe6cd4fdd7d8d.bindPopup(popup_5746bf8e202d51c7e530019b3790d567)
+        circle_marker_3de193bdb487c97536e11ba434370630.bindPopup(popup_17b1630eff969ba36be0604e0d5f8dbd)
         ;
 
 
 
 
-            circle_marker_c67e83c1756595526defe6cd4fdd7d8d.bindTooltip(
+            circle_marker_3de193bdb487c97536e11ba434370630.bindTooltip(
                 `<div>
                      1. FC Nürnberg II | Süd | RL-Herkunft: Bayern
                  </div>`,
@@ -813,30 +817,30 @@
             );
 
 
-            var circle_marker_0d9fa837cde67d238def1a98f2f57e5d = L.circleMarker(
+            var circle_marker_259dce7af7f37daa725d90a1ecbcd9cc = L.circleMarker(
                 [48.35541667, 10.87611111],
                 {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_cfbf4d422e9d4f46491e8f406f9b6ec9 = L.popup({
+        var popup_303a6ca1e3839cf9f9f0c7d81206c7fa = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_11e6840362b01fe32da088dba1077455 = $(`<div id="html_11e6840362b01fe32da088dba1077455" style="width: 100.0%; height: 100.0%;">FC Augsburg II (Süd)<br>RL-Herkunft: Bayern<br>Stadion: Rosenaustadion<br><a href="https://www.fupa.net/match/fc-augsburg-m2-1-fc-schweinfurt-05-m1-261018/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Rosenaustadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_cfbf4d422e9d4f46491e8f406f9b6ec9.setContent(html_11e6840362b01fe32da088dba1077455);
+                var html_b757efd8ca952327b5b948ea5a8fc416 = $(`<div id="html_b757efd8ca952327b5b948ea5a8fc416" style="width: 100.0%; height: 100.0%;">FC Augsburg II (Süd)<br>RL-Herkunft: Bayern<br>Stadion: Rosenaustadion<br><a href="https://www.fupa.net/match/fc-augsburg-m2-1-fc-schweinfurt-05-m1-261018/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Rosenaustadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_303a6ca1e3839cf9f9f0c7d81206c7fa.setContent(html_b757efd8ca952327b5b948ea5a8fc416);
 
 
 
-        circle_marker_0d9fa837cde67d238def1a98f2f57e5d.bindPopup(popup_cfbf4d422e9d4f46491e8f406f9b6ec9)
+        circle_marker_259dce7af7f37daa725d90a1ecbcd9cc.bindPopup(popup_303a6ca1e3839cf9f9f0c7d81206c7fa)
         ;
 
 
 
 
-            circle_marker_0d9fa837cde67d238def1a98f2f57e5d.bindTooltip(
+            circle_marker_259dce7af7f37daa725d90a1ecbcd9cc.bindTooltip(
                 `<div>
                      FC Augsburg II | Süd | RL-Herkunft: Bayern
                  </div>`,
@@ -846,30 +850,30 @@
             );
 
 
-            var circle_marker_52c7f65c96d23442befa047fdf4bc0a5 = L.circleMarker(
+            var circle_marker_2f7c3133741fae59e71b65aaad8d0cde = L.circleMarker(
                 [47.979242, 10.165114],
                 {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_b479669eea1cd5ad7f28737b37bf1c28 = L.popup({
+        var popup_fa93a3bf972cdf8c628b09f7ce2fadc5 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_8bfd3cb5baccb59516daa97e02f9895b = $(`<div id="html_8bfd3cb5baccb59516daa97e02f9895b" style="width: 100.0%; height: 100.0%;">FC Memmingen (Süd)<br>RL-Herkunft: Bayern<br>Stadion: e-con ArenaPark<br><a href="https://www.fupa.net/match/fc-memmingen-m1-1-fc-nuernberg-m2-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Memminger_Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_b479669eea1cd5ad7f28737b37bf1c28.setContent(html_8bfd3cb5baccb59516daa97e02f9895b);
+                var html_2c4460f2af419a88cf77795ef039d4fa = $(`<div id="html_2c4460f2af419a88cf77795ef039d4fa" style="width: 100.0%; height: 100.0%;">FC Memmingen (Süd)<br>RL-Herkunft: Bayern<br>Stadion: e-con ArenaPark<br><a href="https://www.fupa.net/match/fc-memmingen-m1-1-fc-nuernberg-m2-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Memminger_Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_fa93a3bf972cdf8c628b09f7ce2fadc5.setContent(html_2c4460f2af419a88cf77795ef039d4fa);
 
 
 
-        circle_marker_52c7f65c96d23442befa047fdf4bc0a5.bindPopup(popup_b479669eea1cd5ad7f28737b37bf1c28)
+        circle_marker_2f7c3133741fae59e71b65aaad8d0cde.bindPopup(popup_fa93a3bf972cdf8c628b09f7ce2fadc5)
         ;
 
 
 
 
-            circle_marker_52c7f65c96d23442befa047fdf4bc0a5.bindTooltip(
+            circle_marker_2f7c3133741fae59e71b65aaad8d0cde.bindTooltip(
                 `<div>
                      FC Memmingen | Süd | RL-Herkunft: Bayern
                  </div>`,
@@ -879,30 +883,30 @@
             );
 
 
-            var circle_marker_d66e8b63814be15e4e9e8ed6be570808 = L.circleMarker(
+            var circle_marker_07f059560373f185693206c4c2ef53e8 = L.circleMarker(
                 [48.21797, 10.09233],
                 {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_9effddd2439b6abc52b69b420f02fb31 = L.popup({
+        var popup_49f4ea8fc67bde938c80b23bc83a60c9 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_743f0989e18bcef24c35ecbea4c2e0dd = $(`<div id="html_743f0989e18bcef24c35ecbea4c2e0dd" style="width: 100.0%; height: 100.0%;">FV Illertissen (Süd)<br>RL-Herkunft: Bayern<br>Stadion: Vöhlinstadion<br><a href="https://www.fupa.net/match/fv-illertissen-m1-tsv-buchbach-m1-261016/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Vöhlinstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_9effddd2439b6abc52b69b420f02fb31.setContent(html_743f0989e18bcef24c35ecbea4c2e0dd);
+                var html_f36fbe3d8c22be10c753049a5527eff0 = $(`<div id="html_f36fbe3d8c22be10c753049a5527eff0" style="width: 100.0%; height: 100.0%;">FV Illertissen (Süd)<br>RL-Herkunft: Bayern<br>Stadion: Vöhlinstadion<br><a href="https://www.fupa.net/match/fv-illertissen-m1-tsv-buchbach-m1-261016/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Vöhlinstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_49f4ea8fc67bde938c80b23bc83a60c9.setContent(html_f36fbe3d8c22be10c753049a5527eff0);
 
 
 
-        circle_marker_d66e8b63814be15e4e9e8ed6be570808.bindPopup(popup_9effddd2439b6abc52b69b420f02fb31)
+        circle_marker_07f059560373f185693206c4c2ef53e8.bindPopup(popup_49f4ea8fc67bde938c80b23bc83a60c9)
         ;
 
 
 
 
-            circle_marker_d66e8b63814be15e4e9e8ed6be570808.bindTooltip(
+            circle_marker_07f059560373f185693206c4c2ef53e8.bindTooltip(
                 `<div>
                      FV Illertissen | Süd | RL-Herkunft: Bayern
                  </div>`,
@@ -912,30 +916,30 @@
             );
 
 
-            var circle_marker_0d82ff8ff01747f98f51a9c09fc6d6c7 = L.circleMarker(
+            var circle_marker_e10cfbc7bc9dd100ad8a61dc4d625be4 = L.circleMarker(
                 [49.134918, 9.203432],
                 {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_15be9868bac20b9113bfa5e49757010d = L.popup({
+        var popup_94066ce934a03d35d997bc1bdc0a734b = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_83c27c99f4b811f870961decbf9c12c8 = $(`<div id="html_83c27c99f4b811f870961decbf9c12c8" style="width: 100.0%; height: 100.0%;">SGV Heilbronn-Freiberg (Süd)<br>RL-Herkunft: Südwest<br>Stadion: Frankenstadion Heilbronn<br><a href="https://www.fupa.net/match/sgv-heilbronn-freiberg-m1-sg-barockstadt-fulda-lehnerz-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Frankenstadion_Heilbronn" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_15be9868bac20b9113bfa5e49757010d.setContent(html_83c27c99f4b811f870961decbf9c12c8);
+                var html_15ad61197e6267a93660c0a7b499f420 = $(`<div id="html_15ad61197e6267a93660c0a7b499f420" style="width: 100.0%; height: 100.0%;">SGV Heilbronn-Freiberg (Süd)<br>RL-Herkunft: Südwest<br>Stadion: Frankenstadion Heilbronn<br><a href="https://www.fupa.net/match/sgv-heilbronn-freiberg-m1-sg-barockstadt-fulda-lehnerz-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Frankenstadion_Heilbronn" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_94066ce934a03d35d997bc1bdc0a734b.setContent(html_15ad61197e6267a93660c0a7b499f420);
 
 
 
-        circle_marker_0d82ff8ff01747f98f51a9c09fc6d6c7.bindPopup(popup_15be9868bac20b9113bfa5e49757010d)
+        circle_marker_e10cfbc7bc9dd100ad8a61dc4d625be4.bindPopup(popup_94066ce934a03d35d997bc1bdc0a734b)
         ;
 
 
 
 
-            circle_marker_0d82ff8ff01747f98f51a9c09fc6d6c7.bindTooltip(
+            circle_marker_e10cfbc7bc9dd100ad8a61dc4d625be4.bindTooltip(
                 `<div>
                      SGV Heilbronn-Freiberg | Süd | RL-Herkunft: Südwest
                  </div>`,
@@ -945,30 +949,30 @@
             );
 
 
-            var circle_marker_70f586d58331ada35429bae28b3adad4 = L.circleMarker(
+            var circle_marker_c0e306fae39e36d3099ae9da94f7771b = L.circleMarker(
                 [48.073791, 11.615835],
                 {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_3b4c1222196b4488c9054b750f4c7082 = L.popup({
+        var popup_f340383fe364a3dd6792596abeb6dbbb = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_ee7e8e050d78d64d3ac2acd1c70266f2 = $(`<div id="html_ee7e8e050d78d64d3ac2acd1c70266f2" style="width: 100.0%; height: 100.0%;">SpVgg Unterhaching (Süd)<br>RL-Herkunft: Bayern<br>Stadion: Uhlsport Park<br><a href="https://www.fupa.net/match/spvgg-unterhaching-m1-tsv-landsberg-m1-261013/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Sportpark_Unterhaching" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_3b4c1222196b4488c9054b750f4c7082.setContent(html_ee7e8e050d78d64d3ac2acd1c70266f2);
+                var html_e20b7f47d55d1d30d845610bf7159db7 = $(`<div id="html_e20b7f47d55d1d30d845610bf7159db7" style="width: 100.0%; height: 100.0%;">SpVgg Unterhaching (Süd)<br>RL-Herkunft: Bayern<br>Stadion: Uhlsport Park<br><a href="https://www.fupa.net/match/spvgg-unterhaching-m1-tsv-landsberg-m1-261013/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Sportpark_Unterhaching" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_f340383fe364a3dd6792596abeb6dbbb.setContent(html_e20b7f47d55d1d30d845610bf7159db7);
 
 
 
-        circle_marker_70f586d58331ada35429bae28b3adad4.bindPopup(popup_3b4c1222196b4488c9054b750f4c7082)
+        circle_marker_c0e306fae39e36d3099ae9da94f7771b.bindPopup(popup_f340383fe364a3dd6792596abeb6dbbb)
         ;
 
 
 
 
-            circle_marker_70f586d58331ada35429bae28b3adad4.bindTooltip(
+            circle_marker_c0e306fae39e36d3099ae9da94f7771b.bindTooltip(
                 `<div>
                      SpVgg Unterhaching | Süd | RL-Herkunft: Bayern
                  </div>`,
@@ -978,30 +982,30 @@
             );
 
 
-            var circle_marker_d015caac683e8e65d2db6098d86241e4 = L.circleMarker(
+            var circle_marker_e0e866a3053b9570673b0d3167651a17 = L.circleMarker(
                 [48.754001, 9.188316],
                 {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_d2c9cbd4a4d35c4a891e831d79ca4fa4 = L.popup({
+        var popup_5089f34f4e23812cd340e5a18b3d9b14 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_2e17f5592c32b4d986f3f49bd7d84b44 = $(`<div id="html_2e17f5592c32b4d986f3f49bd7d84b44" style="width: 100.0%; height: 100.0%;">Stuttgarter Kickers (Süd)<br>RL-Herkunft: Südwest<br>Stadion: Gazi-Stadion auf der Waldau<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Gazi-Stadion_auf_der_Waldau" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_d2c9cbd4a4d35c4a891e831d79ca4fa4.setContent(html_2e17f5592c32b4d986f3f49bd7d84b44);
+                var html_312e479d5c4d3a3d3772ad240b8e5831 = $(`<div id="html_312e479d5c4d3a3d3772ad240b8e5831" style="width: 100.0%; height: 100.0%;">Stuttgarter Kickers (Süd)<br>RL-Herkunft: Südwest<br>Stadion: Gazi-Stadion auf der Waldau<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Gazi-Stadion_auf_der_Waldau" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_5089f34f4e23812cd340e5a18b3d9b14.setContent(html_312e479d5c4d3a3d3772ad240b8e5831);
 
 
 
-        circle_marker_d015caac683e8e65d2db6098d86241e4.bindPopup(popup_d2c9cbd4a4d35c4a891e831d79ca4fa4)
+        circle_marker_e0e866a3053b9570673b0d3167651a17.bindPopup(popup_5089f34f4e23812cd340e5a18b3d9b14)
         ;
 
 
 
 
-            circle_marker_d015caac683e8e65d2db6098d86241e4.bindTooltip(
+            circle_marker_e0e866a3053b9570673b0d3167651a17.bindTooltip(
                 `<div>
                      Stuttgarter Kickers | Süd | RL-Herkunft: Südwest
                  </div>`,
@@ -1011,30 +1015,30 @@
             );
 
 
-            var circle_marker_9fc9ff3211d6872752376e8c180ab9b5 = L.circleMarker(
+            var circle_marker_98ebec0542f4a06a22eed5639f28b08e = L.circleMarker(
                 [48.110996, 11.574472],
                 {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_4d481165b3ca7e202f0fbca27cae98ce = L.popup({
+        var popup_084ddbc2dbf44652f2f5d67497430e89 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_ce9114882c491f43fd5852ce88a27383 = $(`<div id="html_ce9114882c491f43fd5852ce88a27383" style="width: 100.0%; height: 100.0%;">TSV 1860 München (Süd)<br>RL-Herkunft: Bayern<br>Stadion: Grünwalder Stadion<br><a href="https://www.fupa.net/match/tsv-1860-muenchen-m1-spvgg-bayreuth-m1-261013/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Städtisches_Stadion_an_der_Grünwalder_Straße" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_4d481165b3ca7e202f0fbca27cae98ce.setContent(html_ce9114882c491f43fd5852ce88a27383);
+                var html_a64d1e72addca9200be7539508428e74 = $(`<div id="html_a64d1e72addca9200be7539508428e74" style="width: 100.0%; height: 100.0%;">TSV 1860 München (Süd)<br>RL-Herkunft: Bayern<br>Stadion: Grünwalder Stadion<br><a href="https://www.fupa.net/match/tsv-1860-muenchen-m1-spvgg-bayreuth-m1-261013/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Städtisches_Stadion_an_der_Grünwalder_Straße" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_084ddbc2dbf44652f2f5d67497430e89.setContent(html_a64d1e72addca9200be7539508428e74);
 
 
 
-        circle_marker_9fc9ff3211d6872752376e8c180ab9b5.bindPopup(popup_4d481165b3ca7e202f0fbca27cae98ce)
+        circle_marker_98ebec0542f4a06a22eed5639f28b08e.bindPopup(popup_084ddbc2dbf44652f2f5d67497430e89)
         ;
 
 
 
 
-            circle_marker_9fc9ff3211d6872752376e8c180ab9b5.bindTooltip(
+            circle_marker_98ebec0542f4a06a22eed5639f28b08e.bindTooltip(
                 `<div>
                      TSV 1860 München | Süd | RL-Herkunft: Bayern
                  </div>`,
@@ -1044,30 +1048,30 @@
             );
 
 
-            var circle_marker_1903cc22359d3631add76f403797fe9c = L.circleMarker(
+            var circle_marker_86c76fa138cef5226a9cf4fdb4432706 = L.circleMarker(
                 [48.31495021, 12.2758913],
                 {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_63d773e85eec5822fd75accffec84257 = L.popup({
+        var popup_31c242fb143f731763bf7264b5992e52 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_576bcd4ea2498d700ab21a9cab5fb14a = $(`<div id="html_576bcd4ea2498d700ab21a9cab5fb14a" style="width: 100.0%; height: 100.0%;">TSV Buchbach (Süd)<br>RL-Herkunft: Bayern<br>Stadion: SMR-Arena<br><a href="https://www.fupa.net/match/tsv-buchbach-m1-fc-augsburg-m2-261013/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/SMR-Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_63d773e85eec5822fd75accffec84257.setContent(html_576bcd4ea2498d700ab21a9cab5fb14a);
+                var html_b621f89285ca104b15e61301567ead32 = $(`<div id="html_b621f89285ca104b15e61301567ead32" style="width: 100.0%; height: 100.0%;">TSV Buchbach (Süd)<br>RL-Herkunft: Bayern<br>Stadion: SMR-Arena<br><a href="https://www.fupa.net/match/tsv-buchbach-m1-fc-augsburg-m2-261013/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/SMR-Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_31c242fb143f731763bf7264b5992e52.setContent(html_b621f89285ca104b15e61301567ead32);
 
 
 
-        circle_marker_1903cc22359d3631add76f403797fe9c.bindPopup(popup_63d773e85eec5822fd75accffec84257)
+        circle_marker_86c76fa138cef5226a9cf4fdb4432706.bindPopup(popup_31c242fb143f731763bf7264b5992e52)
         ;
 
 
 
 
-            circle_marker_1903cc22359d3631add76f403797fe9c.bindTooltip(
+            circle_marker_86c76fa138cef5226a9cf4fdb4432706.bindTooltip(
                 `<div>
                      TSV Buchbach | Süd | RL-Herkunft: Bayern
                  </div>`,
@@ -1077,30 +1081,30 @@
             );
 
 
-            var circle_marker_f9d73bb80dca6f64685eddfaa16c4173 = L.circleMarker(
+            var circle_marker_399659f3b015023893aa82584b79a5cb = L.circleMarker(
                 [48.840545, 10.072193],
                 {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_b699b1cd6fcf93cf4added6f3b6ee1ff = L.popup({
+        var popup_ce8900018d4c59b03dc26193f18512d4 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_f5ae259d88468da4f4079aac99f881bf = $(`<div id="html_f5ae259d88468da4f4079aac99f881bf" style="width: 100.0%; height: 100.0%;">VfR Aalen (Süd)<br>RL-Herkunft: Südwest<br>Stadion: Bediani-Arena<br><a href="https://www.fupa.net/match/vfr-aalen-m1-fc-astoria-walldorf-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Bediani-Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_b699b1cd6fcf93cf4added6f3b6ee1ff.setContent(html_f5ae259d88468da4f4079aac99f881bf);
+                var html_71cec04ca6a0e91b0a3bd1ccb0dbf3ba = $(`<div id="html_71cec04ca6a0e91b0a3bd1ccb0dbf3ba" style="width: 100.0%; height: 100.0%;">VfR Aalen (Süd)<br>RL-Herkunft: Südwest<br>Stadion: Bediani-Arena<br><a href="https://www.fupa.net/match/vfr-aalen-m1-fc-astoria-walldorf-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Bediani-Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_ce8900018d4c59b03dc26193f18512d4.setContent(html_71cec04ca6a0e91b0a3bd1ccb0dbf3ba);
 
 
 
-        circle_marker_f9d73bb80dca6f64685eddfaa16c4173.bindPopup(popup_b699b1cd6fcf93cf4added6f3b6ee1ff)
+        circle_marker_399659f3b015023893aa82584b79a5cb.bindPopup(popup_ce8900018d4c59b03dc26193f18512d4)
         ;
 
 
 
 
-            circle_marker_f9d73bb80dca6f64685eddfaa16c4173.bindTooltip(
+            circle_marker_399659f3b015023893aa82584b79a5cb.bindTooltip(
                 `<div>
                      VfR Aalen | Süd | RL-Herkunft: Südwest
                  </div>`,
@@ -1110,30 +1114,30 @@
             );
 
 
-            var circle_marker_40861815d854210bcbf3de7c87ab83b3 = L.circleMarker(
+            var circle_marker_4b429928f29796b33fef9ec854aa7bb1 = L.circleMarker(
                 [50.90833333, 6.90555556],
                 {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_dd868dba64a440f09c458081bb1f3d93 = L.popup({
+        var popup_735181f41f483fc67b10d56b7897f31d = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_fb2c5d275dcb18cfe809e2f81825c04d = $(`<div id="html_fb2c5d275dcb18cfe809e2f81825c04d" style="width: 100.0%; height: 100.0%;">1. FC Köln II (West)<br>Stadion: Franz-Kremer-Stadion<br><a href="https://www.fupa.net/match/1-fc-koeln-m2-borussia-moenchengladbach-m2-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/RheinEnergieSportpark" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_dd868dba64a440f09c458081bb1f3d93.setContent(html_fb2c5d275dcb18cfe809e2f81825c04d);
+                var html_90ad3e5dff83ee201674bc9aab485f8b = $(`<div id="html_90ad3e5dff83ee201674bc9aab485f8b" style="width: 100.0%; height: 100.0%;">1. FC Köln II (West)<br>Stadion: Franz-Kremer-Stadion<br><a href="https://www.fupa.net/match/1-fc-koeln-m2-borussia-moenchengladbach-m2-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/RheinEnergieSportpark" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_735181f41f483fc67b10d56b7897f31d.setContent(html_90ad3e5dff83ee201674bc9aab485f8b);
 
 
 
-        circle_marker_40861815d854210bcbf3de7c87ab83b3.bindPopup(popup_dd868dba64a440f09c458081bb1f3d93)
+        circle_marker_4b429928f29796b33fef9ec854aa7bb1.bindPopup(popup_735181f41f483fc67b10d56b7897f31d)
         ;
 
 
 
 
-            circle_marker_40861815d854210bcbf3de7c87ab83b3.bindTooltip(
+            circle_marker_4b429928f29796b33fef9ec854aa7bb1.bindTooltip(
                 `<div>
                      1. FC Köln II | West
                  </div>`,
@@ -1143,30 +1147,30 @@
             );
 
 
-            var circle_marker_34c184101efc9693dc3998d0276c8006 = L.circleMarker(
+            var circle_marker_68f0618dadb9c021681ed2e33d1ea690 = L.circleMarker(
                 [50.748125, 7.08449722],
                 {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_da07f58efea18a6f79c504d95c9333cf = L.popup({
+        var popup_a6fa33661b105a357dc9ba99c474474d = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_a893dc8a8741c42376083ca92eacd289 = $(`<div id="html_a893dc8a8741c42376083ca92eacd289" style="width: 100.0%; height: 100.0%;">Bonner SC (West)<br>Stadion: Sportpark Nord<br><a href="https://www.fupa.net/match/bonner-sc-m1-vfb-03-hilden-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Sportpark_Nord_(Bonn)" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_da07f58efea18a6f79c504d95c9333cf.setContent(html_a893dc8a8741c42376083ca92eacd289);
+                var html_c691c47524eb36d95447c800c9809a4b = $(`<div id="html_c691c47524eb36d95447c800c9809a4b" style="width: 100.0%; height: 100.0%;">Bonner SC (West)<br>Stadion: Sportpark Nord<br><a href="https://www.fupa.net/match/bonner-sc-m1-vfb-03-hilden-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Sportpark_Nord_(Bonn)" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_a6fa33661b105a357dc9ba99c474474d.setContent(html_c691c47524eb36d95447c800c9809a4b);
 
 
 
-        circle_marker_34c184101efc9693dc3998d0276c8006.bindPopup(popup_da07f58efea18a6f79c504d95c9333cf)
+        circle_marker_68f0618dadb9c021681ed2e33d1ea690.bindPopup(popup_a6fa33661b105a357dc9ba99c474474d)
         ;
 
 
 
 
-            circle_marker_34c184101efc9693dc3998d0276c8006.bindTooltip(
+            circle_marker_68f0618dadb9c021681ed2e33d1ea690.bindTooltip(
                 `<div>
                      Bonner SC | West
                  </div>`,
@@ -1176,30 +1180,30 @@
             );
 
 
-            var circle_marker_13a9f8130ac76aaca670f3aaa985d9f5 = L.circleMarker(
+            var circle_marker_ac7fec1ca844b604f6da1489cf328900 = L.circleMarker(
                 [51.176594, 6.449062],
                 {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_eeb21b1c1ef18de48af34c45a89a87e4 = L.popup({
+        var popup_98e6ce9236908ced6c5b98a71319018f = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_b3436b215773dde59ee2931cc37480c0 = $(`<div id="html_b3436b215773dde59ee2931cc37480c0" style="width: 100.0%; height: 100.0%;">Borussia Mönchengladbach II (West)<br>Stadion: Grenzlandstadion<br><a href="https://www.fupa.net/match/borussia-moenchengladbach-m2-sv-bergisch-gladbach-09-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Grenzlandstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_eeb21b1c1ef18de48af34c45a89a87e4.setContent(html_b3436b215773dde59ee2931cc37480c0);
+                var html_a6bca2a3c7d058ea0b1fe6ddaead778f = $(`<div id="html_a6bca2a3c7d058ea0b1fe6ddaead778f" style="width: 100.0%; height: 100.0%;">Borussia Mönchengladbach II (West)<br>Stadion: Grenzlandstadion<br><a href="https://www.fupa.net/match/borussia-moenchengladbach-m2-sv-bergisch-gladbach-09-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Grenzlandstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_98e6ce9236908ced6c5b98a71319018f.setContent(html_a6bca2a3c7d058ea0b1fe6ddaead778f);
 
 
 
-        circle_marker_13a9f8130ac76aaca670f3aaa985d9f5.bindPopup(popup_eeb21b1c1ef18de48af34c45a89a87e4)
+        circle_marker_ac7fec1ca844b604f6da1489cf328900.bindPopup(popup_98e6ce9236908ced6c5b98a71319018f)
         ;
 
 
 
 
-            circle_marker_13a9f8130ac76aaca670f3aaa985d9f5.bindTooltip(
+            circle_marker_ac7fec1ca844b604f6da1489cf328900.bindTooltip(
                 `<div>
                      Borussia Mönchengladbach II | West
                  </div>`,
@@ -1209,30 +1213,30 @@
             );
 
 
-            var circle_marker_db0c19bdc95822630913e2f627ee8ba0 = L.circleMarker(
+            var circle_marker_18cff71a0e6e1951eddbcb9bbdbb31ee = L.circleMarker(
                 [49.31611111, 7.355],
                 {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_ba9e3dd8dd7186790b372fe6d1fcaf77 = L.popup({
+        var popup_c78a2f23bc6284cdf6544e62f7b311a8 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_cec489ee4664103da2ee560c161f74d2 = $(`<div id="html_cec489ee4664103da2ee560c161f74d2" style="width: 100.0%; height: 100.0%;">FC 08 Homburg (West)<br>RL-Herkunft: Südwest<br>Stadion: Waldstadion Homburg<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Waldstadion_Homburg" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_ba9e3dd8dd7186790b372fe6d1fcaf77.setContent(html_cec489ee4664103da2ee560c161f74d2);
+                var html_be72bc04ce0a568c98fdec688fe8cf76 = $(`<div id="html_be72bc04ce0a568c98fdec688fe8cf76" style="width: 100.0%; height: 100.0%;">FC 08 Homburg (West)<br>RL-Herkunft: Südwest<br>Stadion: Waldstadion Homburg<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Waldstadion_Homburg" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_c78a2f23bc6284cdf6544e62f7b311a8.setContent(html_be72bc04ce0a568c98fdec688fe8cf76);
 
 
 
-        circle_marker_db0c19bdc95822630913e2f627ee8ba0.bindPopup(popup_ba9e3dd8dd7186790b372fe6d1fcaf77)
+        circle_marker_18cff71a0e6e1951eddbcb9bbdbb31ee.bindPopup(popup_c78a2f23bc6284cdf6544e62f7b311a8)
         ;
 
 
 
 
-            circle_marker_db0c19bdc95822630913e2f627ee8ba0.bindTooltip(
+            circle_marker_18cff71a0e6e1951eddbcb9bbdbb31ee.bindTooltip(
                 `<div>
                      FC 08 Homburg | West | RL-Herkunft: Südwest
                  </div>`,
@@ -1242,30 +1246,30 @@
             );
 
 
-            var circle_marker_9d3d10a3b87edabce15c27ab42e57bb5 = L.circleMarker(
+            var circle_marker_4c2d8614e9b25d03900f0f249e52f893 = L.circleMarker(
                 [50.094743, 8.798646],
                 {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_f193e64bccebe456b5d3fcfd55862b8a = L.popup({
+        var popup_d54e90147dbaa9ccea7f90d836ea617d = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_55300763b2297a4004a18e281de023c5 = $(`<div id="html_55300763b2297a4004a18e281de023c5" style="width: 100.0%; height: 100.0%;">Kickers Offenbach (West)<br>RL-Herkunft: Südwest<br>Stadion: Stadion am Bieberer Berg<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_am_Bieberer_Berg" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_f193e64bccebe456b5d3fcfd55862b8a.setContent(html_55300763b2297a4004a18e281de023c5);
+                var html_cdfcad95091eacdd86852e4cb3920317 = $(`<div id="html_cdfcad95091eacdd86852e4cb3920317" style="width: 100.0%; height: 100.0%;">Kickers Offenbach (West)<br>RL-Herkunft: Südwest<br>Stadion: Stadion am Bieberer Berg<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_am_Bieberer_Berg" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_d54e90147dbaa9ccea7f90d836ea617d.setContent(html_cdfcad95091eacdd86852e4cb3920317);
 
 
 
-        circle_marker_9d3d10a3b87edabce15c27ab42e57bb5.bindPopup(popup_f193e64bccebe456b5d3fcfd55862b8a)
+        circle_marker_4c2d8614e9b25d03900f0f249e52f893.bindPopup(popup_d54e90147dbaa9ccea7f90d836ea617d)
         ;
 
 
 
 
-            circle_marker_9d3d10a3b87edabce15c27ab42e57bb5.bindTooltip(
+            circle_marker_4c2d8614e9b25d03900f0f249e52f893.bindTooltip(
                 `<div>
                      Kickers Offenbach | West | RL-Herkunft: Südwest
                  </div>`,
@@ -1275,30 +1279,30 @@
             );
 
 
-            var circle_marker_74259ca13f7b091250999e5fa20644f4 = L.circleMarker(
+            var circle_marker_c127cb50a87995f27876f54464c006d4 = L.circleMarker(
                 [51.493611, 6.854444],
                 {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_fb8924d919cbe5254a5d58b921dd0f61 = L.popup({
+        var popup_6f539a8e88eec2e01064707c665cb10e = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_bb089491ae1ec91bb1ea95c9e43b4837 = $(`<div id="html_bb089491ae1ec91bb1ea95c9e43b4837" style="width: 100.0%; height: 100.0%;">Rot-Weiß Oberhausen (West)<br>Stadion: Stadion Niederrhein<br><a href="https://www.fupa.net/match/sc-rot-weiss-oberhausen-m1-1-fc-bocholt-m1-261010/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_Niederrhein" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_fb8924d919cbe5254a5d58b921dd0f61.setContent(html_bb089491ae1ec91bb1ea95c9e43b4837);
+                var html_9aba210f5ffa2071c40a22f0a7177a36 = $(`<div id="html_9aba210f5ffa2071c40a22f0a7177a36" style="width: 100.0%; height: 100.0%;">Rot-Weiß Oberhausen (West)<br>Stadion: Stadion Niederrhein<br><a href="https://www.fupa.net/match/sc-rot-weiss-oberhausen-m1-1-fc-bocholt-m1-261010/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_Niederrhein" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_6f539a8e88eec2e01064707c665cb10e.setContent(html_9aba210f5ffa2071c40a22f0a7177a36);
 
 
 
-        circle_marker_74259ca13f7b091250999e5fa20644f4.bindPopup(popup_fb8924d919cbe5254a5d58b921dd0f61)
+        circle_marker_c127cb50a87995f27876f54464c006d4.bindPopup(popup_6f539a8e88eec2e01064707c665cb10e)
         ;
 
 
 
 
-            circle_marker_74259ca13f7b091250999e5fa20644f4.bindTooltip(
+            circle_marker_c127cb50a87995f27876f54464c006d4.bindTooltip(
                 `<div>
                      Rot-Weiß Oberhausen | West
                  </div>`,
@@ -1308,30 +1312,30 @@
             );
 
 
-            var circle_marker_67159f012ea96e3e167de4df0836bf0e = L.circleMarker(
+            var circle_marker_356b09dba5dac864271291a808359a2f = L.circleMarker(
                 [49.76805556, 6.64777778],
                 {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_89c5b97cb1761d431cff1f93b857d04d = L.popup({
+        var popup_b6118168f9a505aaf59d10887b2aff31 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_bae488dd0c61ca07ba0fbe724e578963 = $(`<div id="html_bae488dd0c61ca07ba0fbe724e578963" style="width: 100.0%; height: 100.0%;">SV Eintracht Trier (West)<br>RL-Herkunft: Südwest<br>Stadion: Moselstadion<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Moselstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_89c5b97cb1761d431cff1f93b857d04d.setContent(html_bae488dd0c61ca07ba0fbe724e578963);
+                var html_5c8db8c0f576d1910cb6b5d99c89684f = $(`<div id="html_5c8db8c0f576d1910cb6b5d99c89684f" style="width: 100.0%; height: 100.0%;">SV Eintracht Trier (West)<br>RL-Herkunft: Südwest<br>Stadion: Moselstadion<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Moselstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_b6118168f9a505aaf59d10887b2aff31.setContent(html_5c8db8c0f576d1910cb6b5d99c89684f);
 
 
 
-        circle_marker_67159f012ea96e3e167de4df0836bf0e.bindPopup(popup_89c5b97cb1761d431cff1f93b857d04d)
+        circle_marker_356b09dba5dac864271291a808359a2f.bindPopup(popup_b6118168f9a505aaf59d10887b2aff31)
         ;
 
 
 
 
-            circle_marker_67159f012ea96e3e167de4df0836bf0e.bindTooltip(
+            circle_marker_356b09dba5dac864271291a808359a2f.bindTooltip(
                 `<div>
                      SV Eintracht Trier | West | RL-Herkunft: Südwest
                  </div>`,
@@ -1341,30 +1345,30 @@
             );
 
 
-            var circle_marker_1b7f028bf5d24a039f37daccc0c38326 = L.circleMarker(
+            var circle_marker_a49694c3c2146c77c145484482519b2b = L.circleMarker(
                 [50.85222222, 8.02611111],
                 {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_c808eaa0bb28d4aaa2cc080e44415f9a = L.popup({
+        var popup_404d74679053505635367619a053c236 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_a627be2c376161993f968a32220490f3 = $(`<div id="html_a627be2c376161993f968a32220490f3" style="width: 100.0%; height: 100.0%;">Sportfreunde Siegen (West)<br>Stadion: Leimbachstadion<br><a href="https://www.fupa.net/match/sportfreunde-siegen-m1-sc-rot-weiss-oberhausen-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Leimbachstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_c808eaa0bb28d4aaa2cc080e44415f9a.setContent(html_a627be2c376161993f968a32220490f3);
+                var html_4b7947208ace91e0adbac55be1d14594 = $(`<div id="html_4b7947208ace91e0adbac55be1d14594" style="width: 100.0%; height: 100.0%;">Sportfreunde Siegen (West)<br>Stadion: Leimbachstadion<br><a href="https://www.fupa.net/match/sportfreunde-siegen-m1-sc-rot-weiss-oberhausen-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Leimbachstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_404d74679053505635367619a053c236.setContent(html_4b7947208ace91e0adbac55be1d14594);
 
 
 
-        circle_marker_1b7f028bf5d24a039f37daccc0c38326.bindPopup(popup_c808eaa0bb28d4aaa2cc080e44415f9a)
+        circle_marker_a49694c3c2146c77c145484482519b2b.bindPopup(popup_404d74679053505635367619a053c236)
         ;
 
 
 
 
-            circle_marker_1b7f028bf5d24a039f37daccc0c38326.bindTooltip(
+            circle_marker_a49694c3c2146c77c145484482519b2b.bindTooltip(
                 `<div>
                      Sportfreunde Siegen | West
                  </div>`,
@@ -1374,30 +1378,30 @@
             );
 
 
-            var circle_marker_2a42aa055c6e7de2381b7e0c7509a7e0 = L.circleMarker(
+            var circle_marker_32916455f4c4361a4018706f438793d3 = L.circleMarker(
                 [50.741305, 8.19008],
                 {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_9aeac26038e7be75af189ae1931dd486 = L.popup({
+        var popup_bcd50f26649e3c0167948a0f850c0d95 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_78d551c45543e1e6cfffeade8c5c2215 = $(`<div id="html_78d551c45543e1e6cfffeade8c5c2215" style="width: 100.0%; height: 100.0%;">TSV Steinbach Haiger (West)<br>RL-Herkunft: Südwest<br>Stadion: Sportzentrum Haarwasen Haiger<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/750296487" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Punkt innerhalb der Sportanlage<br>Geprüft: 2026-10-14</div>`)[0];
-                popup_9aeac26038e7be75af189ae1931dd486.setContent(html_78d551c45543e1e6cfffeade8c5c2215);
+                var html_bd3634b1960432676268838546ea209a = $(`<div id="html_bd3634b1960432676268838546ea209a" style="width: 100.0%; height: 100.0%;">TSV Steinbach Haiger (West)<br>RL-Herkunft: Südwest<br>Stadion: Sportzentrum Haarwasen Haiger<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/750296487" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Punkt innerhalb der Sportanlage<br>Geprüft: 2026-10-14</div>`)[0];
+                popup_bcd50f26649e3c0167948a0f850c0d95.setContent(html_bd3634b1960432676268838546ea209a);
 
 
 
-        circle_marker_2a42aa055c6e7de2381b7e0c7509a7e0.bindPopup(popup_9aeac26038e7be75af189ae1931dd486)
+        circle_marker_32916455f4c4361a4018706f438793d3.bindPopup(popup_bcd50f26649e3c0167948a0f850c0d95)
         ;
 
 
 
 
-            circle_marker_2a42aa055c6e7de2381b7e0c7509a7e0.bindTooltip(
+            circle_marker_32916455f4c4361a4018706f438793d3.bindTooltip(
                 `<div>
                      TSV Steinbach Haiger | West | RL-Herkunft: Südwest
                  </div>`,
@@ -1407,30 +1411,30 @@
             );
 
 
-            var circle_marker_99ba7d78e5d84adf661b586e3be0e642 = L.circleMarker(
+            var circle_marker_ad3b117a5e581f9bd5dc3e15b001571a = L.circleMarker(
                 [49.47916667, 8.49944444],
                 {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_66cd3c45df3fd2314ca4ea76f3b37e8a);
+            ).addTo(map_9feb62b84832bffadcf1b9118b6f4e92);
 
 
-        var popup_61e685a6fff573096503d028a80e3512 = L.popup({
+        var popup_d3c9d54cc4730c6003cfa9baf54fa18d = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_dd470fbdfb1e9d273b5fe10a6abf111b = $(`<div id="html_dd470fbdfb1e9d273b5fe10a6abf111b" style="width: 100.0%; height: 100.0%;">VfR Mannheim (West)<br>RL-Herkunft: Südwest<br>Stadion: Rhein-Neckar-Stadion<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Rhein-Neckar-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_61e685a6fff573096503d028a80e3512.setContent(html_dd470fbdfb1e9d273b5fe10a6abf111b);
+                var html_c6c2e8f66e8cd051809c2837212b1d40 = $(`<div id="html_c6c2e8f66e8cd051809c2837212b1d40" style="width: 100.0%; height: 100.0%;">VfR Mannheim (West)<br>RL-Herkunft: Südwest<br>Stadion: Rhein-Neckar-Stadion<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Rhein-Neckar-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_d3c9d54cc4730c6003cfa9baf54fa18d.setContent(html_c6c2e8f66e8cd051809c2837212b1d40);
 
 
 
-        circle_marker_99ba7d78e5d84adf661b586e3be0e642.bindPopup(popup_61e685a6fff573096503d028a80e3512)
+        circle_marker_ad3b117a5e581f9bd5dc3e15b001571a.bindPopup(popup_d3c9d54cc4730c6003cfa9baf54fa18d)
         ;
 
 
 
 
-            circle_marker_99ba7d78e5d84adf661b586e3be0e642.bindTooltip(
+            circle_marker_ad3b117a5e581f9bd5dc3e15b001571a.bindTooltip(
                 `<div>
                      VfR Mannheim | West | RL-Herkunft: Südwest
                  </div>`,

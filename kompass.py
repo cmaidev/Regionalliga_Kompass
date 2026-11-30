@@ -4941,6 +4941,36 @@ def main() -> None:
     kompass_transitions = load_json_file(SEASON_TRANSITIONS_FILE)
     export_current_regionalliga_after_transitions(kompass_transitions)
 
+    from kompass_fourth_tier import build_fourth_tier_models
+    fourth_rows = {
+        league: selection_standings[json.dumps([sources, 0], sort_keys=True)]
+        for league, sources in REGIONALLIGA_TABLE_URLS.items()
+    }
+    fourth_relegated = _pick_3liga_relegated(
+        selection_standings[json.dumps([THIRD_LIGA_TABLE_URLS, 0], sort_keys=True)], 4, allow_reserves=True,
+    )
+    fourth_tier = build_fourth_tier_models(
+        fourth_rows, fourth_relegated, assign_3liga_relegated_to_current_regionalliga(fourth_relegated),
+        SEASON, build_clubs, improve_by_swaps_distance_matrix, is_u23_or_reserve,
+        excluded=[team for group in FORCED_REGIONALLIGA_RELEGATIONS.values() for team in group],
+        oberliga_rows={
+            competition["name"]: selection_standings[json.dumps(
+                [competition["sources"], int(competition.get("wikipedia_table_pick", 0))], sort_keys=True,
+            )] for competition in OBERLIGA_MASTER_COMPETITIONS
+        },
+        oberliga_regions=OBERLIGA_COMPETITION_TO_CURRENT_REGIONALLIGA,
+    )
+    fourth_transitions = {
+        model: {
+            "reform_rule": "Neue 4. Liga, 2x18, gemeinsamer Qualifikationspool",
+            "promoted_to_3liga": sorted(fourth_tier["qualification"]["promoted_to_3liga"]),
+            "promoted_to_3liga_league": fourth_tier["qualification"]["promoted_to_3liga"],
+            "relegated_from_3liga": fourth_relegated,
+            "origins": fourth_tier["qualification"]["origins"],
+            "playoff_winner_assumption": fourth_tier["qualification"]["playoff_winner_assumption"],
+        } for model in fourth_tier["models"]
+    }
+
     # 1b) Alternativmodell "Regionenmodell" als feste Vergleichsvariante erzeugen
     _, regionenmodell_transitions = build_regionenmodell_solution()
 
@@ -4958,6 +4988,7 @@ def main() -> None:
             TRANSITION_MODEL_KOMPASS: kompass_transitions,
             TRANSITION_MODEL_REGIONEN: regionenmodell_transitions,
             TRANSITION_MODEL_BAYERN: bayern_transitions,
+            **fourth_transitions,
         },
     )
 
