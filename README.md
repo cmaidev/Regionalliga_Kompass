@@ -8,14 +8,20 @@ Dieses Projekt berechnet eine geografisch optimierte 4x20-Regionalliga auf Basis
 - Saisonübergänge (Auf-/Abstieg) nachvollziehbar markieren
 
 ## Kernlogik
-- Standardmodus: `12+4+14+2`
-- Zusammensetzung:
-  - je Regionalliga Platz `2-13`
-  - 4 Absteiger aus der 3. Liga
-  - 14 Oberliga-Meister
-  - 2 Zusatzplätze (aktuell Bayern + Nordost)
-- Reserve-/U-Teams sind im aktuellen Reformmodus erlaubt
-- Das gilt auch für Oberliga-Meister und Drittliga-Absteiger; ein Reserve-Meister wird nicht zugunsten des nächsten Erstteams übersprungen.
+- Standardmodus: DFB-Startkontingente mit 60 Regionalligisten, 16 Oberliga-Zugängen und vier separaten Drittliga-Absteigern. Der DFB-Antrag nennt 2027/28 als Qualifikationssaison für den Start 2028/29. Das Projekt wendet die Kontingente auch auf die laufende Quellsaison als Modellrechnung an. [DFB-Antrag zur Qualifikation](https://assets.dfb.de/uploads/000/341/709/original_2026-10-30_Tagesordnung_und_Antr%C3%A4ge_DFB-Bundestag_2026.pdf#page=18)
+- Für den Start wird die vorgeschlagene spätere Oberliga-Verteilung angenommen. Die zuständigen Regionalliga-Träger legen die tatsächliche Aufteilung fest.
+
+| Verbandsgebiet | Startplätze | Aus der Regionalliga | Aus der Oberliga |
+|---|---:|---:|---:|
+| Nord | 15 | 12 | 3 |
+| Nordost | 14 | 11 | 3 |
+| West | 16 | 12 | 4 |
+| Bayern | 14 | 12 | 2 |
+| Südwest | 17 | 13 | 4 |
+| **Gesamt** | **76** | **60** | **16** |
+
+- Die Nord- und Südwest-Aufstiegsrunden nutzen dieselben Punktequotient-Annahmen wie die klassische Projektion. West erhält zwei Plätze für Westfalen und je einen für Mittelrhein und Niederrhein. Bayern erhält je einen Platz aus den beiden Bayernligen. Der gemeinsame Platz Bayern/Nordost geht in jeder Projektion an Nordost. Dafür wird unter den beiden nächstplatzierten berechtigten NOFV-Oberligisten nach Punktequotient entschieden. Die vier Aufsteiger aus den bisherigen Regionalligen zur 3. Liga folgen der bestehenden Direktaufstiegsrotation und derselben Playoff-Annahme wie im klassischen Modell.
+- Die Reserveprüfung nutzt die erfassten ersten Mannschaften aus der 3. Liga, den Regionalligen und Oberligen. Die zwei besten Erstteams der 3. Liga werden als Aufsteiger in die 2. Bundesliga behandelt. Außerhalb dieser 20 Quellligen wird die Lizenzligenzugehörigkeit angenommen. Ein Drittliga-Abstieg eines Ersteams aus der 2. Bundesliga kann damit im Wochenverlauf offenbleiben. Bei einem nicht qualifizierbaren Drittliga-Absteiger stoppt die Auswahl zur Prüfung des Sonderfalls. Endgültige Zulassung und Nachrückentscheidungen setzen die Entscheidungen der zuständigen Stellen voraus.
 - Quellenpriorität: `FuPa -> Wikipedia`
 - Drittliga-Absteiger werden für die Referenzkarte geografisch zugeordnet. Bestehende Zuordnungs-Overrides bleiben erhalten:
   - `TSV Havelse -> Nord`
@@ -40,22 +46,29 @@ Dieses Projekt berechnet eine geografisch optimierte 4x20-Regionalliga auf Basis
 
 ## Vergleichsmodelle
 - `Kompassmodell` bleibt das Standardmodell des Repos.
-- `Regionenmodell` wird zusätzlich als feste Vergleichsvariante exportiert.
-- Projektannahmen für das Regionenmodell:
-  - `West` und `Südwest` bleiben als eigene 20er-Staffeln erhalten.
-  - `Nord`, `Nordost` und `Bayern` bilden zunächst einen gemeinsamen 40er-Block.
-  - Der 40er-Block wird anschließend geografisch balanciert in `Nord` und `Ost` geteilt.
-  - Oberliga-Meister werden zuerst ihrer Makroregion zugeordnet:
-    - `West`: Westfalen, Niederrhein, Mittelrhein
-    - `Südwest`: Baden-Württemberg, Hessen, Rheinland-Pfalz/Saar
-    - `Nord/Nordost/Bayern`: Niedersachsen, Schleswig-Holstein, Hamburg, Bremen, NOFV Nord, NOFV Süd, Bayernliga Nord, Bayernliga Süd
-  - Erzwungene RL-Absteiger werden auch hier übersprungen; fehlende Makroplätze werden mit dem nächsten Oberliga-Kandidaten derselben Makroregion aufgefüllt.
-  - Projektannahme für stabile Folgejahre: `4` Direktaufsteiger in die 3. Liga, RL-Abstieg `West=3`, `Südwest=3`, `Nord/Nordost/Bayern-Block=8`.
-- `Bayern-Vorrunden-Split`:
-  - Jede der 5 bestehenden Regionalligen spielt eine gemeinsame Vorrunde.
-  - Nach der Hinrunde teilt sich die Tabelle: Top-8 jeder RL (5×8 = 40 Teams) bilden **4 geografisch optimierte Meisterrunden-Staffeln à 10 Teams** und spielen dort Aufstiegsplätze zur 3. Liga aus.
-  - Die übrigen Teams bleiben in ihrer bisherigen RL und spielen dort eine Abstiegsrunde (Ligagröße je Staffel variiert).
-  - Hinweis: Die durchschnittliche Auswärtsdistanz der Meisterrunde ist nicht direkt mit dem 4x20-Modell vergleichbar (9 statt 19 Gegner pro Liga).
+
+### Klassische Regionalligen 2027/28
+
+- **Bestehende Struktur** zeigt die fünf Verbandsstaffeln der Folgesaison. Die Projektion übernimmt die Tabellen der Quellsaison 2026/27 und berechnet vier Aufsteiger in die 3. Liga. West, Südwest und Nordost steigen direkt auf. Für Nord gegen Bayern gilt die bestehende Annahme aus `KOMPASS_FOURTH_TIER_PLAYOFF_WINNER`. Die Drittligaplätze 17–20 werden nach Verbandsgebiet zugeordnet.
+- Nord erhält den Niedersachsen-Meister und zwei Teams aus der Aufstiegsrunde (Niedersachsen-Zweiter plus beste Teams aus Bremen, Hamburg und Schleswig-Holstein). Die Projektion setzt für die Runde die beiden besten Punktequotienten an und passt den Abstieg an die Sollstärke 18 an. [NFV-Spielordnung](https://www.nordfv.de/der-nfv/satzung-ordnungen/spielordnung)
+- Nordost erhält die beiden Oberliga-Meister und ermittelt den Abstieg bis zur Sollstärke 18. West erhält je einen Aufsteiger aus Mittelrhein und Niederrhein sowie zwei aus Westfalen. Der West-Abstieg beträgt höchstens vier Vereine. Bei zwei Drittligazugängen ergibt das in der aktuellen Projektion 19 Mannschaften. [NOFV-Regeln](https://www.nofv-online.de/index.php/regionalliga-nordost.html) · [WDFV-Regeln](https://wdfv.de/spielbetrieb/herren-regionalliga-west)
+- Südwest erhält drei Oberliga-Meister sowie den angenommenen Sieger der Aufstiegsrunde der Zweiten (höchster Punktequotient). Abstieg und Höchstzahl folgen dem Verbandsschema für eine 18er-Ausgangsstaffel. [RLSW-Spielordnung](https://res.cloudinary.com/rlsw/image/upload/v1785911302/Spielordnung_RLSW_Stand_Stand_01.08.26_pxvhrg.pdf#page=53)
+- Bayern erhält die beiden Bayernliga-Meister und hat zwei feste Absteiger. Die beiden davor platzierten Regionalligisten sowie die beiden Bayernliga-Zweiten bilden das Relegationsfeld. Die Projektion bevorzugt die Regionalligisten. Bei nur einem freien Platz erhält ihn der besser platzierte Regionalligist. Amtliche Sonderregelungen und endgültige Zulassungen können die Kader ändern. [BFV-Auf- und Abstiegsregelung](https://www.bfv.de/spielbetrieb-verbandsleben/ligabetrieb/regionalliga-bayern)
+- Die fünf Kader, Zu- und Abgänge und Relegationsannahmen stehen in `season_transitions.json` unter `classic_regionalliga`. Die Karte und `kompass_current_regionalliga_after_transitions.csv` verwenden dieselben Kader. Für Quellsaisons außerhalb 2026/27 bleibt die Herkunftszuordnung des Kompass-Pools verfügbar.
+
+### Reisevergleich Kompassmodell und klassische Regionalliga
+
+- Unter **Reisedistanzen → Regionalliga** steht der Vergleich. **Kompass und klassische Regionalliga vergleichen** führt von beiden Karten direkt dorthin. Beide Varianten verwenden dieselbe Quellsaison und dieselben Stadionkoordinaten. Die Vergleichstabelle verwendet die Schnittmenge der Kader und jeweils alle Gegner der betreffenden Staffel. Die Vereine sind absteigend nach der Differenz je Auswärtsfahrt sortiert.
+- Der Vergleich berechnet für jeden gemeinsamen Verein die Saisondifferenz und die Differenz pro Auswärtsfahrt als Kompass minus klassische Regionalliga. Die Saisonwerte berücksichtigen die jeweilige Zahl der Auswärtsspiele. Für den Durchschnitt pro Fahrt werden die Vereinsdifferenzen gleich gewichtet. Die Kilometer zählen Hin- und Rückwege auf Basis der Stadionluftlinie.
+- Alle Vereinswerte stehen auch in `outputs/csv/kompass_regionalliga_travel_comparison.csv`.
+
+### 3. Liga mit 20 oder 22 Teams (BFV 22/5)
+
+- Beide Kader werden aus denselben Quelltabellen von 2. Bundesliga, 3. Liga und den fünf Regionalligen projiziert. Es wird angenommen, dass zwei aufstiegsberechtigte Drittligisten direkt aufsteigen, die beiden direkten Zweitliga-Absteiger in die 3. Liga kommen und der Zweitligist in der Relegation die Klasse hält.
+- Im 20er-Modus steigen die Drittligaplätze 17–20 ab. Vier Regionalliga-Vertreter steigen auf: West, Südwest, der rotierende Direktaufsteiger und der angenommene Playoff-Sieger aus `KOMPASS_FOURTH_TIER_PLAYOFF_WINNER`. Im [BFV-Antrag](https://www.bfv.de/news/sport-politik/2026/11/regionalliga-reform-22-5-antrag-dfb) hält beim Übergang im Sommer 2028 auch Platz 17 die Klasse und alle fünf Regionalliga-Meister steigen direkt auf. Ab dann sind fünf Absteiger pro Saison vorgesehen. Die Modellrechnung verwendet die Quellsaison als Beispiel für diesen Übergang.
+- Unter **Übersicht → Modelle und ihre Karten → 22/5** lassen sich die Karten **20 Teams · geltender Modus** und **22 Teams · BFV-Übergang** wählen. Orange Punkte markieren die beiden zusätzlichen Vereine. Die Stadionpunkte zeigen die Reisebilanz je Verein.
+- Unter **Reisedistanzen → 3. Liga** stehen Gesamtdistanz, Ø Saisondistanz je Team, Ø Auswärtsfahrt und die Mehrkilometer der 20 gemeinsamen Vereine. **Reisevergleich je Verein** führt von beiden Karten direkt dorthin. Jede der 19 bzw. 21 Fahrten zählt dort als Hin- und Rückfahrt (zweifache Luftlinie zwischen den Heimstadien der Quellsaison). Die Vereine sind absteigend nach der Differenz je Auswärtsfahrt sortiert. Die beiden Zugänge ohne Vergleichswert stehen am Ende. Die beiden Karten lassen sich unter `kompass_third_tier_map.html` nebeneinander öffnen.
+- `season_transitions.json` speichert beide Kader unter `third_tier_bfv_22_5`. `kompass_report.py` exportiert die Ergebnisse als `outputs/csv/kompass_third_tier_per_club.csv` und `outputs/csv/kompass_third_tier_summary.csv`. Fehlende Tabellen oder unbestätigte Heimstadien werden im Vergleich ausgewiesen.
 
 ## Optimierung
 
@@ -77,7 +90,7 @@ Dieses Projekt berechnet eine geografisch optimierte 4x20-Regionalliga auf Basis
 - Die Qualifikation und Auffüllung werden bei jedem Lauf aus den bereits eingelesenen Tabellen mit unveränderter Quellenpriorität `FuPa → Wikipedia` erzeugt. Bei dauerhaft festen Grenzen erfordern geografisch ungleich verteilte Auf-/Absteiger in späteren Jahren variable Abstiegszahlen oder Staffelgrößen. Die neue Ausgabe berechnet die einmalige Einführung und die anschließenden Regionalliga-Kader.
 
 ### Stabilität zwischen Neuberechnungen
-- Jeder erfolgreiche vollständige Lauf von `kompass.py` speichert die beste gefundene Kompass-Aufteilung (Rank 1) in `data/recalculation_history/<Quellsaison>_to_<Reformsaison>.json`. Ein vorhandener, konsistenter Ergebnisstand wird beim ersten Lauf als Ausgangsstand übernommen. Die Dateien müssen für Vergleiche über mehrere Wochen erhalten bleiben.
+- `kompass.py` verwendet für die Hauptkarte die beste gespeicherte Aufteilung (Rank 1) des jüngsten abgeschlossenen Sonntags. Das Archiv `data/recalculation_history/<Quellsaison>_to_<Reformsaison>.json` dokumentiert veröffentlichte Berechnungsstände.
 - Im HTML-Report stehen diese persönlichen Läufe unter **Modelle & Details → Archiv einzelner Berechnungsläufe**. Die Hauptkennzahlen zur Stabilität stammen aus dem festen Sonntagsverlauf. Im Laufarchiv zählt ein Staffelwechsel nur bei Vereinen, die in beiden aufeinanderfolgenden Läufen im Pool sind; die Prozentzahl bezieht sich auf diese gemeinsamen Vereine. Staffel-Zugänge/-Abgänge enthalten sowohl Wechsel als auch Pool-Ein-/Austritte.
 - Staffeln werden für jeden Vergleich anhand der größten Mitgliederüberschneidung einander zugeordnet. Ein bloßer Tausch der Kompassnamen zählt nicht als Wechsel. „Veränderte Aufteilungen“ zählt Vergleiche mit mindestens einem Wechsel oder einer Änderung des Pools, keine vollständig ausgetauschten Staffeln.
 - Ein Fingerabdruck der eingelesenen Tabellen unterscheidet geänderte Tabellen von einer erneuten Optimierung bei gleichem Tabellenstand. Änderungen an Regeln oder Suchparametern werden zusätzlich markiert; Wechsel sind kein alleiniger Nachweis für einen Einfluss der Tabellen. Beim übernommenen Ausgangsstand ist der frühere Tabellenstand unbekannt.
@@ -86,26 +99,30 @@ Dieses Projekt berechnet eine geografisch optimierte 4x20-Regionalliga auf Basis
 
 ### Wöchentliche Rekonstruktion
 
-- `python kompass.py` aktualisiert für die laufende Quellsaison automatisch den Sonntagsverlauf. Danach erzeugt `python kompass_report.py` die HTML-Ausgabe und `docs/`. Ein Lauf am Mittwoch, 21.10.2026, verwendet für den Wochenvergleich Sonntag, 18.10.2026; ein aktueller Sonntag wird erst nach Tagesende aufgenommen. Auch mehrere verpasste Sonntage werden nachgeholt, ohne dass an diesen Tagen ein Lauf stattgefunden haben muss.
+- `python kompass.py` aktualisiert zuerst den Sonntagsverlauf und verwendet anschließend denselben jüngsten gespeicherten Stand für die Hauptkarte und die Vergleichsmodelle. Die Drittliga-Varianten lesen beim Aufbau auch die Tabelle der 2. Bundesliga ein. Danach erzeugt `python kompass_report.py` die HTML-Ausgabe und `docs/`. Ein Sonntag wird nach Tagesende aufgenommen. Verpasste Sonntage werden beim nächsten Lauf nachgeholt.
 - `python kompass_weekly.py` kann den Wochenverlauf separat aktualisieren. Die datierten FuPa-Ergebnisse aller 20 Quellligen werden automatisch neu geladen, sobald der Cache den letzten abgeschlossenen Sonntag noch nicht vollständig abdeckt. Deckt er den Sonntag ab, bleibt ein erneuter Lauf in derselben Woche bei diesen Eingaben. `--refresh` lädt unabhängig davon erneut und übernimmt auch nachträgliche Wertungen. Jede geladene Ergebnismenge wird gegen die aktuellen FuPa-Tabellen geprüft. `--through YYYY-MM-DD` begrenzt den Verlauf, `--prepare-only` prüft Tabellen, Auswahlgrenzen und fehlende Stadien ohne Optimierung.
 - Gemeinsamer Stichtag ist Sonntag, 23:59 Uhr in `Europe/Berlin`. Die erste Woche beginnt, sobald **alle 20 Ligen mindestens ein abgeschlossenes Spiel** haben. Ein noch laufender Sonntag wird ausgelassen. Für 2026/27 beginnt der Verlauf am 30.08.2026; Mittelrhein startete als letzte Liga am 28.08.2026. Gezählt wird das tatsächliche Spieldatum, nicht der angesetzte Spieltag; verschobene Spiele fließen erst nach Austragung ein.
 - Abgesagte Spiele (`cancelled`) zählen im Wochenverlauf auch bei eingetragenem Ergebnis nicht als ausgetragen; explizite Sportgerichtswertungen (`verdict`) bleiben erhalten. FuPa kann abgesagte Spiele mit einem `0:0`-Platzhalter als Remis in die Tabelle aufnehmen. Die Validierung akzeptiert ausschließlich Abweichungen, die sich vollständig durch solche konkret identifizierten Spiele erklären lassen: je beteiligtem Verein ein Spiel und ein Punkt, keine Tore. Zur Prüfung der veröffentlichten Reihenfolge werden diese Platzhalter separat berücksichtigt; die rekonstruierten Tabellen und Wochen-Auswahlen enthalten sie nicht. Betroffene Begegnungen stehen mit dem unveränderten Quellergebnis in `cancelled_matches`, die in der Quelltabelle gezählten Fälle zusätzlich in `table_corrections`; JSON-Exporte und HTML-Report weisen diese Korrekturen aus. Sonstige Summen-/Reihenfolgeabweichungen und abgebrochene Spiele mit Ergebnis ohne Sportgerichtswertung stoppen weiterhin den Lauf. Am 28.11.2026 betraf dies VfB Lübeck II–SC Rapid Lübeck und Heider SV–VfR Neumünster; die Absetzungen sind auch auf [FUSSBALL.DE für Rapid Lübeck](https://www.fussball.de/mannschaft/sc-rapid-luebeck-sc-rapid-luebeck-schleswig-holstein/-/saison/2627/team-id/011MIC26NG000000VTVG0001VTR8C1K7) und [Heider SV](https://www.fussball.de/mannschaft/heider-sv-heider-sv-schleswig-holstein/-/saison/2627/team-id/011MIDFNVO000000VTVG0001VTR8C1K7) dokumentiert. Quellenpriorität und Live-Auswahl aus den veröffentlichten Tabellen bleiben unverändert.
 - Das sind Rekonstruktionen mit **heutigem zertifizierten Spielwertungs- und Punktabzugsstand**, keine archivierten damaligen Veröffentlichungen. Nachträgliche Sportgerichtswertungen und Punktabzüge können frühere Wochen verändern. Zwischentabellen werden nach Punkten, Tordifferenz und erzielten Toren sortiert und gegen die veröffentlichte aktuelle Reihenfolge geprüft. Bei FuPa-Ligen mit `direct_comparison` (Niederrhein, Hessen und beide Bayernligen) gilt ab Saisonmitte zuerst der direkte Vergleich der punktgleichen Vereine: Punkte und Tordifferenz, bei mehr als zwei Vereinen zusätzlich erzielte Tore; anschließend die Gesamtwerte. Saisonmitte bedeutet hier mindestens die Hälfte der regulären Hin-/Rückrundenspiele am jeweiligen Stichtag, nicht den heutigen Saisonfortschritt. Das folgt dem [FuPa-Hinweis „wird ab Saisonmitte berücksichtigt“](https://www.fupa.net/league/hessenliga/standing); die Kriterien für Hessen stehen in [§ 55 der HFV-Spielordnung](https://hfv-online.de/wp-content/uploads/2026/11/Spielordnung.pdf). Vollständig gleiche Werte werden alphabetisch geordnet und markiert; Gleichstände über einer Auswahlgrenze werden sichtbar ausgewiesen.
-- Die 80er-Auswahl verwendet dieselbe Reformregel `12+4+14+2`. Nur die geografische Referenzzuordnung der Drittliga-Absteiger zu bisherigen Regionalligen wird beim Vorbereiten ausgelassen; sie beeinflusst die Auswahl nicht. Historische Eingaben dürfen nicht auf heutige Tabellen zurückfallen. Zusätzliche saisonverifizierte Spielstätten für die früheren Wochen stehen in `stadium_overrides.json`.
-- Jede Woche erhält standardmäßig dieselben 50 Startläufe mit festen Seeds, kanonisch sortierten Vereinen und anschließender Elite-Suche (4 Eliten, je 2 Neustarts). Das Wochenprofil nutzt 500/3000/2000 Iterationen für Zentroid-/Matrix-/Komponentensuche und 500/5000/3000 in Phase 2, ohne LNS oder CP-SAT. `--runs` ändert das Budget für alle Wochen gemeinsam. Das Ergebnis ist die beste gefundene Lösung dieses Profils, ohne Optimalitätsgarantie; die Live-Berechnung kann mit größerem Budget anders ausfallen. Identische Pools mit identischen Koordinaten und Suchparametern verwenden dieselbe gespeicherte Lösung.
-- `data/weekly_results_<Saison>.json` bewahrt datierte Ergebnisse und Quellen; `data/weekly_projections/<Quellsaison>_to_<Reformsaison>.json` bewahrt Tabellen, Aufteilungen und Wechselverlauf. Bereits berechnete Sonntagslösungen werden bei identischen Eingaben und Suchparametern aus diesem dauerhaften Archiv wiederverwendet, auch wenn der temporäre Cache in `outputs/` fehlt. Diese Dateien getrennt vom Archiv tatsächlich ausgeführter Live-Neuberechnungen erhalten. Wochenwechsel vergleichen Staffeln nach maximaler Mitgliederüberschneidung; Pool-Eintritte und -Austritte werden separat gezählt.
-- Der HTML-Report gliedert sich in **Übersicht**, **Wochenverlauf** und **Modelle & Details**. Die Übersicht zeigt Live-Karte und Vereinssuche. Der Wochenverlauf zeigt die Stabilität, anklickbare Wochenbalken, Wochenkarten, Quelltabellen, die 80er-Zuordnung und Wechsel je Verein. Seine Kennzahlen basieren unabhängig vom persönlichen Ausführungstag auf Sonntagsständen. Exporte: `outputs/csv/kompass_weekly_changes.csv`, `outputs/csv/kompass_weekly_changes_per_club.csv` und `outputs/json/kompass_weekly_changes.json`. Die erste Woche bildet den Ausgangsstand und hat noch keinen Wechselwert.
-- Die Kartenauswahl gruppiert nach **Kompassmodell**, **Neue 4. Liga**, **Bayernmodell** und **Bestehende Struktur**. Zuerst wird das Modell gewählt, danach eine zugehörige Karte; die letzte Kartenwahl je Modell bleibt beim Wechsel erhalten. Im neuen Viertliga-Modell sind die Karten der vierten Ebene (2×18) und des Regionalliga-Unterbaus auf der fünften Ebene getrennt beschriftet. Aktive Karte, Modellkarten und separat geöffnete Karten zeigen Modell und Ebene; die aktive Ansicht nennt zusätzlich Staffel- und Vereinszahl. Die Kennzahlen am Seitenanfang beziehen sich ausdrücklich auf das 4×20-Kompassmodell.
+- Die 80er-Auswahl verwendet dieselben DFB-Startkontingente, einschließlich des gemeinsamen Oberliga-Platzes für Nordost. Nur die geografische Referenzzuordnung der Drittliga-Absteiger zu bisherigen Regionalligen wird beim Vorbereiten ausgelassen. Historische Eingaben dürfen nicht auf heutige Tabellen zurückfallen. Die Auswahl der bisherigen 14 Sonntage benötigt zusätzlich die OBI-Arena des FC Eintracht Rheine, belegt durch das Heimspiel gegen SC Verl II. [Spielstätte bei FuPa](https://www.fupa.net/club/fc-eintracht-rheine) · [Stadionkoordinaten](https://de.wikipedia.org/wiki/BA.rena)
+- Jeder neue Sonntagsstand erhält das volle Kompass-Suchprofil mit standardmäßig 500 Startläufen plus zehn festen Startverteilungen, Elite-Neustarts, LNS und optional CP-SAT. Das Ergebnis ist die beste gefundene Lösung dieses Suchbudgets. Identische Vereinspools mit identischen Koordinaten, Regeln und Suchparametern verwenden dieselbe gespeicherte Lösung. Eine erneute Ausführung für einen bereits vollständig exportierten Sonntagsstand überspringt auch die Exportberechnungen.
+- Die Umstellung vom früheren Wochenprofil mit 50 Startläufen auf das volle Profil erfordert eine einmalige Neuberechnung der bisherigen Wochen. Ein fertig optimierter Sonntag wird während des Laufs sofort in `outputs/weekly_reconstruction/` gespeichert, sodass ein unterbrochener Lauf dort fortgesetzt werden kann. Mit `python kompass_weekly.py --prepare-only --through 2026-11-29` lässt sich die Auswahl der ersten 14 Sonntagsstände ohne Optimierung prüfen.
+- `data/weekly_results_<Saison>.json` bewahrt datierte Ergebnisse und Quellen. `data/weekly_projections/<Quellsaison>_to_<Reformsaison>.json` enthält Tabellen, Aufteilungen, Suchergebnisse samt Rängen und Wechselverlauf. Bereits berechnete Sonntagslösungen werden auch bei fehlendem temporären Cache aus diesem Archiv wiederverwendet. `--runs` beziehungsweise `KOMPASS_MULTI_START_RUNS` ändern das Profil für alle Wochen eines Laufs. Wochenwechsel vergleichen Staffeln nach maximaler Mitgliederüberschneidung; Pool-Eintritte und -Austritte werden separat gezählt.
+- Der HTML-Report gliedert sich in **Übersicht**, **Wochenverlauf**, **Reisedistanzen** und **Modelle & Details**. Die Übersicht zeigt die Karte des jüngsten gespeicherten Sonntags und die Vereinssuche. **Reisedistanzen** bündelt die beiden direkten Vergleiche, Kartenkennzahlen und Diagramme. **Modelle & Details** enthält die Regeln, Kaderannahmen und das Berechnungsarchiv. Der Wochenverlauf zeigt die Stabilität, anklickbare Wochenbalken, Wochenkarten, Quelltabellen, die 80er-Zuordnung und Wechsel je Verein. Über der Wochenkarte stehen die durchschnittliche Auswärtsdistanz (Hin- und Rückfahrt) und die Veränderung gegenüber dem vorherigen Sonntag. Exporte: `outputs/csv/kompass_weekly_changes.csv`, `outputs/csv/kompass_weekly_changes_per_club.csv` und `outputs/json/kompass_weekly_changes.json`. Die erste Woche bildet den Ausgangsstand und hat noch keinen Wechselwert.
+- Die Kartenauswahl gruppiert nach **Kompassmodell**, **Neue 4. Liga**, **22/5** und **Bestehende Struktur**. Zuerst wird das Modell gewählt, danach eine zugehörige Karte; die letzte Kartenwahl je Modell bleibt beim Wechsel erhalten. Im neuen Viertliga-Modell sind die Karten der vierten Ebene (2×18) und des Regionalliga-Unterbaus auf der fünften Ebene getrennt beschriftet. Die durchschnittliche Auswärtsdistanz der ausgewählten Variante steht direkt über der Karte. **Ø Auswärtsfahrt nach Modell vergleichen** öffnet darunter die Tabelle mit Reiseweiten und Auswärtsspielen aller Szenarien. Jeder Eintrag führt zur jeweiligen Karte.
 
 ### Wunschlisten-Optimierung
 - Standardmäßig deaktiviert (`KOMPASS_WISH_SA_ENABLED=0`) und nicht im Report angeboten.
-- Die reine Summe erfüllter Top-19-Wünsche ignoriert die Entfernung zu den übrigen Gegnern. Im Lauf für 2026/27 brachte die Variante nur 13 zusätzliche Wünsche, erhöhte aber die längste Reise von rund 500 auf 780 km und verlegte Freiburg II, Oberachern und Mechtersheim in die Ost-Staffel.
+- Die reine Summe erfüllter Top-19-Wünsche ignoriert die Entfernung zu den übrigen Gegnern. Im Lauf für 2026/27 brachte die Variante nur 13 zusätzliche Wünsche, erhöhte aber die längste Hin- und Rückreise von rund 1.000 auf 1.560 km und verlegte Freiburg II, Oberachern und Mechtersheim in die Ost-Staffel.
 - Acht Neustarts mit Reisegrenzen aus der Matrix-Lösung und ein 120-Sekunden-Solverlauf fanden keine bessere zulässige Coverage. Das ist keine Optimalitätsgarantie.
 - Bei experimenteller Aktivierung mit `KOMPASS_WISH_SA_ENABLED=1` werden nur Ergebnisse exportiert und angezeigt, die mehr Wünsche erfüllen und weder die längste Reise noch den höchsten Vereinsdurchschnitt der Matrix-Lösung überschreiten. Alte oder verworfene Wunschlisten-Karten werden aus dem Report und `docs/` entfernt.
 
 ### Metriken
-- **Durchschnittliche Auswärtsreise (km)**: Für jeden Club der Durchschnitt der Entfernungen zu allen 19 Ligagegnern, dann Mittelwert über alle 80 Clubs. Die intuitive Kennzahl — z.B. "ein Club fährt im Schnitt 141 km pro Auswärtsfahrt".
-- **Intra-Pair-Summe (km)**: Summe aller paarweisen Distanzen innerhalb jeder Liga (4 x 190 = 760 Paare). Das ist die Zielfunktion, die der Optimierer minimiert. Zusammenhang: `Ø Auswärtsreise = Intra-Pair-Summe / 760`.
+
+- **Verein vergleichen** zeigt Auswärtsspiele, Saisondistanz und Ø Auswärtsfahrt je Szenario. Bei zwei Kadern stehen die Werte und ihre Differenzen nebeneinander. Unter **Neue 4. Liga** werden für qualifizierte Vereine feste Blöcke und geografische Optimierung verglichen. Vereine im Regionalliga-Unterbau sehen dort ihre Kennzahlen für die fünfte Ebene. **Link zum Vereinsvergleich** öffnet die Auswahl direkt über die URL. **Modellzuordnungen** gruppiert die Staffeln des Vereins nach Modell.
+- Alle Reisewerte im HTML-Report und in den Reise-CSV-Exporten zählen Hin- und Rückwege als doppelte Stadionluftlinie. Die beiden direkten Vergleiche zeigen Mittelwert, Median und kleinste bis größte Differenz unter den gemeinsamen Vereinen. Interne Such- und Verlaufsdaten behalten ihre Einheiten für die Wiederverwendung bestehender Berechnungen.
+- **Durchschnittliche Auswärtsreise (km)** ist der Mittelwert der Vereinsdurchschnitte. Pro Verein zählt zu jedem der 19 Ligagegner ein Hin- und Rückweg.
+- **Intra-Pair-Summe (km)** ist die interne Summe der einfachen Luftlinie aller Paare innerhalb jeder Liga (4 × 190 = 760 Paare). Der Optimierer minimiert diese Summe. Für die Anzeige gilt `Ø Auswärtsreise = 2 × Intra-Pair-Summe / 760`.
 
 ### 3-Phasen-Heuristik
 
@@ -150,9 +167,6 @@ Neben KMeans werden 10 verschiedene Start-Seeds verwendet, um lokale Optima zu v
 ### CSV (`outputs/csv/`)
 - `kompass_regionalliga_4x20.csv` — Rank 1 (Hauptausgabe)
 - `kompass_current_regionalliga_after_transitions.csv` — bisherige 5 Regionalligen nach Auf-/Abstieg als Referenzkarte
-- `kompass_regionalliga_4x20_regionenmodell.csv` — feste Regionenmodell-Variante
-- `kompass_bayern_meisterrunde.csv` — Bayern-Vorrunden-Split: Meisterrunde (4×10, geografisch optimiert)
-- `kompass_bayern_abstiegsrunde.csv` — Bayern-Vorrunden-Split: Abstiegsrunde (5 RL, variable Größe)
 - `kompass_regionalliga_4x20_matrix_rank2.csv` bis `_rank10.csv` — weitere Top-Lösungen
 - `kompass_regionalliga_4x20_matrix_worst.csv` — schlechteste Lösung
 - `kompass_regionalliga_4x20_initial*.csv` — verschiedene Initialverteilungen
@@ -168,12 +182,9 @@ Neben KMeans werden 10 verschiedene Start-Seeds verwendet, um lokale Optima zu v
 - `index.html` — Übersichtsseite mit Kartenschalten
 - `kompass_regionalliga_4x20_map.html` — Rank 1 Karte
 - `kompass_current_regionalliga_after_transitions_map.html` — bisherige 5 Regionalligen nach Auf-/Abstieg
-- `kompass_regionalliga_4x20_map_regionenmodell.html` — Regionenmodell-Karte
-- `kompass_bayern_meisterrunde_map.html` — Bayern-Vorrunden-Split: Meisterrunde
-- `kompass_bayern_abstiegsrunde_map.html` — Bayern-Vorrunden-Split: Abstiegsrunde
 - `kompass_regionalliga_4x20_map_initial.html` — Initialverteilung
 - `kompass_regionalliga_4x20_map_worst.html` — schlechteste Lösung
-- Vergleichskarten (u.a. Rank 1 vs Regionenmodell, Initial vs Rank 1, Rank 1 vs Worst)
+- Vergleichskarten (u.a. Initial vs Rank 1, Rank 1 vs Worst)
 
 ## Schnellstart
 ```powershell

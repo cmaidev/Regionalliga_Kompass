@@ -1,21 +1,21 @@
 {
   "promoted_to_3liga": [
-    "FC Memmingen",
     "FC Rot-Weiß Erfurt",
     "Hannover 96 II",
     "Rot-Weiß Oberhausen",
     "VfR Mannheim"
   ],
   "promoted_to_3liga_league": {
-    "Hannover 96 II": "Nord",
-    "FC Rot-Weiß Erfurt": "Nordost",
     "Rot-Weiß Oberhausen": "West",
-    "FC Memmingen": "Bayern",
-    "VfR Mannheim": "Südwest"
+    "VfR Mannheim": "Südwest",
+    "FC Rot-Weiß Erfurt": "Nordost",
+    "Hannover 96 II": "Nord"
   },
   "relegated_from_regionalliga": [
     "1. FC Kaiserslautern II",
+    "1. FC Schweinfurt 05",
     "1. FSV Mainz 05 II",
+    "BSG Chemie Leipzig",
     "Bremer SV",
     "DJK Vilzing",
     "Eintracht Norderstedt",
@@ -23,12 +23,13 @@
     "FSV 63 Luckenwalde",
     "HSC Hannover",
     "Hertha BSC II",
-    "KSV Hessen Kassel",
     "RSV Eintracht 1949",
+    "SC Eltersdorf",
     "SC Wiedenbrück",
     "SG Barockstadt Fulda-Lehnerz",
     "SG Wattenscheid 09",
     "SSV Ulm 1846",
+    "SV Babelsberg 03",
     "SV Bergisch Gladbach 09",
     "SV Rödinghausen",
     "SV Tasmania Berlin",
@@ -45,6 +46,8 @@
     "FC St. Pauli II": "Nord",
     "SV Todesfelde": "Nord",
     "Eintracht Norderstedt": "Nord",
+    "BSG Chemie Leipzig": "Nordost",
+    "SV Babelsberg 03": "Nordost",
     "Hertha BSC II": "Nordost",
     "SV Tasmania Berlin": "Nordost",
     "RSV Eintracht 1949": "Nordost",
@@ -54,12 +57,13 @@
     "SG Wattenscheid 09": "West",
     "SC Wiedenbrück": "West",
     "Sportfreunde Lotte": "West",
+    "1. FC Schweinfurt 05": "Bayern",
+    "SC Eltersdorf": "Bayern",
     "DJK Vilzing": "Bayern",
     "SpVgg Ansbach 09": "Bayern",
     "TSV Aubstadt": "Bayern",
     "SpVgg Greuther Fürth II": "Bayern",
     "TSV Landsberg": "Bayern",
-    "KSV Hessen Kassel": "Südwest",
     "SSV Ulm 1846": "Südwest",
     "1. FC Kaiserslautern II": "Südwest",
     "1. FSV Mainz 05 II": "Südwest",
@@ -79,19 +83,21 @@
   },
   "promoted_from_oberliga": [
     "SV Wilhelmshaven",
-    "FC Kilia Kiel",
-    "USC Paloma",
     "SV Hemelingen",
-    "1. FC Gievenbeck",
-    "SpVg Schonnebeck",
-    "FC Wegberg-Beeck",
+    "FC Kilia Kiel",
     "BSV Eintracht Mahlsdorf",
     "VfB Germania Halberstadt",
+    "ZFC Meuselwitz",
+    "1. FC Gievenbeck",
+    "SC RW Maaslingen",
+    "SpVg Schonnebeck",
+    "FC Wegberg-Beeck",
+    "ASV Cham",
+    "TSV 1880 Wasserburg",
     "TSG Backnang",
     "TSV Eintracht Stadtallendorf",
     "TuS Mechtersheim",
-    "ASV Cham",
-    "TSV 1880 Wasserburg"
+    "TSV Schott Mainz"
   ],
   "current_regionalliga_after_transitions": {
     "Nord": [
@@ -107,18 +113,16 @@
       "SV Drochtersen/Assel",
       "SV Hemelingen",
       "SV Wilhelmshaven",
-      "TSV Havelse",
-      "USC Paloma",
       "VfB Lübeck",
       "VfB Oldenburg",
-      "Werder Bremen II"
+      "Werder Bremen II",
+      "TSV Havelse"
     ],
     "Nordost": [
       "1. FC Lokomotive Leipzig",
       "1. FC Magdeburg II",
       "BFC Dynamo",
       "BFC Preussen",
-      "BSG Chemie Leipzig",
       "BSV Eintracht Mahlsdorf",
       "Chemnitzer FC",
       "FC Carl Zeiss Jena",
@@ -126,9 +130,9 @@
       "FSV Zwickau",
       "Greifswalder FC",
       "Hallescher FC",
-      "SV Babelsberg 03",
       "VfB Germania Halberstadt",
-      "VSG Altglienicke"
+      "VSG Altglienicke",
+      "ZFC Meuselwitz"
     ],
     "West": [
       "1. FC Bocholt",
@@ -140,23 +144,23 @@
       "FC Gütersloh",
       "FC Schalke 04 II",
       "FC Wegberg-Beeck",
-      "SC Fortuna Köln",
       "SC Paderborn 07 II",
-      "SC Verl",
+      "SC RW Maaslingen",
       "Sportfreunde Siegen",
       "SpVg Schonnebeck",
       "VfB 03 Hilden",
       "VfL Bochum II",
-      "Westfalia Rhynern"
+      "Westfalia Rhynern",
+      "SC Fortuna Köln",
+      "SC Verl"
     ],
     "Bayern": [
       "1. FC Nürnberg II",
-      "1. FC Schweinfurt 05",
       "ASV Cham",
       "FC Augsburg II",
       "FC Bayern München II",
+      "FC Memmingen",
       "FV Illertissen",
-      "SC Eltersdorf",
       "SpVgg Bayreuth",
       "SpVgg Unterhaching",
       "TSV 1860 München",
@@ -172,55 +176,81 @@
       "FC-Astoria Walldorf",
       "FSV Frankfurt",
       "Kickers Offenbach",
+      "KSV Hessen Kassel",
       "SC Freiburg II",
-      "SG Sonnenhof Großaspach",
       "SGV Heilbronn-Freiberg",
       "Stuttgarter Kickers",
       "SV Eintracht Trier",
       "SV Sandhausen",
       "TSG Backnang",
       "TSV Eintracht Stadtallendorf",
+      "TSV Schott Mainz",
       "TSV Steinbach Haiger",
       "TuS Mechtersheim",
-      "VfR Aalen"
+      "VfR Aalen",
+      "SG Sonnenhof Großaspach"
     ]
   },
-  "reform_rule": "12+4+14+2",
-  "extra_startplaces": {
-    "Bayern": 1,
-    "Nordost": 1
+  "reform_rule": "DFB-Startkontingente (60+16+4)",
+  "reform_qualification": {
+    "proposal_url": "https://assets.dfb.de/uploads/000/341/709/original_2026-10-30_Tagesordnung_und_Antr%C3%A4ge_DFB-Bundestag_2026.pdf#page=18",
+    "launch_season": "2028/29",
+    "qualification_season": "2027/28",
+    "regional_start_slots": {
+      "Nord": 15,
+      "Nordost": 14,
+      "West": 16,
+      "Bayern": 14,
+      "Südwest": 17
+    },
+    "oberliga_slots": {
+      "Nord": 3,
+      "Nordost": 3,
+      "West": 4,
+      "Bayern": 2,
+      "Südwest": 4
+    },
+    "shared_oberliga_slot": "Nordost",
+    "third_liga_playoff_winner_assumption": "Nord"
   },
   "forced_regionalliga_relegations": {},
   "table_sources": {
     "regionalliga": {
-      "Nord": "fupa:https://www.fupa.net/league/regionalliga-nord/standing",
-      "Nordost": "fupa:https://www.fupa.net/league/regionalliga-nordost/standing",
-      "West": "fupa:https://www.fupa.net/league/regionalliga-west/standing",
-      "Bayern": "fupa:https://www.fupa.net/league/regionalliga-bayern/standing",
-      "Südwest": "fupa:https://www.fupa.net/league/regionalliga-suedwest/standing"
+      "Nord": "reconstructed_fupa:https://www.fupa.net/league/regionalliga-nord/standing",
+      "Nordost": "reconstructed_fupa:https://www.fupa.net/league/regionalliga-nordost/standing",
+      "West": "reconstructed_fupa:https://www.fupa.net/league/regionalliga-west/standing",
+      "Bayern": "reconstructed_fupa:https://www.fupa.net/league/regionalliga-bayern/standing",
+      "Südwest": "reconstructed_fupa:https://www.fupa.net/league/regionalliga-suedwest/standing"
     },
-    "third_liga": "fupa:https://www.fupa.net/league/3-liga/standing",
+    "third_liga": "reconstructed_fupa:https://www.fupa.net/league/3-liga/standing",
     "oberliga": {
-      "Niedersachsen": "fupa:https://www.fupa.net/league/oberliga-niedersachsen/standing",
-      "Schleswig-Holstein": "fupa:https://www.fupa.net/league/oberliga-schleswig-holstein/standing",
-      "Hamburg": "fupa:https://www.fupa.net/league/oberliga-hamburg/standing",
-      "Bremen": "fupa:https://www.fupa.net/league/bremen-liga/standing",
-      "Westfalen": "fupa:https://www.fupa.net/league/oberliga-westfalen/standing",
-      "Niederrhein": "fupa:https://www.fupa.net/league/oberliga-niederrhein/standing",
-      "Mittelrhein": "fupa:https://www.fupa.net/league/mittelrheinliga/standing",
-      "NOFV Nord": "fupa:https://www.fupa.net/league/nofv-oberliga-nord/standing",
-      "NOFV Süd": "fupa:https://www.fupa.net/league/nofv-oberliga-sued/standing",
-      "Baden-Württemberg": "fupa:https://www.fupa.net/league/oberliga-baden-wuerttemberg/standing",
-      "Hessen": "fupa:https://www.fupa.net/league/hessenliga/standing",
-      "Rheinland-Pfalz/Saar": "fupa:https://www.fupa.net/league/oberliga-rheinland-pfalz-saar/standing",
-      "Bayernliga Nord": "fupa:https://www.fupa.net/league/bayernliga-nord/standing",
-      "Bayernliga Süd": "fupa:https://www.fupa.net/league/bayernliga-sued/standing"
+      "Niedersachsen": "reconstructed_fupa:https://www.fupa.net/league/oberliga-niedersachsen/standing",
+      "Schleswig-Holstein": "reconstructed_fupa:https://www.fupa.net/league/oberliga-schleswig-holstein/standing",
+      "Hamburg": "reconstructed_fupa:https://www.fupa.net/league/oberliga-hamburg/standing",
+      "Bremen": "reconstructed_fupa:https://www.fupa.net/league/bremen-liga/standing",
+      "Westfalen": "reconstructed_fupa:https://www.fupa.net/league/oberliga-westfalen/standing",
+      "Niederrhein": "reconstructed_fupa:https://www.fupa.net/league/oberliga-niederrhein/standing",
+      "Mittelrhein": "reconstructed_fupa:https://www.fupa.net/league/mittelrheinliga/standing",
+      "NOFV Nord": "reconstructed_fupa:https://www.fupa.net/league/nofv-oberliga-nord/standing",
+      "NOFV Süd": "reconstructed_fupa:https://www.fupa.net/league/nofv-oberliga-sued/standing",
+      "Baden-Württemberg": "reconstructed_fupa:https://www.fupa.net/league/oberliga-baden-wuerttemberg/standing",
+      "Hessen": "reconstructed_fupa:https://www.fupa.net/league/hessenliga/standing",
+      "Rheinland-Pfalz/Saar": "reconstructed_fupa:https://www.fupa.net/league/oberliga-rheinland-pfalz-saar/standing",
+      "Bayernliga Nord": "reconstructed_fupa:https://www.fupa.net/league/bayernliga-nord/standing",
+      "Bayernliga Süd": "reconstructed_fupa:https://www.fupa.net/league/bayernliga-sued/standing"
     }
+  },
+  "weekly_snapshot": {
+    "as_of": "2026-11-29",
+    "id": "weekly:2026-11-29:284bd73e5edd",
+    "standings_hash": "ad5540ca5b71649b92cf361665e129853d7b1e01fe884d9da26f8d57bd2abd5e",
+    "worst_case": true,
+    "wish_list": false
   },
   "source_season": "2026/27",
   "target_season": "2027/28",
   "is_projection": true,
-  "generated_at": "2026-11-30T11:02:45.202637+00:00",
+  "generated_at": "2026-12-03T17:58:52.852837+00:00",
   "source_priority": [
     "fupa",
     "wikipedia"
@@ -229,22 +259,22 @@
   "models": {
     "kompass": {
       "promoted_to_3liga": [
-        "FC Memmingen",
         "FC Rot-Weiß Erfurt",
         "Hannover 96 II",
         "Rot-Weiß Oberhausen",
         "VfR Mannheim"
       ],
       "promoted_to_3liga_league": {
-        "Hannover 96 II": "Nord",
-        "FC Rot-Weiß Erfurt": "Nordost",
         "Rot-Weiß Oberhausen": "West",
-        "FC Memmingen": "Bayern",
-        "VfR Mannheim": "Südwest"
+        "VfR Mannheim": "Südwest",
+        "FC Rot-Weiß Erfurt": "Nordost",
+        "Hannover 96 II": "Nord"
       },
       "relegated_from_regionalliga": [
         "1. FC Kaiserslautern II",
+        "1. FC Schweinfurt 05",
         "1. FSV Mainz 05 II",
+        "BSG Chemie Leipzig",
         "Bremer SV",
         "DJK Vilzing",
         "Eintracht Norderstedt",
@@ -252,12 +282,13 @@
         "FSV 63 Luckenwalde",
         "HSC Hannover",
         "Hertha BSC II",
-        "KSV Hessen Kassel",
         "RSV Eintracht 1949",
+        "SC Eltersdorf",
         "SC Wiedenbrück",
         "SG Barockstadt Fulda-Lehnerz",
         "SG Wattenscheid 09",
         "SSV Ulm 1846",
+        "SV Babelsberg 03",
         "SV Bergisch Gladbach 09",
         "SV Rödinghausen",
         "SV Tasmania Berlin",
@@ -274,6 +305,8 @@
         "FC St. Pauli II": "Nord",
         "SV Todesfelde": "Nord",
         "Eintracht Norderstedt": "Nord",
+        "BSG Chemie Leipzig": "Nordost",
+        "SV Babelsberg 03": "Nordost",
         "Hertha BSC II": "Nordost",
         "SV Tasmania Berlin": "Nordost",
         "RSV Eintracht 1949": "Nordost",
@@ -283,12 +316,13 @@
         "SG Wattenscheid 09": "West",
         "SC Wiedenbrück": "West",
         "Sportfreunde Lotte": "West",
+        "1. FC Schweinfurt 05": "Bayern",
+        "SC Eltersdorf": "Bayern",
         "DJK Vilzing": "Bayern",
         "SpVgg Ansbach 09": "Bayern",
         "TSV Aubstadt": "Bayern",
         "SpVgg Greuther Fürth II": "Bayern",
         "TSV Landsberg": "Bayern",
-        "KSV Hessen Kassel": "Südwest",
         "SSV Ulm 1846": "Südwest",
         "1. FC Kaiserslautern II": "Südwest",
         "1. FSV Mainz 05 II": "Südwest",
@@ -308,19 +342,21 @@
       },
       "promoted_from_oberliga": [
         "SV Wilhelmshaven",
-        "FC Kilia Kiel",
-        "USC Paloma",
         "SV Hemelingen",
-        "1. FC Gievenbeck",
-        "SpVg Schonnebeck",
-        "FC Wegberg-Beeck",
+        "FC Kilia Kiel",
         "BSV Eintracht Mahlsdorf",
         "VfB Germania Halberstadt",
+        "ZFC Meuselwitz",
+        "1. FC Gievenbeck",
+        "SC RW Maaslingen",
+        "SpVg Schonnebeck",
+        "FC Wegberg-Beeck",
+        "ASV Cham",
+        "TSV 1880 Wasserburg",
         "TSG Backnang",
         "TSV Eintracht Stadtallendorf",
         "TuS Mechtersheim",
-        "ASV Cham",
-        "TSV 1880 Wasserburg"
+        "TSV Schott Mainz"
       ],
       "current_regionalliga_after_transitions": {
         "Nord": [
@@ -336,18 +372,16 @@
           "SV Drochtersen/Assel",
           "SV Hemelingen",
           "SV Wilhelmshaven",
-          "TSV Havelse",
-          "USC Paloma",
           "VfB Lübeck",
           "VfB Oldenburg",
-          "Werder Bremen II"
+          "Werder Bremen II",
+          "TSV Havelse"
         ],
         "Nordost": [
           "1. FC Lokomotive Leipzig",
           "1. FC Magdeburg II",
           "BFC Dynamo",
           "BFC Preussen",
-          "BSG Chemie Leipzig",
           "BSV Eintracht Mahlsdorf",
           "Chemnitzer FC",
           "FC Carl Zeiss Jena",
@@ -355,9 +389,9 @@
           "FSV Zwickau",
           "Greifswalder FC",
           "Hallescher FC",
-          "SV Babelsberg 03",
           "VfB Germania Halberstadt",
-          "VSG Altglienicke"
+          "VSG Altglienicke",
+          "ZFC Meuselwitz"
         ],
         "West": [
           "1. FC Bocholt",
@@ -369,23 +403,23 @@
           "FC Gütersloh",
           "FC Schalke 04 II",
           "FC Wegberg-Beeck",
-          "SC Fortuna Köln",
           "SC Paderborn 07 II",
-          "SC Verl",
+          "SC RW Maaslingen",
           "Sportfreunde Siegen",
           "SpVg Schonnebeck",
           "VfB 03 Hilden",
           "VfL Bochum II",
-          "Westfalia Rhynern"
+          "Westfalia Rhynern",
+          "SC Fortuna Köln",
+          "SC Verl"
         ],
         "Bayern": [
           "1. FC Nürnberg II",
-          "1. FC Schweinfurt 05",
           "ASV Cham",
           "FC Augsburg II",
           "FC Bayern München II",
+          "FC Memmingen",
           "FV Illertissen",
-          "SC Eltersdorf",
           "SpVgg Bayreuth",
           "SpVgg Unterhaching",
           "TSV 1860 München",
@@ -401,708 +435,81 @@
           "FC-Astoria Walldorf",
           "FSV Frankfurt",
           "Kickers Offenbach",
+          "KSV Hessen Kassel",
           "SC Freiburg II",
-          "SG Sonnenhof Großaspach",
           "SGV Heilbronn-Freiberg",
           "Stuttgarter Kickers",
           "SV Eintracht Trier",
           "SV Sandhausen",
           "TSG Backnang",
           "TSV Eintracht Stadtallendorf",
+          "TSV Schott Mainz",
           "TSV Steinbach Haiger",
           "TuS Mechtersheim",
-          "VfR Aalen"
+          "VfR Aalen",
+          "SG Sonnenhof Großaspach"
         ]
       },
-      "reform_rule": "12+4+14+2",
-      "extra_startplaces": {
-        "Bayern": 1,
-        "Nordost": 1
+      "reform_rule": "DFB-Startkontingente (60+16+4)",
+      "reform_qualification": {
+        "proposal_url": "https://assets.dfb.de/uploads/000/341/709/original_2026-10-30_Tagesordnung_und_Antr%C3%A4ge_DFB-Bundestag_2026.pdf#page=18",
+        "launch_season": "2028/29",
+        "qualification_season": "2027/28",
+        "regional_start_slots": {
+          "Nord": 15,
+          "Nordost": 14,
+          "West": 16,
+          "Bayern": 14,
+          "Südwest": 17
+        },
+        "oberliga_slots": {
+          "Nord": 3,
+          "Nordost": 3,
+          "West": 4,
+          "Bayern": 2,
+          "Südwest": 4
+        },
+        "shared_oberliga_slot": "Nordost",
+        "third_liga_playoff_winner_assumption": "Nord"
       },
       "forced_regionalliga_relegations": {},
       "table_sources": {
         "regionalliga": {
-          "Nord": "fupa:https://www.fupa.net/league/regionalliga-nord/standing",
-          "Nordost": "fupa:https://www.fupa.net/league/regionalliga-nordost/standing",
-          "West": "fupa:https://www.fupa.net/league/regionalliga-west/standing",
-          "Bayern": "fupa:https://www.fupa.net/league/regionalliga-bayern/standing",
-          "Südwest": "fupa:https://www.fupa.net/league/regionalliga-suedwest/standing"
+          "Nord": "reconstructed_fupa:https://www.fupa.net/league/regionalliga-nord/standing",
+          "Nordost": "reconstructed_fupa:https://www.fupa.net/league/regionalliga-nordost/standing",
+          "West": "reconstructed_fupa:https://www.fupa.net/league/regionalliga-west/standing",
+          "Bayern": "reconstructed_fupa:https://www.fupa.net/league/regionalliga-bayern/standing",
+          "Südwest": "reconstructed_fupa:https://www.fupa.net/league/regionalliga-suedwest/standing"
         },
-        "third_liga": "fupa:https://www.fupa.net/league/3-liga/standing",
+        "third_liga": "reconstructed_fupa:https://www.fupa.net/league/3-liga/standing",
         "oberliga": {
-          "Niedersachsen": "fupa:https://www.fupa.net/league/oberliga-niedersachsen/standing",
-          "Schleswig-Holstein": "fupa:https://www.fupa.net/league/oberliga-schleswig-holstein/standing",
-          "Hamburg": "fupa:https://www.fupa.net/league/oberliga-hamburg/standing",
-          "Bremen": "fupa:https://www.fupa.net/league/bremen-liga/standing",
-          "Westfalen": "fupa:https://www.fupa.net/league/oberliga-westfalen/standing",
-          "Niederrhein": "fupa:https://www.fupa.net/league/oberliga-niederrhein/standing",
-          "Mittelrhein": "fupa:https://www.fupa.net/league/mittelrheinliga/standing",
-          "NOFV Nord": "fupa:https://www.fupa.net/league/nofv-oberliga-nord/standing",
-          "NOFV Süd": "fupa:https://www.fupa.net/league/nofv-oberliga-sued/standing",
-          "Baden-Württemberg": "fupa:https://www.fupa.net/league/oberliga-baden-wuerttemberg/standing",
-          "Hessen": "fupa:https://www.fupa.net/league/hessenliga/standing",
-          "Rheinland-Pfalz/Saar": "fupa:https://www.fupa.net/league/oberliga-rheinland-pfalz-saar/standing",
-          "Bayernliga Nord": "fupa:https://www.fupa.net/league/bayernliga-nord/standing",
-          "Bayernliga Süd": "fupa:https://www.fupa.net/league/bayernliga-sued/standing"
+          "Niedersachsen": "reconstructed_fupa:https://www.fupa.net/league/oberliga-niedersachsen/standing",
+          "Schleswig-Holstein": "reconstructed_fupa:https://www.fupa.net/league/oberliga-schleswig-holstein/standing",
+          "Hamburg": "reconstructed_fupa:https://www.fupa.net/league/oberliga-hamburg/standing",
+          "Bremen": "reconstructed_fupa:https://www.fupa.net/league/bremen-liga/standing",
+          "Westfalen": "reconstructed_fupa:https://www.fupa.net/league/oberliga-westfalen/standing",
+          "Niederrhein": "reconstructed_fupa:https://www.fupa.net/league/oberliga-niederrhein/standing",
+          "Mittelrhein": "reconstructed_fupa:https://www.fupa.net/league/mittelrheinliga/standing",
+          "NOFV Nord": "reconstructed_fupa:https://www.fupa.net/league/nofv-oberliga-nord/standing",
+          "NOFV Süd": "reconstructed_fupa:https://www.fupa.net/league/nofv-oberliga-sued/standing",
+          "Baden-Württemberg": "reconstructed_fupa:https://www.fupa.net/league/oberliga-baden-wuerttemberg/standing",
+          "Hessen": "reconstructed_fupa:https://www.fupa.net/league/hessenliga/standing",
+          "Rheinland-Pfalz/Saar": "reconstructed_fupa:https://www.fupa.net/league/oberliga-rheinland-pfalz-saar/standing",
+          "Bayernliga Nord": "reconstructed_fupa:https://www.fupa.net/league/bayernliga-nord/standing",
+          "Bayernliga Süd": "reconstructed_fupa:https://www.fupa.net/league/bayernliga-sued/standing"
         }
+      },
+      "weekly_snapshot": {
+        "as_of": "2026-11-29",
+        "id": "weekly:2026-11-29:284bd73e5edd",
+        "standings_hash": "ad5540ca5b71649b92cf361665e129853d7b1e01fe884d9da26f8d57bd2abd5e",
+        "worst_case": true,
+        "wish_list": false
       },
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-11-30T11:02:45.202637+00:00",
-      "source_priority": [
-        "fupa",
-        "wikipedia"
-      ]
-    },
-    "regionenmodell": {
-      "promoted_to_3liga": [
-        "FC Memmingen",
-        "FC Rot-Weiß Erfurt",
-        "Hannover 96 II",
-        "Rot-Weiß Oberhausen",
-        "VfR Mannheim"
-      ],
-      "promoted_to_3liga_league": {
-        "Hannover 96 II": "Nord",
-        "FC Rot-Weiß Erfurt": "Nordost",
-        "Rot-Weiß Oberhausen": "West",
-        "FC Memmingen": "Bayern",
-        "VfR Mannheim": "Südwest"
-      },
-      "relegated_from_regionalliga": [
-        "1. FC Schweinfurt 05",
-        "BFC Preussen",
-        "BSG Chemie Leipzig",
-        "Bremer SV",
-        "DJK Vilzing",
-        "Eimsbütteler TV",
-        "Eintracht Norderstedt",
-        "FC St. Pauli II",
-        "FSV 63 Luckenwalde",
-        "HSC Hannover",
-        "Hertha BSC II",
-        "RSV Eintracht 1949",
-        "SC Eltersdorf",
-        "SC Wiedenbrück",
-        "SG Barockstadt Fulda-Lehnerz",
-        "SV Babelsberg 03",
-        "SV Tasmania Berlin",
-        "SV Todesfelde",
-        "SpVgg Ansbach 09",
-        "SpVgg Greuther Fürth II",
-        "Sportfreunde Lotte",
-        "TSV Aubstadt",
-        "TSV Landsberg",
-        "Werder Bremen II"
-      ],
-      "relegated_from_3liga": [
-        "SC Fortuna Köln",
-        "SC Verl",
-        "SG Sonnenhof Großaspach",
-        "TSV Havelse"
-      ],
-      "relegated_from_3liga_league": {
-        "SC Fortuna Köln": "West",
-        "SC Verl": "West",
-        "SG Sonnenhof Großaspach": "Südwest",
-        "TSV Havelse": "Nord"
-      },
-      "promoted_from_oberliga": [
-        "1. FC Gievenbeck",
-        "ASV Cham",
-        "BSV Eintracht Mahlsdorf",
-        "FC Kilia Kiel",
-        "FC Wegberg-Beeck",
-        "SV Hemelingen",
-        "SV Wilhelmshaven",
-        "SpVg Schonnebeck",
-        "TSG Backnang",
-        "TSV 1880 Wasserburg",
-        "TSV Eintracht Stadtallendorf",
-        "TuS Mechtersheim",
-        "USC Paloma",
-        "VfB Germania Halberstadt"
-      ],
-      "promoted_from_oberliga_details": [
-        {
-          "competition": "Niedersachsen",
-          "team": "SV Wilhelmshaven",
-          "macro_region": "Nord/Nordost/Bayern",
-          "future_league": "Nord"
-        },
-        {
-          "competition": "Schleswig-Holstein",
-          "team": "FC Kilia Kiel",
-          "macro_region": "Nord/Nordost/Bayern",
-          "future_league": "Nord"
-        },
-        {
-          "competition": "Hamburg",
-          "team": "USC Paloma",
-          "macro_region": "Nord/Nordost/Bayern",
-          "future_league": "Nord"
-        },
-        {
-          "competition": "Bremen",
-          "team": "SV Hemelingen",
-          "macro_region": "Nord/Nordost/Bayern",
-          "future_league": "Nord"
-        },
-        {
-          "competition": "Westfalen",
-          "team": "1. FC Gievenbeck",
-          "macro_region": "West",
-          "future_league": "West"
-        },
-        {
-          "competition": "Niederrhein",
-          "team": "SpVg Schonnebeck",
-          "macro_region": "West",
-          "future_league": "West"
-        },
-        {
-          "competition": "Mittelrhein",
-          "team": "FC Wegberg-Beeck",
-          "macro_region": "West",
-          "future_league": "West"
-        },
-        {
-          "competition": "NOFV Nord",
-          "team": "BSV Eintracht Mahlsdorf",
-          "macro_region": "Nord/Nordost/Bayern",
-          "future_league": "Nord"
-        },
-        {
-          "competition": "NOFV Süd",
-          "team": "VfB Germania Halberstadt",
-          "macro_region": "Nord/Nordost/Bayern",
-          "future_league": "Nord"
-        },
-        {
-          "competition": "Baden-Württemberg",
-          "team": "TSG Backnang",
-          "macro_region": "Südwest",
-          "future_league": "Südwest"
-        },
-        {
-          "competition": "Hessen",
-          "team": "TSV Eintracht Stadtallendorf",
-          "macro_region": "Südwest",
-          "future_league": "Südwest"
-        },
-        {
-          "competition": "Rheinland-Pfalz/Saar",
-          "team": "TuS Mechtersheim",
-          "macro_region": "Südwest",
-          "future_league": "Südwest"
-        },
-        {
-          "competition": "Bayernliga Nord",
-          "team": "ASV Cham",
-          "macro_region": "Nord/Nordost/Bayern",
-          "future_league": "Ost"
-        },
-        {
-          "competition": "Bayernliga Süd",
-          "team": "TSV 1880 Wasserburg",
-          "macro_region": "Nord/Nordost/Bayern",
-          "future_league": "Ost"
-        }
-      ],
-      "reform_rule": "Regionenmodell-Uebergang: West und Südwest bleiben fix bei 20 Teams; Nord, Nordost und Bayern bilden einen 40er-Block und werden danach in Nord/Ost geteilt. Stabile Folgejahre: 4 Direktaufsteiger in die 3. Liga, RL-Abstieg West=3, Südwest=3, Nord/Nordost/Bayern-Block=8.",
-      "macro_region_slots": {
-        "West": 20,
-        "Südwest": 20,
-        "Nord/Nordost/Bayern": 40
-      },
-      "stable_relegation": {
-        "West": 3,
-        "Südwest": 3,
-        "Nord/Nordost/Bayern": 8
-      },
-      "stable_oberliga_promotions": {
-        "West": 3,
-        "Südwest": 3,
-        "Nord/Nordost/Bayern": 8
-      },
-      "macro_centroids": {
-        "West": [
-          51.492615,
-          7.473858
-        ],
-        "Südwest": [
-          49.58768,
-          8.651334
-        ],
-        "Nord/Nordost/Bayern": [
-          51.307445,
-          11.140109
-        ]
-      },
-      "source_info": {
-        "regionalliga": {
-          "Nord": "fupa:https://www.fupa.net/league/regionalliga-nord/standing",
-          "Nordost": "fupa:https://www.fupa.net/league/regionalliga-nordost/standing",
-          "West": "fupa:https://www.fupa.net/league/regionalliga-west/standing",
-          "Bayern": "fupa:https://www.fupa.net/league/regionalliga-bayern/standing",
-          "Südwest": "fupa:https://www.fupa.net/league/regionalliga-suedwest/standing"
-        },
-        "third_liga": "fupa:https://www.fupa.net/league/3-liga/standing"
-      },
-      "source_season": "2026/27",
-      "target_season": "2027/28",
-      "is_projection": true,
-      "generated_at": "2026-11-30T11:02:45.202647+00:00",
-      "source_priority": [
-        "fupa",
-        "wikipedia"
-      ]
-    },
-    "bayern_vorrunden_split": {
-      "reform_rule": "Bayern-Vorrunden-Split: Die 5 bisherigen Regionalligen spielen eine gemeinsame Vorrunde; die Top-8 jeder Liga (40 Teams) bilden 4 geografisch optimierte Meisterrunden-Staffeln (je 10 Teams). Die Uebrigen Teams bleiben in ihrer RL und spielen eine Abstiegsrunde.",
-      "meisterrunde_top_n_per_league": 8,
-      "meisterrunde_n_leagues": 4,
-      "meisterrunde_teams_per_league": 10,
-      "meisterrunde_teams": {
-        "Süd": [
-          {
-            "team": "1. FC Nürnberg II",
-            "rl_league": "Bayern",
-            "rl_rank": 4
-          },
-          {
-            "team": "FC Augsburg II",
-            "rl_league": "Bayern",
-            "rl_rank": 7
-          },
-          {
-            "team": "FC Memmingen",
-            "rl_league": "Bayern",
-            "rl_rank": 1
-          },
-          {
-            "team": "FV Illertissen",
-            "rl_league": "Bayern",
-            "rl_rank": 5
-          },
-          {
-            "team": "SGV Heilbronn-Freiberg",
-            "rl_league": "Südwest",
-            "rl_rank": 2
-          },
-          {
-            "team": "SpVgg Unterhaching",
-            "rl_league": "Bayern",
-            "rl_rank": 6
-          },
-          {
-            "team": "Stuttgarter Kickers",
-            "rl_league": "Südwest",
-            "rl_rank": 4
-          },
-          {
-            "team": "TSV 1860 München",
-            "rl_league": "Bayern",
-            "rl_rank": 2
-          },
-          {
-            "team": "TSV Buchbach",
-            "rl_league": "Bayern",
-            "rl_rank": 3
-          },
-          {
-            "team": "VfR Aalen",
-            "rl_league": "Südwest",
-            "rl_rank": 3
-          }
-        ],
-        "Ost": [
-          {
-            "team": "1. FC Lokomotive Leipzig",
-            "rl_league": "Nordost",
-            "rl_rank": 7
-          },
-          {
-            "team": "BFC Dynamo",
-            "rl_league": "Nordost",
-            "rl_rank": 6
-          },
-          {
-            "team": "Chemnitzer FC",
-            "rl_league": "Nordost",
-            "rl_rank": 2
-          },
-          {
-            "team": "FC Erzgebirge Aue",
-            "rl_league": "Nordost",
-            "rl_rank": 4
-          },
-          {
-            "team": "FC Rot-Weiß Erfurt",
-            "rl_league": "Nordost",
-            "rl_rank": 1
-          },
-          {
-            "team": "FSV Schöningen",
-            "rl_league": "Nord",
-            "rl_rank": 6
-          },
-          {
-            "team": "Greifswalder FC",
-            "rl_league": "Nordost",
-            "rl_rank": 5
-          },
-          {
-            "team": "Hallescher FC",
-            "rl_league": "Nordost",
-            "rl_rank": 3
-          },
-          {
-            "team": "SpVgg Bayreuth",
-            "rl_league": "Bayern",
-            "rl_rank": 8
-          },
-          {
-            "team": "VSG Altglienicke",
-            "rl_league": "Nordost",
-            "rl_rank": 8
-          }
-        ],
-        "Nord": [
-          {
-            "team": "1. FC Phönix Lübeck",
-            "rl_league": "Nord",
-            "rl_rank": 5
-          },
-          {
-            "team": "Borussia Dortmund II",
-            "rl_league": "West",
-            "rl_rank": 2
-          },
-          {
-            "team": "FC Gütersloh",
-            "rl_league": "West",
-            "rl_rank": 5
-          },
-          {
-            "team": "Hannover 96 II",
-            "rl_league": "Nord",
-            "rl_rank": 1
-          },
-          {
-            "team": "Kickers Emden",
-            "rl_league": "Nord",
-            "rl_rank": 8
-          },
-          {
-            "team": "SC Paderborn 07 II",
-            "rl_league": "West",
-            "rl_rank": 6
-          },
-          {
-            "team": "SC Weiche Flensburg 08",
-            "rl_league": "Nord",
-            "rl_rank": 3
-          },
-          {
-            "team": "SV Drochtersen/Assel",
-            "rl_league": "Nord",
-            "rl_rank": 4
-          },
-          {
-            "team": "VfB Lübeck",
-            "rl_league": "Nord",
-            "rl_rank": 7
-          },
-          {
-            "team": "VfB Oldenburg",
-            "rl_league": "Nord",
-            "rl_rank": 2
-          }
-        ],
-        "West": [
-          {
-            "team": "1. FC Köln II",
-            "rl_league": "West",
-            "rl_rank": 7
-          },
-          {
-            "team": "Bonner SC",
-            "rl_league": "West",
-            "rl_rank": 8
-          },
-          {
-            "team": "Borussia Mönchengladbach II",
-            "rl_league": "West",
-            "rl_rank": 4
-          },
-          {
-            "team": "FC 08 Homburg",
-            "rl_league": "Südwest",
-            "rl_rank": 6
-          },
-          {
-            "team": "Kickers Offenbach",
-            "rl_league": "Südwest",
-            "rl_rank": 5
-          },
-          {
-            "team": "Rot-Weiß Oberhausen",
-            "rl_league": "West",
-            "rl_rank": 1
-          },
-          {
-            "team": "Sportfreunde Siegen",
-            "rl_league": "West",
-            "rl_rank": 3
-          },
-          {
-            "team": "SV Eintracht Trier",
-            "rl_league": "Südwest",
-            "rl_rank": 7
-          },
-          {
-            "team": "TSV Steinbach Haiger",
-            "rl_league": "Südwest",
-            "rl_rank": 8
-          },
-          {
-            "team": "VfR Mannheim",
-            "rl_league": "Südwest",
-            "rl_rank": 1
-          }
-        ]
-      },
-      "abstiegsrunde_teams": {
-        "Bayern": [
-          {
-            "team": "TSV Schwaben Augsburg",
-            "rl_rank": 9
-          },
-          {
-            "team": "FC Bayern München II",
-            "rl_rank": 10
-          },
-          {
-            "team": "VfB Eichstätt",
-            "rl_rank": 11
-          },
-          {
-            "team": "Wacker Burghausen",
-            "rl_rank": 12
-          },
-          {
-            "team": "1. FC Schweinfurt 05",
-            "rl_rank": 13
-          },
-          {
-            "team": "SC Eltersdorf",
-            "rl_rank": 14
-          },
-          {
-            "team": "DJK Vilzing",
-            "rl_rank": 15
-          },
-          {
-            "team": "SpVgg Ansbach 09",
-            "rl_rank": 16
-          },
-          {
-            "team": "TSV Aubstadt",
-            "rl_rank": 17
-          },
-          {
-            "team": "SpVgg Greuther Fürth II",
-            "rl_rank": 18
-          },
-          {
-            "team": "TSV Landsberg",
-            "rl_rank": 19
-          }
-        ],
-        "Nord": [
-          {
-            "team": "SV Atlas Delmenhorst",
-            "rl_rank": 9
-          },
-          {
-            "team": "SSV Jeddeloh",
-            "rl_rank": 10
-          },
-          {
-            "team": "Hamburger SV II",
-            "rl_rank": 11
-          },
-          {
-            "team": "Eimsbütteler TV",
-            "rl_rank": 12
-          },
-          {
-            "team": "Werder Bremen II",
-            "rl_rank": 13
-          },
-          {
-            "team": "Bremer SV",
-            "rl_rank": 14
-          },
-          {
-            "team": "HSC Hannover",
-            "rl_rank": 15
-          },
-          {
-            "team": "FC St. Pauli II",
-            "rl_rank": 16
-          },
-          {
-            "team": "SV Todesfelde",
-            "rl_rank": 17
-          },
-          {
-            "team": "Eintracht Norderstedt",
-            "rl_rank": 18
-          }
-        ],
-        "Nordost": [
-          {
-            "team": "FC Carl Zeiss Jena",
-            "rl_rank": 9
-          },
-          {
-            "team": "1. FC Magdeburg II",
-            "rl_rank": 10
-          },
-          {
-            "team": "FSV Zwickau",
-            "rl_rank": 11
-          },
-          {
-            "team": "BFC Preussen",
-            "rl_rank": 12
-          },
-          {
-            "team": "BSG Chemie Leipzig",
-            "rl_rank": 13
-          },
-          {
-            "team": "SV Babelsberg 03",
-            "rl_rank": 14
-          },
-          {
-            "team": "Hertha BSC II",
-            "rl_rank": 15
-          },
-          {
-            "team": "SV Tasmania Berlin",
-            "rl_rank": 16
-          },
-          {
-            "team": "RSV Eintracht 1949",
-            "rl_rank": 17
-          },
-          {
-            "team": "FSV 63 Luckenwalde",
-            "rl_rank": 18
-          }
-        ],
-        "Südwest": [
-          {
-            "team": "SC Freiburg II",
-            "rl_rank": 9
-          },
-          {
-            "team": "Eintracht Frankfurt II",
-            "rl_rank": 10
-          },
-          {
-            "team": "FSV Frankfurt",
-            "rl_rank": 11
-          },
-          {
-            "team": "FC-Astoria Walldorf",
-            "rl_rank": 12
-          },
-          {
-            "team": "SV Sandhausen",
-            "rl_rank": 13
-          },
-          {
-            "team": "KSV Hessen Kassel",
-            "rl_rank": 14
-          },
-          {
-            "team": "SSV Ulm 1846",
-            "rl_rank": 15
-          },
-          {
-            "team": "1. FC Kaiserslautern II",
-            "rl_rank": 16
-          },
-          {
-            "team": "1. FSV Mainz 05 II",
-            "rl_rank": 17
-          },
-          {
-            "team": "SG Barockstadt Fulda-Lehnerz",
-            "rl_rank": 18
-          }
-        ],
-        "West": [
-          {
-            "team": "Westfalia Rhynern",
-            "rl_rank": 9
-          },
-          {
-            "team": "VfB 03 Hilden",
-            "rl_rank": 10
-          },
-          {
-            "team": "1. FC Bocholt",
-            "rl_rank": 11
-          },
-          {
-            "team": "FC Schalke 04 II",
-            "rl_rank": 12
-          },
-          {
-            "team": "VfL Bochum II",
-            "rl_rank": 13
-          },
-          {
-            "team": "SV Rödinghausen",
-            "rl_rank": 14
-          },
-          {
-            "team": "SV Bergisch Gladbach 09",
-            "rl_rank": 15
-          },
-          {
-            "team": "SG Wattenscheid 09",
-            "rl_rank": 16
-          },
-          {
-            "team": "SC Wiedenbrück",
-            "rl_rank": 17
-          },
-          {
-            "team": "Sportfreunde Lotte",
-            "rl_rank": 18
-          }
-        ]
-      },
-      "source_info": {
-        "regionalliga": {
-          "Nord": "fupa:https://www.fupa.net/league/regionalliga-nord/standing",
-          "Nordost": "fupa:https://www.fupa.net/league/regionalliga-nordost/standing",
-          "West": "fupa:https://www.fupa.net/league/regionalliga-west/standing",
-          "Bayern": "fupa:https://www.fupa.net/league/regionalliga-bayern/standing",
-          "Südwest": "fupa:https://www.fupa.net/league/regionalliga-suedwest/standing"
-        }
-      },
-      "source_season": "2026/27",
-      "target_season": "2027/28",
-      "is_projection": true,
-      "generated_at": "2026-11-30T11:02:45.202651+00:00",
+      "generated_at": "2026-12-03T17:58:52.852837+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"
@@ -1147,8 +554,8 @@
         "SC Fortuna Köln": "West",
         "SC Verl": "West",
         "SG Sonnenhof Großaspach": "Südwest",
-        "VfB Oldenburg": "Nord",
         "SC Weiche Flensburg 08": "Nord",
+        "VfB Oldenburg": "Nord",
         "SV Drochtersen/Assel": "Nord",
         "1. FC Phönix Lübeck": "Nord",
         "FSV Schöningen": "Nord",
@@ -1170,7 +577,7 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-11-30T11:02:45.202654+00:00",
+      "generated_at": "2026-12-03T17:58:52.852865+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"
@@ -1215,8 +622,8 @@
         "SC Fortuna Köln": "West",
         "SC Verl": "West",
         "SG Sonnenhof Großaspach": "Südwest",
-        "VfB Oldenburg": "Nord",
         "SC Weiche Flensburg 08": "Nord",
+        "VfB Oldenburg": "Nord",
         "SV Drochtersen/Assel": "Nord",
         "1. FC Phönix Lübeck": "Nord",
         "FSV Schöningen": "Nord",
@@ -1238,7 +645,1009 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-11-30T11:02:45.202657+00:00",
+      "generated_at": "2026-12-03T17:58:52.852870+00:00",
+      "source_priority": [
+        "fupa",
+        "wikipedia"
+      ]
+    },
+    "classic_regionalliga": {
+      "reform_rule": "Klassische Regionalligen 2027/28 nach Verbandsregeln und laufenden Tabellen",
+      "leagues": {
+        "Nord": {
+          "source_size": 18,
+          "target_size": 18,
+          "rules_url": "https://www.nordfv.de/der-nfv/satzung-ordnungen/spielordnung",
+          "teams": [
+            {
+              "team": "SC Weiche Flensburg 08",
+              "rank": 2,
+              "origin": "Regionalliga Nord"
+            },
+            {
+              "team": "VfB Oldenburg",
+              "rank": 3,
+              "origin": "Regionalliga Nord"
+            },
+            {
+              "team": "SV Drochtersen/Assel",
+              "rank": 4,
+              "origin": "Regionalliga Nord"
+            },
+            {
+              "team": "1. FC Phönix Lübeck",
+              "rank": 5,
+              "origin": "Regionalliga Nord"
+            },
+            {
+              "team": "FSV Schöningen",
+              "rank": 6,
+              "origin": "Regionalliga Nord"
+            },
+            {
+              "team": "VfB Lübeck",
+              "rank": 7,
+              "origin": "Regionalliga Nord"
+            },
+            {
+              "team": "Kickers Emden",
+              "rank": 8,
+              "origin": "Regionalliga Nord"
+            },
+            {
+              "team": "SV Atlas Delmenhorst",
+              "rank": 9,
+              "origin": "Regionalliga Nord"
+            },
+            {
+              "team": "SSV Jeddeloh",
+              "rank": 10,
+              "origin": "Regionalliga Nord"
+            },
+            {
+              "team": "Hamburger SV II",
+              "rank": 11,
+              "origin": "Regionalliga Nord"
+            },
+            {
+              "team": "Eimsbütteler TV",
+              "rank": 12,
+              "origin": "Regionalliga Nord"
+            },
+            {
+              "team": "Werder Bremen II",
+              "rank": 13,
+              "origin": "Regionalliga Nord"
+            },
+            {
+              "team": "Bremer SV",
+              "rank": 14,
+              "origin": "Regionalliga Nord"
+            },
+            {
+              "team": "HSC Hannover",
+              "rank": 15,
+              "origin": "Regionalliga Nord"
+            },
+            {
+              "team": "TSV Havelse",
+              "rank": 20,
+              "origin": "3. Liga"
+            },
+            {
+              "team": "SV Wilhelmshaven",
+              "rank": 1,
+              "origin": "Niedersachsen"
+            },
+            {
+              "team": "SV Hemelingen",
+              "rank": 1,
+              "origin": "Bremen",
+              "points_per_game": 2.8666666666666667
+            },
+            {
+              "team": "FC Kilia Kiel",
+              "rank": 1,
+              "origin": "Schleswig-Holstein",
+              "points_per_game": 2.4444444444444446
+            }
+          ],
+          "to_3liga": [
+            "Hannover 96 II"
+          ],
+          "from_3liga": [
+            "TSV Havelse"
+          ],
+          "to_oberliga": [
+            "FC St. Pauli II",
+            "SV Todesfelde",
+            "Eintracht Norderstedt"
+          ],
+          "from_oberliga": [
+            "SV Wilhelmshaven",
+            "SV Hemelingen",
+            "FC Kilia Kiel"
+          ],
+          "playoff_candidates": [
+            {
+              "team": "SV Hemelingen",
+              "rank": 1,
+              "origin": "Bremen",
+              "points_per_game": 2.8666666666666667
+            },
+            {
+              "team": "FC Kilia Kiel",
+              "rank": 1,
+              "origin": "Schleswig-Holstein",
+              "points_per_game": 2.4444444444444446
+            },
+            {
+              "team": "USC Paloma",
+              "rank": 1,
+              "origin": "Hamburg",
+              "points_per_game": 2.2777777777777777
+            },
+            {
+              "team": "SC Spelle-Venhaus",
+              "rank": 2,
+              "origin": "Niedersachsen",
+              "points_per_game": 2.066666666666667
+            }
+          ],
+          "playoff_winners": [
+            "SV Hemelingen",
+            "FC Kilia Kiel"
+          ],
+          "playoff_note": "Aufstiegsrunde: Die beiden Teams mit dem höchsten Punktequotienten ihrer Liga werden als Sieger und Zweiter angenommen."
+        },
+        "Nordost": {
+          "source_size": 18,
+          "target_size": 18,
+          "rules_url": "https://www.nofv-online.de/index.php/regionalliga-nordost.html",
+          "teams": [
+            {
+              "team": "Chemnitzer FC",
+              "rank": 2,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "Hallescher FC",
+              "rank": 3,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "FC Erzgebirge Aue",
+              "rank": 4,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "Greifswalder FC",
+              "rank": 5,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "BFC Dynamo",
+              "rank": 6,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "1. FC Lokomotive Leipzig",
+              "rank": 7,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "VSG Altglienicke",
+              "rank": 8,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "FC Carl Zeiss Jena",
+              "rank": 9,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "1. FC Magdeburg II",
+              "rank": 10,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "FSV Zwickau",
+              "rank": 11,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "BFC Preussen",
+              "rank": 12,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "BSG Chemie Leipzig",
+              "rank": 13,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "SV Babelsberg 03",
+              "rank": 14,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "Hertha BSC II",
+              "rank": 15,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "SV Tasmania Berlin",
+              "rank": 16,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "RSV Eintracht 1949",
+              "rank": 17,
+              "origin": "Regionalliga Nordost"
+            },
+            {
+              "team": "BSV Eintracht Mahlsdorf",
+              "rank": 1,
+              "origin": "NOFV Nord"
+            },
+            {
+              "team": "VfB Germania Halberstadt",
+              "rank": 1,
+              "origin": "NOFV Süd"
+            }
+          ],
+          "to_3liga": [
+            "FC Rot-Weiß Erfurt"
+          ],
+          "from_3liga": [],
+          "to_oberliga": [
+            "FSV 63 Luckenwalde"
+          ],
+          "from_oberliga": [
+            "BSV Eintracht Mahlsdorf",
+            "VfB Germania Halberstadt"
+          ],
+          "playoff_candidates": [],
+          "playoff_winners": [],
+          "playoff_note": ""
+        },
+        "West": {
+          "source_size": 18,
+          "target_size": 19,
+          "rules_url": "https://wdfv.de/spielbetrieb/herren-regionalliga-west",
+          "teams": [
+            {
+              "team": "Borussia Dortmund II",
+              "rank": 2,
+              "origin": "Regionalliga West"
+            },
+            {
+              "team": "Sportfreunde Siegen",
+              "rank": 3,
+              "origin": "Regionalliga West"
+            },
+            {
+              "team": "Borussia Mönchengladbach II",
+              "rank": 4,
+              "origin": "Regionalliga West"
+            },
+            {
+              "team": "FC Gütersloh",
+              "rank": 5,
+              "origin": "Regionalliga West"
+            },
+            {
+              "team": "SC Paderborn 07 II",
+              "rank": 6,
+              "origin": "Regionalliga West"
+            },
+            {
+              "team": "1. FC Köln II",
+              "rank": 7,
+              "origin": "Regionalliga West"
+            },
+            {
+              "team": "Bonner SC",
+              "rank": 8,
+              "origin": "Regionalliga West"
+            },
+            {
+              "team": "Westfalia Rhynern",
+              "rank": 9,
+              "origin": "Regionalliga West"
+            },
+            {
+              "team": "VfB 03 Hilden",
+              "rank": 10,
+              "origin": "Regionalliga West"
+            },
+            {
+              "team": "1. FC Bocholt",
+              "rank": 11,
+              "origin": "Regionalliga West"
+            },
+            {
+              "team": "FC Schalke 04 II",
+              "rank": 12,
+              "origin": "Regionalliga West"
+            },
+            {
+              "team": "VfL Bochum II",
+              "rank": 13,
+              "origin": "Regionalliga West"
+            },
+            {
+              "team": "SV Rödinghausen",
+              "rank": 14,
+              "origin": "Regionalliga West"
+            },
+            {
+              "team": "SC Fortuna Köln",
+              "rank": 17,
+              "origin": "3. Liga"
+            },
+            {
+              "team": "SC Verl",
+              "rank": 18,
+              "origin": "3. Liga"
+            },
+            {
+              "team": "1. FC Gievenbeck",
+              "rank": 1,
+              "origin": "Westfalen"
+            },
+            {
+              "team": "SC RW Maaslingen",
+              "rank": 2,
+              "origin": "Westfalen"
+            },
+            {
+              "team": "SpVg Schonnebeck",
+              "rank": 1,
+              "origin": "Niederrhein"
+            },
+            {
+              "team": "FC Wegberg-Beeck",
+              "rank": 1,
+              "origin": "Mittelrhein"
+            }
+          ],
+          "to_3liga": [
+            "Rot-Weiß Oberhausen"
+          ],
+          "from_3liga": [
+            "SC Fortuna Köln",
+            "SC Verl"
+          ],
+          "to_oberliga": [
+            "SV Bergisch Gladbach 09",
+            "SG Wattenscheid 09",
+            "SC Wiedenbrück",
+            "Sportfreunde Lotte"
+          ],
+          "from_oberliga": [
+            "1. FC Gievenbeck",
+            "SC RW Maaslingen",
+            "SpVg Schonnebeck",
+            "FC Wegberg-Beeck"
+          ],
+          "playoff_candidates": [],
+          "playoff_winners": [],
+          "playoff_note": ""
+        },
+        "Bayern": {
+          "source_size": 19,
+          "target_size": 18,
+          "rules_url": "https://www.bfv.de/spielbetrieb-verbandsleben/ligabetrieb/regionalliga-bayern",
+          "teams": [
+            {
+              "team": "FC Memmingen",
+              "rank": 1,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "TSV 1860 München",
+              "rank": 2,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "TSV Buchbach",
+              "rank": 3,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "1. FC Nürnberg II",
+              "rank": 4,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "FV Illertissen",
+              "rank": 5,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "SpVgg Unterhaching",
+              "rank": 6,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "FC Augsburg II",
+              "rank": 7,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "SpVgg Bayreuth",
+              "rank": 8,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "TSV Schwaben Augsburg",
+              "rank": 9,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "FC Bayern München II",
+              "rank": 10,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "VfB Eichstätt",
+              "rank": 11,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "Wacker Burghausen",
+              "rank": 12,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "1. FC Schweinfurt 05",
+              "rank": 13,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "SC Eltersdorf",
+              "rank": 14,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "DJK Vilzing",
+              "rank": 15,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "SpVgg Ansbach 09",
+              "rank": 16,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "ASV Cham",
+              "rank": 1,
+              "origin": "Bayernliga Nord"
+            },
+            {
+              "team": "TSV 1880 Wasserburg",
+              "rank": 1,
+              "origin": "Bayernliga Süd"
+            }
+          ],
+          "to_3liga": [],
+          "from_3liga": [],
+          "to_oberliga": [
+            "TSV Aubstadt",
+            "SpVgg Greuther Fürth II",
+            "TSV Landsberg"
+          ],
+          "from_oberliga": [
+            "ASV Cham",
+            "TSV 1880 Wasserburg"
+          ],
+          "playoff_candidates": [
+            {
+              "team": "SpVgg Ansbach 09",
+              "rank": 16,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "TSV Aubstadt",
+              "rank": 17,
+              "origin": "Regionalliga Bayern"
+            },
+            {
+              "team": "Würzburger FV",
+              "rank": 2,
+              "origin": "Bayernliga Nord"
+            },
+            {
+              "team": "SV Erlbach",
+              "rank": 2,
+              "origin": "Bayernliga Süd"
+            }
+          ],
+          "playoff_winners": [
+            "SpVgg Ansbach 09"
+          ],
+          "playoff_note": "Relegation: Regionalligisten werden als Sieger ihrer Duelle angenommen. Bei einem freien Platz gewinnt der besser platzierte Regionalligist die Entscheidung. Sonderfälle bleiben dem BFV vorbehalten."
+        },
+        "Südwest": {
+          "source_size": 18,
+          "target_size": 18,
+          "rules_url": "https://res.cloudinary.com/rlsw/image/upload/v1785911302/Spielordnung_RLSW_Stand_Stand_01.08.26_pxvhrg.pdf#page=53",
+          "teams": [
+            {
+              "team": "SGV Heilbronn-Freiberg",
+              "rank": 2,
+              "origin": "Regionalliga Südwest"
+            },
+            {
+              "team": "VfR Aalen",
+              "rank": 3,
+              "origin": "Regionalliga Südwest"
+            },
+            {
+              "team": "Stuttgarter Kickers",
+              "rank": 4,
+              "origin": "Regionalliga Südwest"
+            },
+            {
+              "team": "Kickers Offenbach",
+              "rank": 5,
+              "origin": "Regionalliga Südwest"
+            },
+            {
+              "team": "FC 08 Homburg",
+              "rank": 6,
+              "origin": "Regionalliga Südwest"
+            },
+            {
+              "team": "SV Eintracht Trier",
+              "rank": 7,
+              "origin": "Regionalliga Südwest"
+            },
+            {
+              "team": "TSV Steinbach Haiger",
+              "rank": 8,
+              "origin": "Regionalliga Südwest"
+            },
+            {
+              "team": "SC Freiburg II",
+              "rank": 9,
+              "origin": "Regionalliga Südwest"
+            },
+            {
+              "team": "Eintracht Frankfurt II",
+              "rank": 10,
+              "origin": "Regionalliga Südwest"
+            },
+            {
+              "team": "FSV Frankfurt",
+              "rank": 11,
+              "origin": "Regionalliga Südwest"
+            },
+            {
+              "team": "FC-Astoria Walldorf",
+              "rank": 12,
+              "origin": "Regionalliga Südwest"
+            },
+            {
+              "team": "SV Sandhausen",
+              "rank": 13,
+              "origin": "Regionalliga Südwest"
+            },
+            {
+              "team": "KSV Hessen Kassel",
+              "rank": 14,
+              "origin": "Regionalliga Südwest"
+            },
+            {
+              "team": "SG Sonnenhof Großaspach",
+              "rank": 19,
+              "origin": "3. Liga"
+            },
+            {
+              "team": "TSG Backnang",
+              "rank": 1,
+              "origin": "Baden-Württemberg"
+            },
+            {
+              "team": "TSV Eintracht Stadtallendorf",
+              "rank": 1,
+              "origin": "Hessen"
+            },
+            {
+              "team": "TuS Mechtersheim",
+              "rank": 1,
+              "origin": "Rheinland-Pfalz/Saar"
+            },
+            {
+              "team": "TSV Schott Mainz",
+              "rank": 2,
+              "origin": "Rheinland-Pfalz/Saar",
+              "points_per_game": 2.2777777777777777
+            }
+          ],
+          "to_3liga": [
+            "VfR Mannheim"
+          ],
+          "from_3liga": [
+            "SG Sonnenhof Großaspach"
+          ],
+          "to_oberliga": [
+            "SSV Ulm 1846",
+            "1. FC Kaiserslautern II",
+            "1. FSV Mainz 05 II",
+            "SG Barockstadt Fulda-Lehnerz"
+          ],
+          "from_oberliga": [
+            "TSG Backnang",
+            "TSV Eintracht Stadtallendorf",
+            "TuS Mechtersheim",
+            "TSV Schott Mainz"
+          ],
+          "playoff_candidates": [
+            {
+              "team": "TSV Schott Mainz",
+              "rank": 2,
+              "origin": "Rheinland-Pfalz/Saar",
+              "points_per_game": 2.2777777777777777
+            },
+            {
+              "team": "Bahlinger SC",
+              "rank": 2,
+              "origin": "Baden-Württemberg",
+              "points_per_game": 2.111111111111111
+            },
+            {
+              "team": "Unter-Flockenbach",
+              "rank": 2,
+              "origin": "Hessen",
+              "points_per_game": 2.0
+            }
+          ],
+          "playoff_winners": [
+            "TSV Schott Mainz"
+          ],
+          "playoff_note": "Aufstiegsrunde: Der Vizemeister mit dem höchsten Punktequotienten seiner Liga wird als Sieger angenommen."
+        }
+      },
+      "current_regionalliga_after_transitions": {
+        "Nord": [
+          "SC Weiche Flensburg 08",
+          "VfB Oldenburg",
+          "SV Drochtersen/Assel",
+          "1. FC Phönix Lübeck",
+          "FSV Schöningen",
+          "VfB Lübeck",
+          "Kickers Emden",
+          "SV Atlas Delmenhorst",
+          "SSV Jeddeloh",
+          "Hamburger SV II",
+          "Eimsbütteler TV",
+          "Werder Bremen II",
+          "Bremer SV",
+          "HSC Hannover",
+          "TSV Havelse",
+          "SV Wilhelmshaven",
+          "SV Hemelingen",
+          "FC Kilia Kiel"
+        ],
+        "Nordost": [
+          "Chemnitzer FC",
+          "Hallescher FC",
+          "FC Erzgebirge Aue",
+          "Greifswalder FC",
+          "BFC Dynamo",
+          "1. FC Lokomotive Leipzig",
+          "VSG Altglienicke",
+          "FC Carl Zeiss Jena",
+          "1. FC Magdeburg II",
+          "FSV Zwickau",
+          "BFC Preussen",
+          "BSG Chemie Leipzig",
+          "SV Babelsberg 03",
+          "Hertha BSC II",
+          "SV Tasmania Berlin",
+          "RSV Eintracht 1949",
+          "BSV Eintracht Mahlsdorf",
+          "VfB Germania Halberstadt"
+        ],
+        "West": [
+          "Borussia Dortmund II",
+          "Sportfreunde Siegen",
+          "Borussia Mönchengladbach II",
+          "FC Gütersloh",
+          "SC Paderborn 07 II",
+          "1. FC Köln II",
+          "Bonner SC",
+          "Westfalia Rhynern",
+          "VfB 03 Hilden",
+          "1. FC Bocholt",
+          "FC Schalke 04 II",
+          "VfL Bochum II",
+          "SV Rödinghausen",
+          "SC Fortuna Köln",
+          "SC Verl",
+          "1. FC Gievenbeck",
+          "SC RW Maaslingen",
+          "SpVg Schonnebeck",
+          "FC Wegberg-Beeck"
+        ],
+        "Bayern": [
+          "FC Memmingen",
+          "TSV 1860 München",
+          "TSV Buchbach",
+          "1. FC Nürnberg II",
+          "FV Illertissen",
+          "SpVgg Unterhaching",
+          "FC Augsburg II",
+          "SpVgg Bayreuth",
+          "TSV Schwaben Augsburg",
+          "FC Bayern München II",
+          "VfB Eichstätt",
+          "Wacker Burghausen",
+          "1. FC Schweinfurt 05",
+          "SC Eltersdorf",
+          "DJK Vilzing",
+          "SpVgg Ansbach 09",
+          "ASV Cham",
+          "TSV 1880 Wasserburg"
+        ],
+        "Südwest": [
+          "SGV Heilbronn-Freiberg",
+          "VfR Aalen",
+          "Stuttgarter Kickers",
+          "Kickers Offenbach",
+          "FC 08 Homburg",
+          "SV Eintracht Trier",
+          "TSV Steinbach Haiger",
+          "SC Freiburg II",
+          "Eintracht Frankfurt II",
+          "FSV Frankfurt",
+          "FC-Astoria Walldorf",
+          "SV Sandhausen",
+          "KSV Hessen Kassel",
+          "SG Sonnenhof Großaspach",
+          "TSG Backnang",
+          "TSV Eintracht Stadtallendorf",
+          "TuS Mechtersheim",
+          "TSV Schott Mainz"
+        ]
+      },
+      "promoted_to_3liga": [
+        "Rot-Weiß Oberhausen",
+        "VfR Mannheim",
+        "FC Rot-Weiß Erfurt",
+        "Hannover 96 II"
+      ],
+      "promoted_to_3liga_league": {
+        "Rot-Weiß Oberhausen": "West",
+        "VfR Mannheim": "Südwest",
+        "FC Rot-Weiß Erfurt": "Nordost",
+        "Hannover 96 II": "Nord"
+      },
+      "relegated_from_3liga": [
+        "SC Fortuna Köln",
+        "SC Verl",
+        "SG Sonnenhof Großaspach",
+        "TSV Havelse"
+      ],
+      "relegated_from_3liga_league": {
+        "SC Fortuna Köln": "West",
+        "SC Verl": "West",
+        "SG Sonnenhof Großaspach": "Südwest",
+        "TSV Havelse": "Nord"
+      },
+      "relegated_from_regionalliga": [
+        "FC St. Pauli II",
+        "SV Todesfelde",
+        "Eintracht Norderstedt",
+        "FSV 63 Luckenwalde",
+        "SV Bergisch Gladbach 09",
+        "SG Wattenscheid 09",
+        "SC Wiedenbrück",
+        "Sportfreunde Lotte",
+        "TSV Aubstadt",
+        "SpVgg Greuther Fürth II",
+        "TSV Landsberg",
+        "SSV Ulm 1846",
+        "1. FC Kaiserslautern II",
+        "1. FSV Mainz 05 II",
+        "SG Barockstadt Fulda-Lehnerz"
+      ],
+      "relegated_from_regionalliga_league": {
+        "FC St. Pauli II": "Nord",
+        "SV Todesfelde": "Nord",
+        "Eintracht Norderstedt": "Nord",
+        "FSV 63 Luckenwalde": "Nordost",
+        "SV Bergisch Gladbach 09": "West",
+        "SG Wattenscheid 09": "West",
+        "SC Wiedenbrück": "West",
+        "Sportfreunde Lotte": "West",
+        "TSV Aubstadt": "Bayern",
+        "SpVgg Greuther Fürth II": "Bayern",
+        "TSV Landsberg": "Bayern",
+        "SSV Ulm 1846": "Südwest",
+        "1. FC Kaiserslautern II": "Südwest",
+        "1. FSV Mainz 05 II": "Südwest",
+        "SG Barockstadt Fulda-Lehnerz": "Südwest"
+      },
+      "promoted_from_oberliga": [
+        "SV Wilhelmshaven",
+        "SV Hemelingen",
+        "FC Kilia Kiel",
+        "BSV Eintracht Mahlsdorf",
+        "VfB Germania Halberstadt",
+        "1. FC Gievenbeck",
+        "SC RW Maaslingen",
+        "SpVg Schonnebeck",
+        "FC Wegberg-Beeck",
+        "ASV Cham",
+        "TSV 1880 Wasserburg",
+        "TSG Backnang",
+        "TSV Eintracht Stadtallendorf",
+        "TuS Mechtersheim",
+        "TSV Schott Mainz"
+      ],
+      "playoff_winner_assumption": "Nord",
+      "source_season": "2026/27",
+      "target_season": "2027/28",
+      "is_projection": true,
+      "generated_at": "2026-12-03T17:58:52.852874+00:00",
+      "source_priority": [
+        "fupa",
+        "wikipedia"
+      ]
+    },
+    "third_tier_bfv_22_5": {
+      "standard": [
+        {
+          "team": "Rot-Weiss Essen",
+          "origin": "3. Liga",
+          "rank": 3
+        },
+        {
+          "team": "Alemannia Aachen",
+          "origin": "3. Liga",
+          "rank": 4
+        },
+        {
+          "team": "1. FC Saarbrücken",
+          "origin": "3. Liga",
+          "rank": 5
+        },
+        {
+          "team": "SV Wehen Wiesbaden",
+          "origin": "3. Liga",
+          "rank": 6
+        },
+        {
+          "team": "VfB Stuttgart II",
+          "origin": "3. Liga",
+          "rank": 7
+        },
+        {
+          "team": "TSG 1899 Hoffenheim II",
+          "origin": "3. Liga",
+          "rank": 8
+        },
+        {
+          "team": "F.C. Hansa Rostock",
+          "origin": "3. Liga",
+          "rank": 9
+        },
+        {
+          "team": "FC Ingolstadt 04",
+          "origin": "3. Liga",
+          "rank": 10
+        },
+        {
+          "team": "SV Waldhof Mannheim",
+          "origin": "3. Liga",
+          "rank": 11
+        },
+        {
+          "team": "SV Meppen",
+          "origin": "3. Liga",
+          "rank": 12
+        },
+        {
+          "team": "Fortuna Düsseldorf",
+          "origin": "3. Liga",
+          "rank": 13
+        },
+        {
+          "team": "SSV Jahn Regensburg",
+          "origin": "3. Liga",
+          "rank": 14
+        },
+        {
+          "team": "Würzburger Kickers",
+          "origin": "3. Liga",
+          "rank": 15
+        },
+        {
+          "team": "SC Preußen Münster",
+          "origin": "3. Liga",
+          "rank": 16
+        },
+        {
+          "team": "Holstein Kiel",
+          "origin": "2. Bundesliga",
+          "rank": 17
+        },
+        {
+          "team": "FC Energie Cottbus",
+          "origin": "2. Bundesliga",
+          "rank": 18
+        },
+        {
+          "team": "Rot-Weiß Oberhausen",
+          "origin": "Regionalliga West",
+          "rank": 1
+        },
+        {
+          "team": "VfR Mannheim",
+          "origin": "Regionalliga Südwest",
+          "rank": 1
+        },
+        {
+          "team": "FC Rot-Weiß Erfurt",
+          "origin": "Regionalliga Nordost",
+          "rank": 1
+        },
+        {
+          "team": "Hannover 96 II",
+          "origin": "Regionalliga Nord",
+          "rank": 1
+        }
+      ],
+      "additions": [
+        {
+          "team": "SC Fortuna Köln",
+          "origin": "3. Liga",
+          "rank": 17
+        },
+        {
+          "team": "FC Memmingen",
+          "origin": "Regionalliga Bayern",
+          "rank": 1
+        }
+      ],
+      "promoted_to_2bundesliga": [
+        "Viktoria Köln",
+        "MSV Duisburg"
+      ],
+      "standard_relegated_from_3liga": [
+        "SC Fortuna Köln",
+        "SC Verl",
+        "SG Sonnenhof Großaspach",
+        "TSV Havelse"
+      ],
+      "relegated_from_3liga": [
+        "SC Verl",
+        "SG Sonnenhof Großaspach",
+        "TSV Havelse"
+      ],
+      "promoted_to_3liga": [
+        "Hannover 96 II",
+        "FC Rot-Weiß Erfurt",
+        "Rot-Weiß Oberhausen",
+        "FC Memmingen",
+        "VfR Mannheim"
+      ],
+      "promoted_to_3liga_league": {
+        "Hannover 96 II": "Nord",
+        "FC Rot-Weiß Erfurt": "Nordost",
+        "Rot-Weiß Oberhausen": "West",
+        "FC Memmingen": "Bayern",
+        "VfR Mannheim": "Südwest"
+      },
+      "playoff_winner_assumption": "Nord",
+      "second_bundesliga_source": "https://www.fupa.net/league/2-bundesliga/standing",
+      "source_season": "2026/27",
+      "target_season": "2027/28",
+      "is_projection": true,
+      "generated_at": "2026-12-03T17:58:52.852877+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"

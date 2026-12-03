@@ -116,21 +116,35 @@ def test_midweek_update_catches_up_sundays_and_refreshes_only_if_needed(tmp_path
 
 
 def test_persistent_sunday_solutions_survive_deleted_runtime_cache(tmp_path, monkeypatch):
-    prior = json.loads(Path("data/weekly_projections/2026_27_to_2027_28.json").read_text(encoding="utf-8"))
     dataset = json.loads(Path("data/weekly_results_2026_27.json").read_text(encoding="utf-8"))
-    directory = tmp_path / "archive"
-    directory.mkdir()
-    (directory / "2026_27_to_2027_28.json").write_text(json.dumps(prior), encoding="utf-8")
-    monkeypatch.setattr(weekly, "WEEKLY_DIR", directory)
+    monkeypatch.setattr(weekly, "WEEKLY_DIR", tmp_path / "archive")
+    calls = []
+
+    def test_search(clubs, positions, distances, seeds):
+        labels = seeds[0][1]
+        calls.append(tuple(club.name for club in clubs))
+        profile = kompass.full_search_config()
+        requested_runs = profile["phase1_runs"] + len(seeds)
+        return ([{"rank": 1, "run": 1, "seed": 1, "labels_matrix": labels,
+                  "matrix_avg_away_km": 150.0, "matrix_intra_km": 114000.0,
+                  "centroid_avg_away_km": 150.0}], requested_runs, profile)
+
+    monkeypatch.setattr(kompass, "optimize_ranked_kompass", test_search)
+    weeks, openings = weekly.prepare_weeks(dataset, date(2026, 9, 6), tmp_path / "work")
+    reduced = weekly.build_weekly_projections(dataset, weeks, openings, tmp_path / "work", runs=50)
+    first = weekly.build_weekly_projections(dataset, weeks, openings, tmp_path / "work", runs=None)
+    assert len(calls) == 4
+    assert first["search_profile"]["mode"] == "heuristic_full"
+    assert first["snapshots"][0]["id"] != reduced["snapshots"][0]["id"]
+
     def unexpected_search(*args, **kwargs):
         pytest.fail("A stored Sunday with the same pool and search settings must be reused")
-    monkeypatch.setattr(kompass, "run_multi_start_search", unexpected_search)
-    weeks = [{key: snapshot[key] for key in ("as_of", "teams", "tables", "selection_ties", "transitions")}
-             for snapshot in prior["snapshots"]]
-    result = weekly.build_weekly_projections(dataset, weeks, prior["league_openings"], tmp_path / "work", prior["search_profile"]["phase1_runs"])
-    assert [week["id"] for week in result["snapshots"]] == [week["id"] for week in prior["snapshots"]]
-    assert [week["calculated_at"] for week in result["snapshots"]] == [week["calculated_at"] for week in prior["snapshots"]]
-    assert result["summary"]["switch_total"] == prior["summary"]["switch_total"]
+
+    monkeypatch.setattr(kompass, "optimize_ranked_kompass", unexpected_search)
+    weeks, openings = weekly.prepare_weeks(dataset, date(2026, 9, 6), tmp_path / "empty-runtime")
+    rebuilt = weekly.build_weekly_projections(dataset, weeks, openings, tmp_path / "empty-runtime", runs=None)
+    assert rebuilt["snapshots"] == first["snapshots"]
+    assert rebuilt["search_results"] == first["search_results"]
 
 
 def test_dashboard_uses_sunday_metrics_and_keeps_run_archive_in_details(tmp_path):
@@ -143,7 +157,8 @@ def test_dashboard_uses_sunday_metrics_and_keeps_run_archive_in_details(tmp_path
     document = html.fromstring(path.read_text(encoding="utf-8"))
     ids = document.xpath('//@id')
     assert len(ids) == len(set(ids))
-    assert document.xpath('//*[@data-view-panel]/@id') == ["overview", "weekly", "models"]
+    assert document.xpath('//*[@data-view-panel]/@id') == ["overview", "weekly", "travel", "models"]
+    assert len(document.xpath('//*[@id="travel"]//*[@id="model-score-grid" or @id="overall-table"]')) == 2
     assert document.xpath('//*[@id="projection-history"]/ancestor::section[@data-view-panel]/@id') == ["models"]
     assert document.xpath('//h2[text()="Stabilität der Prognose"]/ancestor::section[@data-view-panel]/@id') == ["weekly"]
     latest = payload["summary"]["latest"]
@@ -292,19 +307,30 @@ def test_cached_results_reproduce_all_twenty_published_tables():
         weekly.validate_current_totals(changed)
 
 
-def test_eight_historical_pools_use_the_live_reform_selection(tmp_path):
+def test_all_saved_historical_pools_use_the_dfb_reform_selection(tmp_path):
     dataset = json.loads(Path("data/weekly_results_2026_27.json").read_text(encoding="utf-8"))
-    weeks, _ = weekly.prepare_weeks(dataset, date(2026, 10, 21), tmp_path)
-    assert [weeks[0]["as_of"], weeks[-1]["as_of"]] == ["2026-08-30", "2026-10-18"]
-    assert len(weeks) == 8
+    weeks, _ = weekly.prepare_weeks(dataset, date(2026, 11, 29), tmp_path)
+    assert [weeks[0]["as_of"], weeks[-1]["as_of"]] == ["2026-08-30", "2026-11-29"]
+    assert len(weeks) == 14
     grounds = load_verified_stadiums("2026/27")
     for week in weeks:
         assert len(set(week["teams"])) == 80
         assert set(week["teams"]) <= set(grounds)
-        assert len(week["tables"]) == 20 and not week["selection_ties"]
+        assert len(week["tables"]) == 20
+        transitions = week["transitions"]
+        quotas = transitions["reform_qualification"]
+        assert quotas["shared_oberliga_slot"] == "Nordost"
+        assert len(transitions["promoted_to_3liga"]) == len(transitions["relegated_from_3liga"]) == 4
+        arrivals = set(transitions["promoted_from_oberliga"])
+        assert len(arrivals) == 16
+        regions = transitions["current_regionalliga_after_transitions"]
+        assert {name: len(members) for name, members in regions.items()} == kompass.DFB_REGIONAL_START_SLOTS
+        assert {name: len(arrivals.intersection(members)) for name, members in regions.items()} == kompass.DFB_OBERLIGA_SLOTS
+    assert "ZFC Meuselwitz" in weeks[-1]["transitions"]["promoted_from_oberliga"]
+    assert "Eintracht Rheine" in weeks[0]["teams"]
     tables = {source["table_key"]: weekly.reconstruct_table(source, date(2026, 8, 30)) for source in dataset["leagues"]}
     with weekly.historical_inputs(tables, tmp_path / "reference"):
-        assert kompass.build_reform_12_4_14_team_pool(80) == weeks[0]["teams"]
+        assert kompass.select_teams_for_season(80) == weeks[0]["teams"]
 
 
 def test_weekly_csv_baseline_is_blank_and_group_renaming_is_ignored(tmp_path):

@@ -94,7 +94,8 @@ def record_output_snapshot(standings=None, root=Path(".")):
         "standings_hash": fingerprint(standings) if standings else None,
         "search_config_hash": fingerprint(ranked.get("search_config")),
         "rules_hash": fingerprint({key: transitions.get(key) for key in (
-            "reform_rule", "extra_startplaces", "forced_regionalliga_relegations")}),
+            "reform_rule", "reform_qualification", "extra_startplaces", "forced_regionalliga_relegations")
+            if key in transitions}),
     }
     return record_snapshot(source_season, target_season, snapshot, root / HISTORY_DIR)
 

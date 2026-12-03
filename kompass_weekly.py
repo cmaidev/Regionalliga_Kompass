@@ -285,7 +285,7 @@ def prepare_weeks(dataset, through, work_dir):
         week_dir = work_dir / cutoff.isoformat()
         week_dir.mkdir(parents=True, exist_ok=True)
         with historical_inputs(tables, week_dir), (week_dir / "selection.log").open("w", encoding="utf-8") as log, redirect_stdout(log):
-            teams = kompass.build_reform_12_4_14_team_pool(80, include_reference_assignments=False)
+            teams = kompass.build_dfb_reform_team_pool(80, include_reference_assignments=False)
         source_tables = [{"name": league["name"], "source_url": league["source_url"],
                           "rows": tables[league["table_key"]]} for league in dataset["leagues"]]
         selected = set(teams)
@@ -307,22 +307,13 @@ def prepare_weeks(dataset, through, work_dir):
 def weekly_search_profile(runs):
     import kompass
 
-    settings = {
-        "MULTI_START_RUNS": runs, "MULTI_START_BASE_SEED": 1000,
-        "MULTI_START_KMEANS_N_INIT": 3, "MULTI_START_CENTROID_SWAP_ITERS": 500,
-        "MULTI_START_MATRIX_SWAP_ITERS": 3000, "MULTI_START_COMPONENT_SWAP_ITERS": 2000,
-        "PHASE2_ELITE_COUNT": 4, "PHASE2_RESTARTS_PER_ELITE": 2, "PHASE2_BASE_SEED": 100000,
-        "PHASE2_CENTROID_SWAP_ITERS": 500, "PHASE2_MATRIX_SWAP_ITERS": 5000,
-        "PHASE2_COMPONENT_SWAP_ITERS": 3000,
-    }
-    previous = {name: getattr(kompass, name) for name in settings}
+    previous = kompass.MULTI_START_RUNS
     try:
-        for name, value in settings.items():
-            setattr(kompass, name, value)
-        yield settings
+        if runs is not None:
+            kompass.MULTI_START_RUNS = runs
+        yield kompass.full_search_config()
     finally:
-        for name, value in previous.items():
-            setattr(kompass, name, value)
+        kompass.MULTI_START_RUNS = previous
 
 
 def build_weekly_projections(dataset, weeks, openings, work_dir, runs):
@@ -332,47 +323,55 @@ def build_weekly_projections(dataset, weeks, openings, work_dir, runs):
     target_season = f"{target_year}/{str(target_year + 1)[-2:]}"
     grounds = load_verified_stadiums(kompass.SEASON)
     prior = load_weekly_projections(kompass.SEASON, target_season)
-    previous_weeks = {week["as_of"]: week for week in prior.get("snapshots", [])}
+    previous_solutions = prior.get("search_results", {})
     snapshots = []
     solutions = {}
-    rules = {"reform_rule": "12+4+14+2", "extra_startplaces": kompass.REFORM_EXTRA_STARTPLACES,
-             "forced_regionalliga_relegations": kompass.FORCED_REGIONALLIGA_RELEGATIONS}
     with weekly_search_profile(runs) as profile:
-        search_profile = kompass.build_ranked_solutions_payload([], [], requested_runs_override=runs)["search_config"]
         for index, week in enumerate(weeks, 1):
+            rules = {key: week["transitions"][key] for key in
+                     ("reform_rule", "reform_qualification", "extra_startplaces", "forced_regionalliga_relegations")
+                     if key in week["transitions"]}
             week_dir = work_dir / week["as_of"]
             inputs = {table["name"]: table["rows"] for table in week["tables"]}
             ground_points = {team: [grounds[team]["lat"], grounds[team]["lon"]] for team in week["teams"]}
-            solution_key = fingerprint({"profile_version": 2, "profile": profile,
-                                        "search_config": search_profile, "points": ground_points, "rules": rules})
+            solution_key = fingerprint({"profile_version": 3, "search_config": profile,
+                                        "points": ground_points, "rules": rules})
             saved_path = week_dir / "projection.json"
             saved = json.loads(saved_path.read_text(encoding="utf-8")) if saved_path.exists() else {}
-            previous = previous_weeks.get(week["as_of"], {})
             if saved.get("solution_key") == solution_key:
                 solution = saved
             elif solution_key in solutions:
                 solution = solutions[solution_key]
-            elif previous.get("id") == f"weekly:{week['as_of']}:{solution_key[:12]}":
-                solution = {"solution_key": solution_key, "assignments": previous["assignments"],
-                            "score_avg_away_km": previous["score_avg_away_km"], "search_config": prior["search_profile"],
-                            "calculated_at": previous["calculated_at"]}
+            elif solution_key in previous_solutions:
+                solution = previous_solutions[solution_key]
             else:
                 with (week_dir / "optimization.log").open("w", encoding="utf-8") as log, redirect_stdout(log), historical_inputs({}, week_dir):
                     clubs = kompass.build_clubs(sorted(week["teams"]))
                     positions = kompass.clubs_to_array(clubs)
                     distances = kompass.compute_distance_matrix_km(clubs)
-                    seeds = [(mode, kompass.build_extreme_initial_labels(clubs, mode))
-                             for mode in ("north_south", "west_east")]
-                    ranked = kompass.run_multi_start_search(clubs, positions, distances,
-                                                            runs_override=runs, extra_initial_seeds=seeds)
+                    seeds = kompass.build_kompass_initial_seeds(clubs, positions)
+                    ranked, requested_runs, search_config = kompass.optimize_ranked_kompass(
+                        clubs, positions, distances, seeds,
+                    )
                     best = ranked[0]
-                    search_config = kompass.build_ranked_solutions_payload(clubs, ranked,
-                                                                          requested_runs_override=runs)["search_config"]
                     assignments = kompass.labels_to_named_leagues(clubs, best["labels_matrix"], 4)
+                    max_rank = max(1, kompass.TOP_SOLUTIONS_TO_EXPORT, *kompass.DISPLAY_MATRIX_RANKS)
+                    kept = ranked[:max_rank] + (ranked[-1:] if len(ranked) > max_rank else [])
+                    rank_fields = ("rank", "run", "seed", "origin", "matrix_avg_away_km",
+                                   "matrix_intra_km", "centroid_avg_away_km")
                     solution = {"solution_key": solution_key, "assignments": assignments,
                                 "score_avg_away_km": round(float(best["matrix_avg_away_km"]), 4),
+                                "requested_runs": requested_runs, "unique_solutions": len(ranked),
+                                "initial_seeds": [[name, labels.tolist()] for name, labels in seeds],
+                                "ranked": [
+                                    {**{field: row[field] for field in rank_fields if field in row},
+                                     "labels_matrix": row["labels_matrix"].tolist()}
+                                    for row in kept
+                                ],
                                 "search_config": search_config, "calculated_at": datetime.now(timezone.utc).isoformat()}
-                saved_path.write_text(json.dumps(solution, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                temporary = saved_path.with_suffix(".tmp")
+                temporary.write_text(json.dumps(solution, ensure_ascii=False) + "\n", encoding="utf-8")
+                temporary.replace(saved_path)
             solutions[solution_key] = solution
             if (set(solution["assignments"]) != set(week["teams"])
                     or sorted(Counter(solution["assignments"].values()).values()) != [20, 20, 20, 20]):
@@ -381,7 +380,7 @@ def build_weekly_projections(dataset, weeks, openings, work_dir, runs):
             snapshots.append({
                 **week, "kind": "reconstructed", "id": f"weekly:{week['as_of']}:{solution_key[:12]}",
                 "captured_at": datetime.combine(as_of, time.max, tzinfo=BERLIN).astimezone(timezone.utc).isoformat(),
-                "calculated_at": solution.get("calculated_at") or previous.get("calculated_at") or datetime.now(timezone.utc).isoformat(),
+                "calculated_at": solution["calculated_at"], "solution_key": solution_key,
                 "assignments": solution["assignments"], "score_avg_away_km": solution["score_avg_away_km"],
                 "standings_hash": fingerprint(inputs), "search_config_hash": fingerprint(solution["search_config"]),
                 "rules_hash": fingerprint(rules),
@@ -395,7 +394,8 @@ def build_weekly_projections(dataset, weeks, openings, work_dir, runs):
                "source_corrections": [{"league": league["name"], "source_url": league["source_url"],
                                        "matches": league["table_corrections"]}
                                       for league in dataset["leagues"] if league.get("table_corrections")],
-               "search_profile": solution["search_config"], "snapshots": snapshots, "summary": summary}
+               "search_profile": solution["search_config"], "search_results": solutions,
+               "snapshots": snapshots, "summary": summary}
     WEEKLY_DIR.mkdir(parents=True, exist_ok=True)
     path = WEEKLY_DIR / f"{kompass.SEASON_SLUG}_to_{target_season.replace('/', '_')}.json"
     temporary = path.with_suffix(".tmp")
@@ -426,7 +426,7 @@ def export_weekly_metrics(payload, output_dir=Path("outputs")):
         rows.append({"as_of": snapshot["as_of"], "shared_count": change.get("shared_count", ""),
                      "switch_count": change.get("switch_count", ""), "switch_percent": change.get("switch_percent", ""),
                      "entered": len(change["entered"]) if change else "", "left": len(change["left"]) if change else "",
-                     "avg_away_km": snapshot["score_avg_away_km"], "selection_ties": len(snapshot["selection_ties"])})
+                     "avg_away_km": 2 * snapshot["score_avg_away_km"], "selection_ties": len(snapshot["selection_ties"])})
     for filename, data, columns in (
         ("kompass_weekly_changes.csv", rows, ["as_of", "shared_count", "switch_count", "switch_percent", "entered", "left", "avg_away_km", "selection_ties"]),
         ("kompass_weekly_changes_per_club.csv", summary["teams"], ["team", "switch_count", "appearances", "entries", "exits", "current_league"]),
@@ -446,12 +446,12 @@ def export_weekly_metrics(payload, output_dir=Path("outputs")):
                               ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def update_weekly_history(through=None, refresh=False, runs=50, prepare_only=False):
+def update_weekly_history(through=None, refresh=False, runs=None, prepare_only=False):
     import kompass
 
     today = datetime.now(BERLIN).date()
     through = through or today
-    if runs < 1 or through > today:
+    if (runs is not None and runs < 1) or through > today:
         raise ValueError("Use a positive search budget and a cutoff no later than today")
     cache_path = Path(f"data/weekly_results_{kompass.SEASON_SLUG}.json")
     specs = competition_specs()
@@ -496,7 +496,7 @@ def main():
     parser.add_argument("--refresh", action="store_true", help="Download current certified results again")
     parser.add_argument("--through", type=date.fromisoformat, default=datetime.now(BERLIN).date())
     parser.add_argument("--prepare-only", action="store_true", help="Validate tables and list missing grounds before optimization")
-    parser.add_argument("--runs", type=int, default=50, help="Same number of search starts for every weekly projection")
+    parser.add_argument("--runs", type=int, help="Override the full search budget for every Sunday")
     args = parser.parse_args()
     update_weekly_history(args.through, args.refresh, args.runs, args.prepare_only)
 

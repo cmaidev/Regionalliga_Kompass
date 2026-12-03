@@ -25,6 +25,16 @@ SETTINGS = {"runs": 32, "iterations": 6000, "seed": 61000,
             "nearby_km": 50.0}
 
 
+def regionalliga_promotion_leagues(season, playoff_winner=None):
+    year = int(season.split("/")[0])
+    rotating = ("Bayern", "Nord", "Nordost")[(year - 2024) % 3]
+    playoff_leagues = [league for league in ("Nord", "Nordost", "Bayern") if league != rotating]
+    playoff_winner = playoff_winner or playoff_leagues[0]
+    if playoff_winner not in playoff_leagues:
+        raise ValueError(f"Playoff winner must be one of {playoff_leagues}, got {playoff_winner}")
+    return ["West", "Südwest", rotating], playoff_leagues, playoff_winner
+
+
 def qualify_teams(league_rows, relegated, relegated_origins, season, playoff_winner=None, excluded=()):
     expected = {league for leagues in BLOCKS.values() for league in leagues}
     if set(league_rows) != expected or len(set(relegated)) != 4:
@@ -33,12 +43,8 @@ def qualify_teams(league_rows, relegated, relegated_origins, season, playoff_win
     if any(not rows or int(rows[0]["rank"]) != 1 for rows in ordered.values()):
         raise ValueError("Missing Regionalliga leader for fourth-tier projection")
     year = int(season.split("/")[0])
-    rotating = ("Bayern", "Nord", "Nordost")[(year - 2024) % 3]
-    playoff_leagues = [league for league in ("Nord", "Nordost", "Bayern") if league != rotating]
-    playoff_winner = playoff_winner or playoff_leagues[0]
-    if playoff_winner not in playoff_leagues:
-        raise ValueError(f"Playoff winner must be one of {playoff_leagues}, got {playoff_winner}")
-    promoted_leagues = ["West", "Südwest", rotating, playoff_winner]
+    direct, playoff_leagues, playoff_winner = regionalliga_promotion_leagues(season, playoff_winner)
+    promoted_leagues = [*direct, playoff_winner]
     promoted = {normalize_text(ordered[league][0]["team"]): league for league in promoted_leagues}
     if len(promoted) != 4:
         raise ValueError("Fourth-tier projection requires exactly four distinct promoted leaders")
@@ -72,7 +78,7 @@ def qualify_teams(league_rows, relegated, relegated_origins, season, playoff_win
     return {"teams": sorted(fixed), "origins": origins, "fixed_assignments": fixed,
             "qualification": sorted(selected, key=lambda row: (row["division"], row["origin"], row["rank"] or 0, row["team"])),
             "quotas": quotas, "promoted_to_3liga": promoted, "relegated_from_3liga": sorted(relegated),
-            "direct_promotion_leagues": ["West", "Südwest", rotating],
+            "direct_promotion_leagues": direct,
             "playoff_leagues": playoff_leagues, "playoff_winner_assumption": playoff_winner,
             "quota_remainder_rule": "Annual rotation within each block, using source-season start year"}
 

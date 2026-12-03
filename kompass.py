@@ -2,12 +2,10 @@
 Kompass-Regionalliga-Reform (4 x 20 Teams), aktueller Modus.
 
 Was das Script macht:
-1) Baut den Saison-Pool ueber die Reformlogik 12+4+14+2:
-   - je Regionalliga Platz 2-13
-   - 4 Absteiger aus der 3. Liga
-   - 14 Oberliga-Meister
-   - 2 Zusatzplaetze (aktuell Bayern + Nordost)
-2) Reserve-/U-Teams sind im Reformmodus erlaubt.
+1) Baut den Saison-Pool nach DFB-Startkontingenten:
+   - 60 Regionalligisten, 16 Oberliga-Zugaenge und 4 Absteiger aus der 3. Liga
+   - gemeinsamer Aufstiegsplatz Bayern/Nordost in der Projektion fuer Nordost
+2) Reserve-Teams werden nach der projizierten Ligazugehoerigkeit ihrer ersten Mannschaft beurteilt.
 3) Holt Team-Koordinaten primaer ueber Wikipedia/Wikidata
    (mit Cache/Overrides und optionalem Nominatim-Fallback).
 4) Optimiert die 4 Ligen mit Multi-Start + Distanzmatrix
@@ -29,7 +27,6 @@ import json
 import itertools
 import os
 import re
-import subprocess
 import sys
 import time
 from datetime import date, datetime, timezone
@@ -65,7 +62,7 @@ DERBY_MAX_DISTANCE_KM = 50.0
 
 EXCLUDE_U23_TEAMS = False
 USE_RULE_BASED_SEASON_LOGIC = True
-USE_REFORM_12_4_14_RULE = True
+USE_DFB_BASED_REFORM_RULE = True
 
 # Wenn nach Ausschluss der U23/II-Teams weniger als 80 Teams übrig sind:
 FILL_UP_WITH_TIER5_FROM_WIKIPEDIA = True
@@ -169,12 +166,6 @@ OUT_CSV_WISH_BEST = os.path.join(
     OUTPUT_CSV_DIR, "kompass_regionalliga_4x20_wish_best.csv")
 OUT_CSV_WISH_WORST = os.path.join(
     OUTPUT_CSV_DIR, "kompass_regionalliga_4x20_wish_worst.csv")
-OUT_CSV_REGIONENMODELL = os.path.join(
-    OUTPUT_CSV_DIR, "kompass_regionalliga_4x20_regionenmodell.csv")
-OUT_CSV_BAYERN_MEISTER = os.path.join(
-    OUTPUT_CSV_DIR, "kompass_bayern_meisterrunde.csv")
-OUT_CSV_BAYERN_ABSTIEG = os.path.join(
-    OUTPUT_CSV_DIR, "kompass_bayern_abstiegsrunde.csv")
 OUT_CSV_CURRENT_REGIONALLIGA = os.path.join(
     OUTPUT_CSV_DIR, "kompass_current_regionalliga_after_transitions.csv")
 OUT_SOLUTIONS_RANKED_JSON = os.path.join(
@@ -365,6 +356,11 @@ THIRD_LIGA_TABLE_URLS: Dict[str, str] = {
     "wikipedia": f"https://de.wikipedia.org/wiki/3._Fu%C3%9Fball-Liga_{SEASON}",
 }
 
+SECOND_BUNDESLIGA_TABLE_URLS: Dict[str, str] = {
+    "fupa": "https://www.fupa.net/league/2-bundesliga/standing",
+    "wikipedia": f"https://de.wikipedia.org/wiki/2._Fu%C3%9Fball-Bundesliga_{SEASON}",
+}
+
 TIER5_TABLE_URLS: Dict[str, List[str]] = {
     "fupa": [
         "https://www.fupa.net/league/oberliga-niedersachsen/standing",
@@ -423,12 +419,16 @@ RL_RELEGATION_SLOTS_PER_STAFFEL = 2
 THIRD_LIGA_RELEGATION_SLOTS = 4
 
 # Reformregel:
-# 12 je bisheriger Regionalliga-Staffel (5*12=60) + 4 Absteiger 3. Liga + 14 Oberliga-Meister + 2 Zusatzplaetze.
-REFORM_RL_BASE_SLOTS = 12
-REFORM_3LIGA_RELEGATED_SLOTS = 4
-REFORM_OBERLIGA_MASTER_SLOTS = 14
-REFORM_EXTRA_STARTPLACES = {"Bayern": 1, "Nordost": 1}
-REFORM_STRICT_QUOTA_ALLOW_RESERVES = True
+DFB_REFORM_RULE = "DFB-Startkontingente (60+16+4)"
+DFB_REGIONAL_START_SLOTS = {"Nord": 15, "Nordost": 14, "West": 16, "Bayern": 14, "Südwest": 17}
+DFB_OBERLIGA_SLOTS = {"Nord": 3, "Nordost": 3, "West": 4, "Bayern": 2, "Südwest": 4}
+DFB_SHARED_OBERLIGA_SLOT = "Nordost"
+DFB_FIRST_SEASON = "2028/29"
+DFB_QUALIFICATION_SEASON = "2027/28"
+DFB_PROPOSAL_URL = (
+    "https://assets.dfb.de/uploads/000/341/709/"
+    "original_2026-10-30_Tagesordnung_und_Antr%C3%A4ge_DFB-Bundestag_2026.pdf#page=18"
+)
 
 CURRENT_REGIONALLIGA_ORDER = ["Nord", "Nordost", "West", "Bayern", "Südwest"]
 
@@ -463,63 +463,6 @@ OBERLIGA_COMPETITION_TO_CURRENT_REGIONALLIGA: Dict[str, str] = {
 }
 
 TRANSITION_MODEL_KOMPASS = "kompass"
-TRANSITION_MODEL_REGIONEN = "regionenmodell"
-TRANSITION_MODEL_BAYERN = "bayern_vorrunden_split"
-
-# Bayern-Vorrunden-Split:
-# Nach der Hinrunde teilt sich jede der 5 Regionalligen in obere und untere Tabellenhaelfte.
-# Top-8 je Liga (5x8 = 40 Teams) spielen in 4 geografisch optimierten Meisterrunden-Staffeln (4x10).
-# Die unteren Teams (je Liga N-8) bleiben in ihrer Regionalliga und spielen eine Abstiegsrunde.
-BAYERN_MEISTER_TOP_N_PER_LEAGUE = 8
-BAYERN_MEISTER_N_LEAGUES = 4
-BAYERN_MEISTER_TEAMS_PER_LEAGUE = (
-    len(["Nord", "Nordost", "West", "Bayern", "Südwest"]) * BAYERN_MEISTER_TOP_N_PER_LEAGUE
-) // BAYERN_MEISTER_N_LEAGUES  # 10
-BAYERN_KMEANS_N_INIT = 32
-BAYERN_MATRIX_SWAP_ITERS = 20000
-REGIONEN_BLOCK_NAME = "Nord/Nordost/Bayern"
-REGIONEN_FUTURE_LEAGUES = ("Nord", "West", "Ost", "Südwest")
-REGIONEN_MACRO_REGION_SLOTS: Dict[str, int] = {
-    "West": 20,
-    "Südwest": 20,
-    REGIONEN_BLOCK_NAME: 40,
-}
-REGIONEN_STABLE_RELEGATION: Dict[str, int] = {
-    "West": 3,
-    "Südwest": 3,
-    REGIONEN_BLOCK_NAME: 8,
-}
-REGIONEN_STABLE_OL_PROMOTIONS: Dict[str, int] = {
-    "West": 3,
-    "Südwest": 3,
-    REGIONEN_BLOCK_NAME: 8,
-}
-REGIONEN_CURRENT_RL_TO_MACRO: Dict[str, str] = {
-    "Nord": REGIONEN_BLOCK_NAME,
-    "Nordost": REGIONEN_BLOCK_NAME,
-    "West": "West",
-    "Bayern": REGIONEN_BLOCK_NAME,
-    "Südwest": "Südwest",
-}
-REGIONEN_OL_COMPETITION_TO_MACRO: Dict[str, str] = {
-    "Niedersachsen": REGIONEN_BLOCK_NAME,
-    "Schleswig-Holstein": REGIONEN_BLOCK_NAME,
-    "Hamburg": REGIONEN_BLOCK_NAME,
-    "Bremen": REGIONEN_BLOCK_NAME,
-    "Westfalen": "West",
-    "Niederrhein": "West",
-    "Mittelrhein": "West",
-    "NOFV Nord": REGIONEN_BLOCK_NAME,
-    "NOFV Süd": REGIONEN_BLOCK_NAME,
-    "Baden-Württemberg": "Südwest",
-    "Hessen": "Südwest",
-    "Rheinland-Pfalz/Saar": "Südwest",
-    "Bayernliga Nord": REGIONEN_BLOCK_NAME,
-    "Bayernliga Süd": REGIONEN_BLOCK_NAME,
-}
-REGIONEN_BLOCK_CARRYOVER_PRIORITY = ["Nord", "Nordost", "Bayern"]
-REGIONENMODEL_KMEANS_N_INIT = 32
-REGIONENMODEL_SPLIT_SWAP_ITERS = 9000
 
 
 # -------------------------
@@ -1310,236 +1253,142 @@ def _rows_by_rank(rows: List[Dict]) -> Dict[int, Dict]:
     return out
 
 
-def build_reform_12_4_14_team_pool(target: int, include_reference_assignments: bool = True) -> List[str]:
-    rl_rows_by_league: Dict[str, List[Dict]] = {}
-    rl_source_info: Dict[str, str] = {}
+def build_dfb_reform_team_pool(target: int, include_reference_assignments: bool = True) -> List[str]:
+    from kompass_classic_regionalliga import project_oberliga_promotions
+    from kompass_fourth_tier import regionalliga_promotion_leagues
 
-    for league_name, source_urls in REGIONALLIGA_TABLE_URLS.items():
-        rows, src, src_info = extract_standings_rows_with_fallback(source_urls)
-        if rows:
-            rl_rows_by_league[normalize_text(league_name)] = rows
-            rl_source_info[normalize_text(league_name)] = f"{src}:{src_info}"
+    regionalliga = {}
+    rl_sources = {}
+    for league, urls in REGIONALLIGA_TABLE_URLS.items():
+        rows, source, url = extract_standings_rows_with_fallback(urls)
+        regionalliga[league] = dict(sorted(_rows_by_rank(rows).items()))
+        rl_sources[league] = f"{source}:{url}"
 
-    required_leagues = {"Nord", "Nordost", "West", "Bayern", "Südwest"}
-    if set(rl_rows_by_league.keys()) != required_leagues:
-        missing = sorted(required_leagues - set(rl_rows_by_league.keys()))
-        raise RuntimeError(f"Fehlende RL-Daten fuer: {missing}")
+    third_rows, third_source, third_url = extract_standings_rows_with_fallback(THIRD_LIGA_TABLE_URLS)
+    third = dict(sorted(_rows_by_rank(third_rows).items()))
+    if set(third) != set(range(1, 21)):
+        raise ValueError("Für die DFB-Projektion ist eine vollständige Tabelle der 3. Liga erforderlich.")
 
-    used_keys: set[str] = set()
-    pool: List[str] = []
-    promoted_to_3liga: List[str] = []
-    promoted_to_3liga_league: Dict[str, str] = {}
-    relegated_from_regionalliga: List[str] = []
-    relegated_from_regionalliga_league: Dict[str, str] = {}
-    current_regionalliga_after_transitions: Dict[str, List[str]] = {
-        league: [] for league in CURRENT_REGIONALLIGA_ORDER
-    }
+    oberliga = {}
+    ol_sources = {}
+    for competition in OBERLIGA_MASTER_COMPETITIONS:
+        name = competition["name"]
+        rows, source, url = extract_standings_rows_with_fallback(
+            competition["sources"], table_pick=competition.get("wikipedia_table_pick", 0),
+        )
+        oberliga[name] = dict(sorted(_rows_by_rank(rows).items()))
+        ol_sources[name] = f"{source}:{url}"
 
-    # 1) 12 Vertreter je Regionalliga: exakt Platz 2-13
-    rl_representatives: Dict[str, List[str]] = {}
-    for league_name in ["Nord", "Nordost", "West", "Bayern", "Südwest"]:
-        rows = rl_rows_by_league[league_name]
-        rank_map = _rows_by_rank(rows)
-
-        # Platz 1 steigt auf
-        if 1 in rank_map:
-            top_team = clean_team_name(rank_map[1]["team"])
-            if top_team:
-                promoted_to_3liga.append(top_team)
-                promoted_to_3liga_league[top_team] = league_name
-                used_keys.add(team_key(top_team))
-
-        picked: List[str] = []
-        max_rank = max(rank_map.keys(), default=0)
-        for rk in range(2, max_rank + 1):
-            if rk not in rank_map:
-                continue
-            t = clean_team_name(rank_map[rk]["team"])
-            if not t or is_forced_regionalliga_relegation(league_name, t):
-                continue
-            k = team_key(t)
-            if k in used_keys:
-                continue
-            used_keys.add(k)
-            picked.append(t)
-            pool.append(t)
-            append_current_regionalliga_assignment(
-                current_regionalliga_after_transitions, league_name, t
-            )
-            if len(picked) >= REFORM_RL_BASE_SLOTS:
-                break
-        if len(picked) < REFORM_RL_BASE_SLOTS:
-            raise RuntimeError(
-                f"Zu wenig Vertreter in {league_name}: {len(picked)} (erwartet 12)")
-        rl_representatives[league_name] = picked
-
-    # 2) 4 Absteiger aus 3. Liga
-    third_rows, third_src, third_src_info = extract_standings_rows_with_fallback(
-        THIRD_LIGA_TABLE_URLS
+    direct, _, playoff_winner = regionalliga_promotion_leagues(
+        SEASON, os.getenv("KOMPASS_FOURTH_TIER_PLAYOFF_WINNER"),
     )
-    relegated_3liga = []
-    for t in _pick_3liga_relegated(
-        third_rows, REFORM_3LIGA_RELEGATED_SLOTS,
-        allow_reserves=REFORM_STRICT_QUOTA_ALLOW_RESERVES,
-    ):
-        k = team_key(t)
-        if k in used_keys:
-            continue
-        used_keys.add(k)
-        relegated_3liga.append(t)
-        pool.append(t)
-    if len(relegated_3liga) < REFORM_3LIGA_RELEGATED_SLOTS:
-        raise RuntimeError("Zu wenig 3.-Liga-Absteiger gefunden.")
+    promoted_to_3liga = {
+        clean_team_name(regionalliga[league][1]["team"]): league for league in [*direct, playoff_winner]
+    }
+    if len(promoted_to_3liga) != 4:
+        raise ValueError("Für den Projektionsstand zur 3. Liga werden vier verschiedene Aufsteiger benötigt.")
+    promoted_keys = {team_key(team) for team in promoted_to_3liga}
+
+    # The weekly input tables cover tiers 3–5. Untracked senior teams are treated as licensed in this projection.
+    ranked_third_first_teams = [
+        team_key(row["team"]) for row in third.values() if not is_u23_or_reserve(row["team"])
+    ]
+    nonlicensed_first_teams = {
+        team_key(row["team"])
+        for table in (third, *regionalliga.values(), *oberliga.values())
+        for row in table.values()
+        if not is_u23_or_reserve(row["team"])
+    } - set(ranked_third_first_teams[:2])
+
+    def eligible_reserve(team):
+        return not is_u23_or_reserve(team) or team_key(U23_PATTERN.sub("", team)) not in nonlicensed_first_teams
+
+    relegated_3liga = _pick_3liga_relegated(list(third.values()), 4, allow_reserves=True)
+    ineligible_relegated = [team for team in relegated_3liga if not eligible_reserve(team)]
+    if len(relegated_3liga) != 4 or ineligible_relegated:
+        raise ValueError(
+            "Drittliga-Absteiger für die DFB-Projektion prüfen: "
+            f"{relegated_3liga}, davon nicht teilnahmeberechtigte Reserveteams: {ineligible_relegated}"
+        )
+
+    eligible_oberliga = {
+        name: [row for row in table.values() if eligible_reserve(row["team"])]
+        for name, table in oberliga.items()
+    }
+    selected_by_region = {}
+    arrivals_by_region = {}
+    relegated_from_regionalliga = {}
+    for league, quota in DFB_REGIONAL_START_SLOTS.items():
+        arrivals, _, _, _ = project_oberliga_promotions(
+            league, eligible_oberliga, nordost_bonus=league == DFB_SHARED_OBERLIGA_SLOT,
+        )
+        if len(arrivals) != DFB_OBERLIGA_SLOTS[league]:
+            raise ValueError(f"Oberliga-Kontingent für {league} verfehlt.")
+
+        incumbents_needed = quota - len(arrivals)
+        original = [clean_team_name(row["team"]) for row in regionalliga[league].values()]
+        staying = [
+            team for team in original if team_key(team) not in promoted_keys
+            and not is_forced_regionalliga_relegation(league, team) and eligible_reserve(team)
+        ][:incumbents_needed]
+        if len(staying) != incumbents_needed:
+            raise ValueError(f"Zu wenige qualifizierbare Regionalligisten in {league}: {len(staying)}/{incumbents_needed}")
+
+        arrivals_by_region[league] = arrivals
+        selected_by_region[league] = staying + [row["team"] for row in arrivals]
+        relegated_from_regionalliga.update({
+            team: league for team in original if team not in staying and team_key(team) not in promoted_keys
+        })
+
+    pool = [*relegated_3liga, *(team for teams in selected_by_region.values() for team in teams)]
+    if len(pool) != target or len({team_key(team) for team in pool}) != target:
+        raise ValueError(f"DFB-Auswahl erfordert {target} verschiedene Vereine, gefunden: {len(pool)}")
+
     relegated_3liga_league = (
         assign_3liga_relegated_to_current_regionalliga(relegated_3liga)
         if include_reference_assignments else {}
     )
-    for team, league_name in relegated_3liga_league.items():
-        append_current_regionalliga_assignment(
-            current_regionalliga_after_transitions, league_name, team
-        )
+    for team, league in relegated_3liga_league.items():
+        append_current_regionalliga_assignment(selected_by_region, league, team)
 
-    # 3) 14 Oberliga-Meister (ein Meister je definierter Oberliga)
-    oberliga_masters: List[Tuple[str, str, str]] = []
-    for comp in OBERLIGA_MASTER_COMPETITIONS:
-        table_pick = int(comp.get("wikipedia_table_pick", 0))
-        rows, src, src_info = extract_standings_rows_with_fallback(
-            comp["sources"], table_pick=table_pick
-        )
-        champ = _pick_top_n_from_rows(
-            rows, 1, used_keys, allow_reserves=REFORM_STRICT_QUOTA_ALLOW_RESERVES,
-        )
-        if not champ:
-            continue
-        team = champ[0]
-        pool.append(team)
-        oberliga_masters.append((comp["name"], team, f"{src}:{src_info}"))
-        current_league = OBERLIGA_COMPETITION_TO_CURRENT_REGIONALLIGA.get(
-            comp["name"]
-        )
-        if current_league:
-            append_current_regionalliga_assignment(
-                current_regionalliga_after_transitions, current_league, team
-            )
-        if len(oberliga_masters) >= REFORM_OBERLIGA_MASTER_SLOTS:
-            break
-    if len(oberliga_masters) < REFORM_OBERLIGA_MASTER_SLOTS:
-        raise RuntimeError(
-            f"Nur {len(oberliga_masters)} Oberliga-Meister gefunden (erwartet {REFORM_OBERLIGA_MASTER_SLOTS})."
-        )
-
-    # 4) 2 Zusatzplaetze: Bayern + Nordost (naechster Platz nach 2-13, i.d.R. Platz 14)
-    extra_picks: Dict[str, List[str]] = {}
-    for league_name, slots in REFORM_EXTRA_STARTPLACES.items():
-        rank_map = _rows_by_rank(rl_rows_by_league[league_name])
-        extra: List[str] = []
-        for rk in range(14, 25):
-            if rk not in rank_map:
-                continue
-            t = clean_team_name(rank_map[rk]["team"])
-            if not t:
-                continue
-            k = team_key(t)
-            if k in used_keys:
-                continue
-            used_keys.add(k)
-            extra.append(t)
-            pool.append(t)
-            append_current_regionalliga_assignment(
-                current_regionalliga_after_transitions, league_name, t
-            )
-            if len(extra) >= slots:
-                break
-        if len(extra) < slots:
-            raise RuntimeError(
-                f"Zusatzplatz fuer {league_name} nicht vollstaendig.")
-        extra_picks[league_name] = extra
-
-    selected_current_keys_by_league = {
-        league_name: {team_key(team) for team in teams}
-        for league_name, teams in current_regionalliga_after_transitions.items()
-    }
-    promoted_to_3liga_keys = {team_key(team) for team in promoted_to_3liga}
-    relegated_from_regionalliga_keys: set[str] = set()
-    for league_name, rows in rl_rows_by_league.items():
-        selected_keys = selected_current_keys_by_league.get(league_name, set())
-        for row in rows:
-            t = clean_team_name(row.get("team", ""))
-            if not t:
-                continue
-            k = team_key(t)
-            if k in promoted_to_3liga_keys or k in selected_keys:
-                continue
-            if k not in relegated_from_regionalliga_keys:
-                relegated_from_regionalliga.append(t)
-                relegated_from_regionalliga_keys.add(k)
-                relegated_from_regionalliga_league[t] = league_name
-
-    # final dedupe safety
-    deduped: List[str] = []
-    seen: set[str] = set()
-    for t in pool:
-        k = team_key(t)
-        if k in seen:
-            continue
-        seen.add(k)
-        deduped.append(t)
-
-    lines = []
-    lines.append("Reformregel 12+4+14+2:")
-    lines.append(f"- Quellen-Prioritaet: {table_source_priority_for_season()}")
-    lines.append(f"- RL-Quellen: {rl_source_info}")
-    lines.append(f"- 3. Liga Quelle: {third_src}:{third_src_info}")
-    lines.append(
-        f"- RL-Vertreter (5x12): {sum(len(v) for v in rl_representatives.values())}")
-    lines.append(
-        f"- RL-Aufsteiger (Platz 1 je Staffel): {sorted(promoted_to_3liga)}")
-    lines.append(
-        f"- RL-Absteiger (nicht ausgewaehlt plus Sonderfaelle): {len(relegated_from_regionalliga)}")
-    lines.append(f"- 3. Liga Absteiger: {relegated_3liga}")
-    lines.append(f"- 3. Liga Zuordnung: {relegated_3liga_league}")
-    lines.append(f"- Oberliga-Meister: {len(oberliga_masters)}")
-    lines.append(f"- Zusatzplaetze: {extra_picks}")
-    reserve_count = len([t for t in deduped if is_u23_or_reserve(t)])
-    if reserve_count:
-        lines.append(
-            f"- Hinweis: {reserve_count} Reserve/U-Teams wegen strikter Quote enthalten."
-        )
-    print("\n".join(lines))
-
-    with open(ADDED_TEAMS_LOG_FILE, "w", encoding="utf-8") as f:
-        for league_name, team, src in oberliga_masters:
-            f.write(f"{league_name}: {team} | {src}\n")
-
+    arrivals = [row for rows in arrivals_by_region.values() for row in rows]
     transitions = {
         "promoted_to_3liga": sorted(promoted_to_3liga),
-        "promoted_to_3liga_league": promoted_to_3liga_league,
-        "relegated_from_regionalliga": sorted(set(relegated_from_regionalliga)),
-        "relegated_from_regionalliga_league": relegated_from_regionalliga_league,
+        "promoted_to_3liga_league": promoted_to_3liga,
+        "relegated_from_regionalliga": sorted(relegated_from_regionalliga),
+        "relegated_from_regionalliga_league": relegated_from_regionalliga,
         "relegated_from_3liga": sorted(relegated_3liga),
         "relegated_from_3liga_league": relegated_3liga_league,
-        "promoted_from_oberliga": [x[1] for x in oberliga_masters],
+        "promoted_from_oberliga": [row["team"] for row in arrivals],
         "current_regionalliga_after_transitions": {
-            league: sorted(teams, key=lambda x: normalize_text(x).lower())
-            for league, teams in current_regionalliga_after_transitions.items()
-            if teams
+            league: sorted(teams, key=str.casefold) for league, teams in selected_by_region.items()
         },
-        "reform_rule": "12+4+14+2",
-        "extra_startplaces": REFORM_EXTRA_STARTPLACES,
+        "reform_rule": DFB_REFORM_RULE,
+        "reform_qualification": {
+            "proposal_url": DFB_PROPOSAL_URL,
+            "launch_season": DFB_FIRST_SEASON,
+            "qualification_season": DFB_QUALIFICATION_SEASON,
+            "regional_start_slots": DFB_REGIONAL_START_SLOTS,
+            "oberliga_slots": DFB_OBERLIGA_SLOTS,
+            "shared_oberliga_slot": DFB_SHARED_OBERLIGA_SLOT,
+            "third_liga_playoff_winner_assumption": playoff_winner,
+        },
         "forced_regionalliga_relegations": FORCED_REGIONALLIGA_RELEGATIONS,
         "table_sources": {
-            "regionalliga": rl_source_info,
-            "third_liga": f"{third_src}:{third_src_info}",
-            "oberliga": {name: source for name, _, source in oberliga_masters},
+            "regionalliga": rl_sources,
+            "third_liga": f"{third_source}:{third_url}",
+            "oberliga": ol_sources,
         },
     }
-    with open(SEASON_TRANSITIONS_FILE, "w", encoding="utf-8") as f:
-        json.dump(transitions, f, ensure_ascii=False, indent=2)
-
-    if len(deduped) != target:
-        raise RuntimeError(
-            f"Reform-Teamlogik ergibt {len(deduped)} Teams statt {target}.")
-    return sorted(deduped)
+    with open(ADDED_TEAMS_LOG_FILE, "w", encoding="utf-8") as file:
+        for row in arrivals:
+            file.write(f"{row['origin']}: {row['team']} | {ol_sources[row['origin']]}\n")
+    with open(SEASON_TRANSITIONS_FILE, "w", encoding="utf-8") as file:
+        json.dump(transitions, file, ensure_ascii=False, indent=2)
+    print(f"{DFB_REFORM_RULE}: {len(pool) - len(arrivals) - len(relegated_3liga)} Regionalligisten, "
+          f"{len(arrivals)} Oberliga-Zugänge und {len(relegated_3liga)} Drittliga-Absteiger. "
+          f"Gemeinsamer Oberliga-Platz: {DFB_SHARED_OBERLIGA_SLOT}.")
+    return sorted(pool)
 
 
 def build_rule_based_team_pool(target: int) -> List[str]:
@@ -1741,65 +1590,6 @@ def write_combined_transitions_file(
         json.dump(default_payload, f, ensure_ascii=False, indent=2)
 
 
-_REGIONEN_MACRO_CENTROIDS_CACHE: Optional[Dict[str, Tuple[float, float]]] = None
-
-
-def build_regionenmodell_macro_centroids() -> Dict[str, Tuple[float, float]]:
-    global _REGIONEN_MACRO_CENTROIDS_CACHE
-    if _REGIONEN_MACRO_CENTROIDS_CACHE is not None:
-        return dict(_REGIONEN_MACRO_CENTROIDS_CACHE)
-
-    macro_rosters = {
-        "West": REGIONALLIGA_TEAMS["West"],
-        "Südwest": REGIONALLIGA_TEAMS["Südwest"],
-        REGIONEN_BLOCK_NAME: (
-            REGIONALLIGA_TEAMS["Nord"]
-            + REGIONALLIGA_TEAMS["Nordost"]
-            + REGIONALLIGA_TEAMS["Bayern"]
-        ),
-    }
-    centroids: Dict[str, Tuple[float, float]] = {}
-    for macro_name, team_names in macro_rosters.items():
-        clubs: List[Club] = []
-        unresolved: List[str] = []
-        unique_names = sorted({clean_team_name(t) for t in team_names if clean_team_name(t)})
-        for team_name in unique_names:
-            try:
-                clubs.extend(build_clubs([team_name]))
-            except Exception:
-                unresolved.append(team_name)
-        if not clubs:
-            raise RuntimeError(f"Keine Clubs fuer Makroregion {macro_name} bestimmbar.")
-        if unresolved:
-            print(
-                f"[Regionenmodell] Makro-Zentroid {macro_name}: {len(unresolved)} Clubs ohne Koordinate ignoriert."
-            )
-        centroids[macro_name] = (
-            float(np.mean([c.lat for c in clubs])),
-            float(np.mean([c.lon for c in clubs])),
-        )
-    _REGIONEN_MACRO_CENTROIDS_CACHE = dict(centroids)
-    return centroids
-
-
-def assign_teams_to_regionen_macros(team_names: List[str]) -> Dict[str, List[str]]:
-    centroids = build_regionenmodell_macro_centroids()
-    clubs = build_clubs(team_names)
-    assigned: Dict[str, List[str]] = {macro: [] for macro in centroids}
-    for club in clubs:
-        macro = min(
-            centroids.keys(),
-            key=lambda key: haversine_km(
-                club.lat,
-                club.lon,
-                centroids[key][0],
-                centroids[key][1],
-            ),
-        )
-        assigned[macro].append(club.name)
-    return assigned
-
-
 def is_forced_regionalliga_relegation(league_name: str, team_name: str) -> bool:
     forced = FORCED_REGIONALLIGA_RELEGATIONS.get(normalize_text(league_name), [])
     team_k = team_key(team_name)
@@ -1867,689 +1657,6 @@ def append_current_regionalliga_assignment(
     team_k = team_key(team)
     if all(team_key(existing) != team_k for existing in bucket):
         bucket.append(team)
-
-
-def pick_carryover_rows_round_robin(
-    rows_by_league: Dict[str, List[Dict]],
-    slots: int,
-    start_rank: int = 2,
-    league_priority: Optional[List[str]] = None,
-) -> List[Tuple[str, str]]:
-    if slots <= 0:
-        return []
-
-    priority = league_priority or list(rows_by_league.keys())
-    priority_index = {name: idx for idx, name in enumerate(priority)}
-    rank_maps = {league: _rows_by_rank(rows) for league, rows in rows_by_league.items()}
-
-    selected: List[Tuple[str, str]] = []
-    used_keys: set[str] = set()
-    rank = max(1, int(start_rank))
-    max_rank = max((max(rmap.keys()) for rmap in rank_maps.values() if rmap), default=0)
-    while len(selected) < slots and rank <= max_rank:
-        round_candidates: List[Tuple[str, Dict]] = []
-        for league_name, rank_map in rank_maps.items():
-            row = rank_map.get(rank)
-            if not row:
-                continue
-            team = clean_team_name(row.get("team", ""))
-            if not team:
-                continue
-            if is_forced_regionalliga_relegation(league_name, team):
-                continue
-            team_k = team_key(team)
-            if team_k in used_keys:
-                continue
-            round_candidates.append((league_name, row))
-
-        remaining = slots - len(selected)
-        if remaining > 0 and round_candidates:
-            if len(round_candidates) > remaining:
-                round_candidates = sorted(
-                    round_candidates,
-                    key=lambda item: (
-                        float(_score_tuple(item[1])[0]),
-                        float(_score_tuple(item[1])[1]),
-                        float(_score_tuple(item[1])[2]),
-                        -int(priority_index.get(item[0], 999)),
-                    ),
-                    reverse=True,
-                )[:remaining]
-            else:
-                round_candidates = sorted(
-                    round_candidates,
-                    key=lambda item: int(priority_index.get(item[0], 999)),
-                )
-
-            for league_name, row in round_candidates:
-                team = clean_team_name(row.get("team", ""))
-                team_k = team_key(team)
-                if team_k in used_keys:
-                    continue
-                used_keys.add(team_k)
-                selected.append((league_name, team))
-                if len(selected) >= slots:
-                    break
-        rank += 1
-
-    if len(selected) < slots:
-        raise RuntimeError(
-            f"Zu wenig carry-over Teams: {len(selected)} von {slots} verfuegbar."
-        )
-    return selected
-
-
-def export_named_solution(
-    leagues: Dict[str, List[Club]],
-    out_csv: str,
-    title: str,
-    league_order: Optional[List[str]] = None,
-) -> pd.DataFrame:
-    rows: List[Dict[str, Any]] = []
-    for lname, lst in leagues.items():
-        if len(lst) != TEAMS_PER_LEAGUE:
-            raise RuntimeError(
-                f"Liga {lname} hat {len(lst)} Teams statt {TEAMS_PER_LEAGUE}."
-            )
-        leagues[lname] = sorted(lst, key=lambda c: normalize_text(c.name).lower())
-        for club in leagues[lname]:
-            rows.append(
-                {
-                    "Liga": lname,
-                    "Verein": club.name,
-                    "lat": club.lat,
-                    "lon": club.lon,
-                }
-            )
-
-    print(f"\n=== Ergebnis: {title} ===")
-    order = league_order or sorted(leagues.keys(), key=lambda x: normalize_text(x).lower())
-    for lname in order:
-        if lname not in leagues:
-            continue
-        metrics = league_metrics(leagues[lname])
-        print(
-            f"\n--- {lname} (20 Teams) | Ø Paar-Distanz: {metrics['avg_pair_km']:.1f} km | Max: {metrics['max_pair_km']:.1f} km ---"
-        )
-        for club in leagues[lname]:
-            print(f"  - {club.name}")
-
-    ensure_parent_dir(out_csv)
-    df = pd.DataFrame(rows).sort_values(["Liga", "Verein"])
-    df.to_csv(out_csv, index=False, encoding="utf-8")
-    print(f"\nCSV geschrieben: {out_csv}")
-    return df
-
-
-def split_regionenmodell_block(clubs: List[Club]) -> Dict[str, str]:
-    if len(clubs) != 2 * TEAMS_PER_LEAGUE:
-        raise RuntimeError(
-            f"Regionen-Block erwartet {2 * TEAMS_PER_LEAGUE} Teams, erhalten: {len(clubs)}"
-        )
-
-    X = clubs_to_array(clubs)
-    km = KMeans(n_clusters=2, n_init=REGIONENMODEL_KMEANS_N_INIT, random_state=MULTI_START_BASE_SEED + 404)
-    labels = km.fit_predict(X)
-    labels = balance_clusters(clubs, labels, 2, TEAMS_PER_LEAGUE)
-    dist_matrix = compute_distance_matrix_km(clubs)
-    labels = improve_by_swaps_distance_matrix(
-        labels=labels,
-        dist_matrix=dist_matrix,
-        k=2,
-        iters=REGIONENMODEL_SPLIT_SWAP_ITERS,
-        seed=MULTI_START_BASE_SEED + 505,
-        accept_equal_prob=0.01,
-        anneal_start_temp_km=40.0,
-        anneal_end_temp_km=1.0,
-        move_2_prob=1.0,
-        move_3_prob=0.0,
-        move_4_prob=0.0,
-        stagnation_shake_iters=1500,
-        stagnation_shake_fraction=0.03,
-    )
-    centroids = compute_centroids(clubs, labels, 2)
-    north_cluster = int(np.argmax(centroids[:, 0]))
-    name_map = {
-        north_cluster: "Nord",
-        1 - north_cluster: "Ost",
-    }
-    return {
-        normalize_text(club.name): name_map[int(labels[idx])]
-        for idx, club in enumerate(clubs)
-    }
-
-
-def build_regionenmodell_solution() -> Tuple[pd.DataFrame, Dict[str, Any]]:
-    rl_rows_by_league: Dict[str, List[Dict]] = {}
-    rl_source_info: Dict[str, str] = {}
-    for league_name, source_urls in REGIONALLIGA_TABLE_URLS.items():
-        rows, src, src_info = extract_standings_rows_with_fallback(source_urls)
-        if rows:
-            norm_name = normalize_text(league_name)
-            rl_rows_by_league[norm_name] = rows
-            rl_source_info[norm_name] = f"{src}:{src_info}"
-
-    required_leagues = {"Nord", "Nordost", "West", "Bayern", "Südwest"}
-    if set(rl_rows_by_league.keys()) != required_leagues:
-        missing = sorted(required_leagues - set(rl_rows_by_league.keys()))
-        raise RuntimeError(f"Fehlende RL-Daten fuer Regionenmodell: {missing}")
-
-    promoted_to_3liga: List[str] = []
-    promoted_to_3liga_league: Dict[str, str] = {}
-    for league_name in ["Nord", "Nordost", "West", "Bayern", "Südwest"]:
-        rank_map = _rows_by_rank(rl_rows_by_league[league_name])
-        if 1 not in rank_map:
-            continue
-        champ = clean_team_name(rank_map[1]["team"])
-        if champ:
-            promoted_to_3liga.append(champ)
-            promoted_to_3liga_league[champ] = league_name
-
-    third_rows, third_src, third_src_info = extract_standings_rows_with_fallback(
-        THIRD_LIGA_TABLE_URLS
-    )
-    relegated_3liga = _pick_3liga_relegated(
-        third_rows, REFORM_3LIGA_RELEGATED_SLOTS,
-        allow_reserves=REFORM_STRICT_QUOTA_ALLOW_RESERVES,
-    )
-    if len(relegated_3liga) < REFORM_3LIGA_RELEGATED_SLOTS:
-        raise RuntimeError("Zu wenig 3.-Liga-Absteiger fuer Regionenmodell gefunden.")
-    relegated_3liga_by_macro = assign_teams_to_regionen_macros(relegated_3liga)
-    relegated_3liga_league = assign_3liga_relegated_to_current_regionalliga(
-        relegated_3liga
-    )
-
-    oberliga_entries: List[Dict[str, str]] = []
-    for comp in OBERLIGA_MASTER_COMPETITIONS:
-        table_pick = int(comp.get("wikipedia_table_pick", 0))
-        rows, src, src_info = extract_standings_rows_with_fallback(
-            comp["sources"], table_pick=table_pick
-        )
-        champ = _pick_top_n_from_rows(rows, 1, allow_reserves=REFORM_STRICT_QUOTA_ALLOW_RESERVES)
-        if not champ:
-            raise RuntimeError(f"Kein Oberliga-Meister fuer {comp['name']} gefunden.")
-        team = champ[0]
-        macro = REGIONEN_OL_COMPETITION_TO_MACRO.get(comp["name"])
-        if not macro:
-            raise RuntimeError(f"Keine Regionenmodell-Zuordnung fuer Oberliga {comp['name']}.")
-        oberliga_entries.append(
-            {
-                "competition": comp["name"],
-                "team": team,
-                "macro": macro,
-                "source": f"{src}:{src_info}",
-            }
-        )
-
-    oberliga_by_macro: Dict[str, List[Dict[str, str]]] = {
-        macro: [] for macro in REGIONEN_MACRO_REGION_SLOTS
-    }
-    for entry in oberliga_entries:
-        oberliga_by_macro[entry["macro"]].append(entry)
-
-    def rebuild_oberliga_by_macro() -> Dict[str, List[Dict[str, str]]]:
-        out = {macro: [] for macro in REGIONEN_MACRO_REGION_SLOTS}
-        for item in oberliga_entries:
-            out[item["macro"]].append(item)
-        return out
-
-    def available_carryover_count(rows_by_league: Dict[str, List[Dict]]) -> int:
-        seen: set[str] = set()
-        count = 0
-        for league_name, rows in rows_by_league.items():
-            for row in rows:
-                rk = row.get("rank")
-                try:
-                    if int(rk) < 2:
-                        continue
-                except Exception:
-                    continue
-                team = clean_team_name(row.get("team", ""))
-                if not team or is_forced_regionalliga_relegation(league_name, team):
-                    continue
-                key = team_key(team)
-                if key in seen:
-                    continue
-                seen.add(key)
-                count += 1
-        return count
-
-    def add_extra_oberliga_promotions_for_macro(macro: str, count: int) -> None:
-        if count <= 0:
-            return
-        used_keys = {team_key(entry["team"]) for entry in oberliga_entries}
-        added = 0
-        for comp in OBERLIGA_MASTER_COMPETITIONS:
-            if REGIONEN_OL_COMPETITION_TO_MACRO.get(comp["name"]) != macro:
-                continue
-            table_pick = int(comp.get("wikipedia_table_pick", 0))
-            rows, src, src_info = extract_standings_rows_with_fallback(
-                comp["sources"], table_pick=table_pick
-            )
-            for row in rows:
-                if _is_filtered_out_row(row) and not REFORM_STRICT_QUOTA_ALLOW_RESERVES:
-                    continue
-                team = clean_team_name(row.get("team", ""))
-                key = team_key(team)
-                if not team or key in used_keys:
-                    continue
-                used_keys.add(key)
-                oberliga_entries.append(
-                    {
-                        "competition": comp["name"],
-                        "team": team,
-                        "macro": macro,
-                        "source": f"{src}:{src_info}",
-                    }
-                )
-                added += 1
-                if added >= count:
-                    return
-        raise RuntimeError(
-            f"Zu wenig zusaetzliche Oberliga-Aufsteiger fuer {macro}: {added} von {count}."
-        )
-
-    macro_carryover_rows = {
-        "West": {"West": rl_rows_by_league["West"]},
-        "Südwest": {"Südwest": rl_rows_by_league["Südwest"]},
-        REGIONEN_BLOCK_NAME: {
-            "Nord": rl_rows_by_league["Nord"],
-            "Nordost": rl_rows_by_league["Nordost"],
-            "Bayern": rl_rows_by_league["Bayern"],
-        },
-    }
-    for macro_name, rows_by_league in macro_carryover_rows.items():
-        slots = (
-            REGIONEN_MACRO_REGION_SLOTS[macro_name]
-            - len(oberliga_by_macro.get(macro_name, []))
-            - len(relegated_3liga_by_macro.get(macro_name, []))
-        )
-        deficit = max(0, slots - available_carryover_count(rows_by_league))
-        if deficit:
-            add_extra_oberliga_promotions_for_macro(macro_name, deficit)
-            oberliga_by_macro = rebuild_oberliga_by_macro()
-
-    selected_current_rl: List[Tuple[str, str]] = []
-    west_slots = REGIONEN_MACRO_REGION_SLOTS["West"] - len(oberliga_by_macro["West"]) - len(relegated_3liga_by_macro.get("West", []))
-    suedwest_slots = REGIONEN_MACRO_REGION_SLOTS["Südwest"] - len(oberliga_by_macro["Südwest"]) - len(relegated_3liga_by_macro.get("Südwest", []))
-    block_slots = REGIONEN_MACRO_REGION_SLOTS[REGIONEN_BLOCK_NAME] - len(oberliga_by_macro[REGIONEN_BLOCK_NAME]) - len(relegated_3liga_by_macro.get(REGIONEN_BLOCK_NAME, []))
-    for label, slots in [("West", west_slots), ("Südwest", suedwest_slots), (REGIONEN_BLOCK_NAME, block_slots)]:
-        if slots < 0:
-            raise RuntimeError(f"Regionenmodell ueberfuellt in {label}: {slots}")
-
-    selected_current_rl.extend(
-        pick_carryover_rows_round_robin(
-            {"West": rl_rows_by_league["West"]},
-            west_slots,
-            start_rank=2,
-            league_priority=["West"],
-        )
-    )
-    selected_current_rl.extend(
-        pick_carryover_rows_round_robin(
-            {"Südwest": rl_rows_by_league["Südwest"]},
-            suedwest_slots,
-            start_rank=2,
-            league_priority=["Südwest"],
-        )
-    )
-    selected_current_rl.extend(
-        pick_carryover_rows_round_robin(
-            {
-                "Nord": rl_rows_by_league["Nord"],
-                "Nordost": rl_rows_by_league["Nordost"],
-                "Bayern": rl_rows_by_league["Bayern"],
-            },
-            block_slots,
-            start_rank=2,
-            league_priority=REGIONEN_BLOCK_CARRYOVER_PRIORITY,
-        )
-    )
-
-    selected_entries: List[Dict[str, str]] = []
-    seen_keys: set[str] = set()
-
-    def add_entry(team: str, macro: str, kind: str, source_name: str, source_detail: str = "") -> None:
-        t = clean_team_name(team)
-        if not t:
-            return
-        t_key = team_key(t)
-        if t_key in seen_keys:
-            raise RuntimeError(f"Doppelte Teamzuordnung im Regionenmodell: {t}")
-        seen_keys.add(t_key)
-        selected_entries.append(
-            {
-                "team": t,
-                "macro": macro,
-                "kind": kind,
-                "source_name": source_name,
-                "source_detail": source_detail,
-            }
-        )
-
-    for league_name, team in selected_current_rl:
-        add_entry(
-            team=team,
-            macro=REGIONEN_CURRENT_RL_TO_MACRO[league_name],
-            kind="carryover_rl",
-            source_name=league_name,
-        )
-
-    for macro_name, teams in relegated_3liga_by_macro.items():
-        for team in teams:
-            add_entry(
-                team=team,
-                macro=macro_name,
-                kind="relegated_3liga",
-                source_name="3. Liga",
-                source_detail=f"{third_src}:{third_src_info}",
-            )
-
-    for entry in oberliga_entries:
-        add_entry(
-            team=entry["team"],
-            macro=entry["macro"],
-            kind="promoted_oberliga",
-            source_name=entry["competition"],
-            source_detail=entry["source"],
-        )
-
-    if len(selected_entries) != TARGET_TEAM_COUNT:
-        raise RuntimeError(
-            f"Regionenmodell ergibt {len(selected_entries)} Teams statt {TARGET_TEAM_COUNT}."
-        )
-
-    clubs = build_clubs([entry["team"] for entry in selected_entries])
-    clubs_by_name = {normalize_text(club.name): club for club in clubs}
-
-    leagues: Dict[str, List[Club]] = {
-        "West": [],
-        "Südwest": [],
-    }
-    block_clubs: List[Club] = []
-    for entry in selected_entries:
-        team = normalize_text(entry["team"])
-        club = clubs_by_name[team]
-        if entry["macro"] == "West":
-            leagues["West"].append(club)
-        elif entry["macro"] == "Südwest":
-            leagues["Südwest"].append(club)
-        else:
-            block_clubs.append(club)
-
-    block_leagues = split_regionenmodell_block(block_clubs)
-    for club in block_clubs:
-        league_name = block_leagues[normalize_text(club.name)]
-        leagues.setdefault(league_name, []).append(club)
-
-    df = export_named_solution(
-        leagues=leagues,
-        out_csv=OUT_CSV_REGIONENMODELL,
-        title="4 Regionalligen (Regionenmodell)",
-        league_order=["Nord", "West", "Ost", "Südwest"],
-    )
-
-    current_rl_teams = {
-        clean_team_name(r["team"])
-        for rows in rl_rows_by_league.values()
-        for r in rows
-        if clean_team_name(r["team"])
-    }
-    selected_rl_teams = {
-        clean_team_name(team) for _, team in selected_current_rl if clean_team_name(team)
-    }
-    relegated_from_regionalliga = sorted(
-        current_rl_teams - selected_rl_teams - {clean_team_name(t) for t in promoted_to_3liga}
-    )
-
-    oberliga_details: List[Dict[str, str]] = []
-    for entry in oberliga_entries:
-        team = normalize_text(entry["team"])
-        future_league = (
-            entry["macro"]
-            if entry["macro"] in {"West", "Südwest"}
-            else block_leagues[team]
-        )
-        oberliga_details.append(
-            {
-                "competition": entry["competition"],
-                "team": entry["team"],
-                "macro_region": entry["macro"],
-                "future_league": future_league,
-            }
-        )
-
-    transitions = {
-        "promoted_to_3liga": sorted(promoted_to_3liga),
-        "promoted_to_3liga_league": promoted_to_3liga_league,
-        "relegated_from_regionalliga": relegated_from_regionalliga,
-        "relegated_from_3liga": sorted(relegated_3liga),
-        "relegated_from_3liga_league": relegated_3liga_league,
-        "promoted_from_oberliga": sorted([entry["team"] for entry in oberliga_entries]),
-        "promoted_from_oberliga_details": oberliga_details,
-        "reform_rule": (
-            "Regionenmodell-Uebergang: West und Südwest bleiben fix bei 20 Teams; "
-            "Nord, Nordost und Bayern bilden einen 40er-Block und werden danach in Nord/Ost geteilt. "
-            "Stabile Folgejahre: 4 Direktaufsteiger in die 3. Liga, "
-            "RL-Abstieg West=3, Südwest=3, Nord/Nordost/Bayern-Block=8."
-        ),
-        "macro_region_slots": REGIONEN_MACRO_REGION_SLOTS,
-        "stable_relegation": REGIONEN_STABLE_RELEGATION,
-        "stable_oberliga_promotions": REGIONEN_STABLE_OL_PROMOTIONS,
-        "macro_centroids": {
-            key: [round(val[0], 6), round(val[1], 6)]
-            for key, val in build_regionenmodell_macro_centroids().items()
-        },
-        "source_info": {
-            "regionalliga": rl_source_info,
-            "third_liga": f"{third_src}:{third_src_info}",
-        },
-    }
-    return df, transitions
-
-
-def build_bayern_vorrunden_split_solution() -> Tuple[pd.DataFrame, Dict[str, Any]]:
-    """
-    Erzeugt das Bayern-Modell: nach der Hinrunde teilt jede der 5 RL ihre Tabelle.
-    Top-8 je Liga bilden 40 Teams fuer die Meisterrunde (4 geografisch optimierte Staffeln a 10).
-    Die unteren Teams bleiben je RL zusammen und spielen eine Abstiegsrunde.
-    Exportiert zwei CSVs (Meisterrunde + Abstiegsrunde) und liefert ein Transitions-Payload.
-    """
-    rl_rows_by_league: Dict[str, List[Dict]] = {}
-    rl_source_info: Dict[str, str] = {}
-    for league_name, source_urls in REGIONALLIGA_TABLE_URLS.items():
-        rows, src, src_info = extract_standings_rows_with_fallback(source_urls)
-        if rows:
-            norm_name = normalize_text(league_name)
-            rl_rows_by_league[norm_name] = rows
-            rl_source_info[norm_name] = f"{src}:{src_info}"
-
-    required_leagues = {"Nord", "Nordost", "West", "Bayern", "Südwest"}
-    if set(rl_rows_by_league.keys()) != required_leagues:
-        missing = sorted(required_leagues - set(rl_rows_by_league.keys()))
-        raise RuntimeError(f"Fehlende RL-Daten fuer Bayern-Modell: {missing}")
-
-    top_n = BAYERN_MEISTER_TOP_N_PER_LEAGUE
-    meister_entries: List[Dict[str, Any]] = []
-    abstieg_entries: List[Dict[str, Any]] = []
-
-    for league_name in sorted(required_leagues):
-        rank_map = _rows_by_rank(rl_rows_by_league[league_name])
-        ranked_teams: List[Tuple[int, str]] = []
-        for rk in sorted(rank_map.keys()):
-            team = clean_team_name(rank_map[rk].get("team", ""))
-            if team:
-                ranked_teams.append((int(rk), team))
-        if len(ranked_teams) < top_n:
-            raise RuntimeError(
-                f"RL {league_name}: nur {len(ranked_teams)} platzierte Teams, "
-                f"benoetigt {top_n} fuer Bayern-Meisterrunde."
-            )
-        for rk, team in ranked_teams[:top_n]:
-            meister_entries.append(
-                {"rl_league": league_name, "rank": rk, "team": team}
-            )
-        for rk, team in ranked_teams[top_n:]:
-            abstieg_entries.append(
-                {"rl_league": league_name, "rank": rk, "team": team}
-            )
-
-    if len(meister_entries) != top_n * len(required_leagues):
-        raise RuntimeError(
-            f"Bayern-Meisterrunde hat {len(meister_entries)} Teams statt "
-            f"{top_n * len(required_leagues)}."
-        )
-
-    # Meisterrunde: 40 Clubs in 4 Staffeln a 10 geografisch optimieren.
-    meister_team_names = [e["team"] for e in meister_entries]
-    meister_clubs = build_clubs(meister_team_names)
-    meister_by_name = {normalize_text(c.name): c for c in meister_clubs}
-    # build_clubs liefert gleiche Reihenfolge wie Eingabe; defensive Pruefung:
-    if len(meister_clubs) != len(meister_entries):
-        raise RuntimeError(
-            "Bayern-Meisterrunde: Koordinaten konnten nicht fuer alle Teams bestimmt werden."
-        )
-
-    X = clubs_to_array(meister_clubs)
-    k_meister = BAYERN_MEISTER_N_LEAGUES
-    cap_meister = BAYERN_MEISTER_TEAMS_PER_LEAGUE
-    km = KMeans(
-        n_clusters=k_meister,
-        n_init=BAYERN_KMEANS_N_INIT,
-        random_state=MULTI_START_BASE_SEED + 707,
-    )
-    labels = km.fit_predict(X)
-    labels = balance_clusters(meister_clubs, labels, k_meister, cap_meister)
-    dm = compute_distance_matrix_km(meister_clubs)
-    labels = improve_by_swaps_distance_matrix(
-        labels=labels,
-        dist_matrix=dm,
-        k=k_meister,
-        iters=BAYERN_MATRIX_SWAP_ITERS,
-        seed=MULTI_START_BASE_SEED + 808,
-        accept_equal_prob=0.02,
-        anneal_start_temp_km=40.0,
-        anneal_end_temp_km=1.0,
-        move_2_prob=0.80,
-        move_3_prob=0.15,
-        move_4_prob=0.05,
-        stagnation_shake_iters=2000,
-        stagnation_shake_fraction=0.05,
-    )
-
-    compass = label_compass_names(meister_clubs, labels, k_meister)
-    meister_leagues: Dict[str, List[Club]] = {}
-    meister_team_to_league: Dict[str, str] = {}
-    for club, lab in zip(meister_clubs, labels):
-        lname = str(compass[int(lab)])
-        meister_leagues.setdefault(lname, []).append(club)
-        meister_team_to_league[normalize_text(club.name)] = lname
-
-    for lname, lst in meister_leagues.items():
-        if len(lst) != cap_meister:
-            raise RuntimeError(
-                f"Bayern-Meisterrunde: Staffel {lname} hat {len(lst)} Teams statt {cap_meister}."
-            )
-        meister_leagues[lname] = sorted(lst, key=lambda c: normalize_text(c.name).lower())
-
-    # Meister-CSV schreiben.
-    meister_rows: List[Dict[str, Any]] = []
-    for lname, lst in meister_leagues.items():
-        for club in lst:
-            meister_rows.append(
-                {"Liga": lname, "Verein": club.name, "lat": club.lat, "lon": club.lon}
-            )
-    meister_df = pd.DataFrame(meister_rows).sort_values(["Liga", "Verein"])
-    ensure_parent_dir(OUT_CSV_BAYERN_MEISTER)
-    meister_df.to_csv(OUT_CSV_BAYERN_MEISTER, index=False, encoding="utf-8")
-    print(f"\n=== Ergebnis: Bayern-Meisterrunde (4 Staffeln a {cap_meister}) ===")
-    for lname in preferred_league_print_order(meister_leagues):
-        metrics = league_metrics(meister_leagues[lname])
-        print(
-            f"\n--- {lname} ({cap_meister} Teams) | "
-            f"\u00d8 Paar-Distanz: {metrics['avg_pair_km']:.1f} km | "
-            f"Max: {metrics['max_pair_km']:.1f} km ---"
-        )
-        for club in meister_leagues[lname]:
-            print(f"  - {club.name}")
-    print(f"\nCSV geschrieben: {OUT_CSV_BAYERN_MEISTER}")
-
-    # Abstiegsrunde: Clubs bleiben je RL zusammen, keine Optimierung.
-    abstieg_team_names = [e["team"] for e in abstieg_entries]
-    abstieg_clubs = build_clubs(abstieg_team_names)
-    if len(abstieg_clubs) != len(abstieg_entries):
-        raise RuntimeError(
-            "Bayern-Abstiegsrunde: Koordinaten konnten nicht fuer alle Teams bestimmt werden."
-        )
-    abstieg_by_name = {normalize_text(c.name): c for c in abstieg_clubs}
-    abstieg_leagues: Dict[str, List[Club]] = {name: [] for name in sorted(required_leagues)}
-    for entry in abstieg_entries:
-        club = abstieg_by_name[normalize_text(entry["team"])]
-        abstieg_leagues[entry["rl_league"]].append(club)
-
-    abstieg_rows: List[Dict[str, Any]] = []
-    for lname in sorted(abstieg_leagues.keys()):
-        abstieg_leagues[lname] = sorted(
-            abstieg_leagues[lname], key=lambda c: normalize_text(c.name).lower()
-        )
-        for club in abstieg_leagues[lname]:
-            abstieg_rows.append(
-                {"Liga": lname, "Verein": club.name, "lat": club.lat, "lon": club.lon}
-            )
-    abstieg_df = pd.DataFrame(abstieg_rows).sort_values(["Liga", "Verein"])
-    ensure_parent_dir(OUT_CSV_BAYERN_ABSTIEG)
-    abstieg_df.to_csv(OUT_CSV_BAYERN_ABSTIEG, index=False, encoding="utf-8")
-    print(f"\n=== Ergebnis: Bayern-Abstiegsrunde (5 RL-Staffeln) ===")
-    for lname in sorted(abstieg_leagues.keys()):
-        lst = abstieg_leagues[lname]
-        if not lst:
-            continue
-        metrics = league_metrics(lst)
-        print(
-            f"\n--- {lname} ({len(lst)} Teams) | "
-            f"\u00d8 Paar-Distanz: {metrics['avg_pair_km']:.1f} km | "
-            f"Max: {metrics['max_pair_km']:.1f} km ---"
-        )
-        for club in lst:
-            print(f"  - {club.name}")
-    print(f"\nCSV geschrieben: {OUT_CSV_BAYERN_ABSTIEG}")
-
-    # Transitions-Payload (reines Modell-Metadaten-Objekt, keine Auf/Abstiegsmarker).
-    meisterrunde_teams: Dict[str, List[Dict[str, Any]]] = {}
-    for entry in meister_entries:
-        lname = meister_team_to_league[normalize_text(entry["team"])]
-        meisterrunde_teams.setdefault(lname, []).append(
-            {"team": entry["team"], "rl_league": entry["rl_league"], "rl_rank": entry["rank"]}
-        )
-    for lname in meisterrunde_teams:
-        meisterrunde_teams[lname].sort(key=lambda e: normalize_text(e["team"]).lower())
-
-    abstiegsrunde_teams: Dict[str, List[Dict[str, Any]]] = {}
-    for entry in abstieg_entries:
-        abstiegsrunde_teams.setdefault(entry["rl_league"], []).append(
-            {"team": entry["team"], "rl_rank": entry["rank"]}
-        )
-    for lname in abstiegsrunde_teams:
-        abstiegsrunde_teams[lname].sort(key=lambda e: int(e["rl_rank"]))
-
-    transitions = {
-        "reform_rule": (
-            f"Bayern-Vorrunden-Split: Die {len(required_leagues)} bisherigen Regionalligen "
-            f"spielen eine gemeinsame Vorrunde; die Top-{top_n} jeder Liga "
-            f"({len(required_leagues) * top_n} Teams) bilden {k_meister} geografisch optimierte "
-            f"Meisterrunden-Staffeln (je {cap_meister} Teams). Die Uebrigen Teams bleiben in "
-            f"ihrer RL und spielen eine Abstiegsrunde."
-        ),
-        "meisterrunde_top_n_per_league": top_n,
-        "meisterrunde_n_leagues": k_meister,
-        "meisterrunde_teams_per_league": cap_meister,
-        "meisterrunde_teams": meisterrunde_teams,
-        "abstiegsrunde_teams": abstiegsrunde_teams,
-        "source_info": {
-            "regionalliga": rl_source_info,
-        },
-    }
-    return meister_df, transitions
 
 
 def fill_up_to_target(base: List[str], target: int) -> List[str]:
@@ -4724,6 +3831,7 @@ def export_ranked_matrix_outputs(
     ranked: List[Dict[str, Any]],
     requested_runs_override: Optional[int] = None,
     search_config_override: Optional[Dict[str, Any]] = None,
+    saved_search: Optional[Dict[str, Any]] = None,
 ) -> None:
     best = ranked[0]
     rank2 = ranked[1] if len(ranked) > 1 else None
@@ -4779,6 +3887,9 @@ def export_ranked_matrix_outputs(
         requested_runs_override=requested_runs_override,
         search_config_override=search_config_override,
     )
+    if saved_search:
+        ranked_payload["generated_at"] = saved_search["calculated_at"]
+        ranked_payload["unique_solutions"] = saved_search["unique_solutions"]
     write_ranked_solutions_json(OUT_SOLUTIONS_RANKED_JSON, ranked_payload)
 
 
@@ -4832,25 +3943,27 @@ def export_single_run_matrix_outputs(
     write_ranked_solutions_json(OUT_SOLUTIONS_RANKED_JSON, single_payload)
 
 
-def export_initial_distribution(
-    clubs: List[Club],
-    X: np.ndarray,
-    use_multi_start_seed: bool,
-    out_csv: str,
-    title: str,
-) -> np.ndarray:
+def initial_distribution_labels(clubs, X, use_multi_start_seed):
     seed = MULTI_START_BASE_SEED if use_multi_start_seed else 42
     n_init = MULTI_START_KMEANS_N_INIT if use_multi_start_seed else 50
     km = KMeans(n_clusters=N_LEAGUES, n_init=n_init, random_state=seed)
     labels = km.fit_predict(X)
-    labels = balance_clusters(clubs, labels, N_LEAGUES, TEAMS_PER_LEAGUE)
-    export_solution(
-        clubs,
-        labels,
-        out_csv,
-        f"4 Kompass-Ligen ({title}, seed={seed}, n_init={n_init})",
-    )
-    return labels
+    return balance_clusters(clubs, labels, N_LEAGUES, TEAMS_PER_LEAGUE)
+
+
+def build_kompass_initial_seeds(clubs, positions):
+    return [
+        ("initial_auto", initial_distribution_labels(clubs, positions, ENABLE_MULTI_START_SEARCH)),
+        ("initial_north_south_extreme", build_extreme_initial_labels(clubs, "north_south")),
+        ("initial_west_east_extreme", build_extreme_initial_labels(clubs, "west_east")),
+        ("initial_lat_stripes", build_geographic_stripe_labels(clubs, "lat")),
+        ("initial_lon_stripes", build_geographic_stripe_labels(clubs, "lon")),
+        ("initial_diag_nw_se", build_geographic_stripe_labels(clubs, "diag_nw_se")),
+        ("initial_diag_ne_sw", build_geographic_stripe_labels(clubs, "diag_ne_sw")),
+        ("initial_random_1", build_random_balanced_labels(len(clubs), seed=7777)),
+        ("initial_random_2", build_random_balanced_labels(len(clubs), seed=31415)),
+        ("initial_random_3", build_random_balanced_labels(len(clubs), seed=27182)),
+    ]
 
 
 def load_initial_labels_from_csv(clubs: List[Club], path: str) -> np.ndarray:
@@ -4897,13 +4010,8 @@ def load_initial_labels_from_csv(clubs: List[Club], path: str) -> np.ndarray:
 
 
 def select_teams_for_season(target_count: int) -> List[str]:
-    if USE_REFORM_12_4_14_RULE:
-        try:
-            teams = build_reform_12_4_14_team_pool(target_count)
-        except Exception as exc:
-            print(f"Reformregel fehlgeschlagen ({type(exc).__name__}): {exc}")
-            print("Fallback auf regelbasierte Saisonlogik.")
-            teams = build_rule_based_team_pool(target_count)
+    if USE_DFB_BASED_REFORM_RULE:
+        teams = build_dfb_reform_team_pool(target_count)
     elif USE_RULE_BASED_SEASON_LOGIC:
         try:
             teams = build_rule_based_team_pool(target_count)
@@ -4917,7 +4025,7 @@ def select_teams_for_season(target_count: int) -> List[str]:
         teams = fill_up_to_target(
             build_static_regionalliga_base_pool(), target_count)
 
-    if not (USE_REFORM_12_4_14_RULE and REFORM_STRICT_QUOTA_ALLOW_RESERVES):
+    if not USE_DFB_BASED_REFORM_RULE:
         assert all(not is_u23_or_reserve(t) for t in teams), (
             "Filterfehler: U/Reserve-Team nach Auffuellen gefunden."
         )
@@ -4932,34 +4040,201 @@ def select_teams_for_season(target_count: int) -> List[str]:
 # -------------------------
 # Main
 # -------------------------
+def full_search_config() -> Dict[str, Any]:
+    config = build_ranked_solutions_payload([], [])["search_config"]
+    return {
+        **config,
+        "mode": "heuristic_full",
+        "lns_enabled": LNS_ENABLED,
+        "lns_iterations": LNS_ITERATIONS,
+        "lns_destroy_fraction": LNS_DESTROY_FRACTION,
+        "cpsat_enabled": CPSAT_ENABLED,
+        "cpsat_time_limit_s": CPSAT_TIME_LIMIT,
+        "top_solutions": TOP_SOLUTIONS_TO_EXPORT,
+    }
+
+
+def optimize_ranked_kompass(clubs, X, dist_matrix, initial_seeds, manual_labels=None):
+    ranked = run_multi_start_search(
+        clubs, X, dist_matrix, seeded_labels=manual_labels, extra_initial_seeds=initial_seeds,
+    )
+    if not ranked:
+        raise RuntimeError("Keine gültige Lösung aus der Multi-Start-Suche erhalten.")
+    search_config = full_search_config()
+    search_config["deterministic_seeds"] = [name for name, _ in initial_seeds]
+    if manual_labels is not None:
+        search_config["deterministic_seeds"].append("initial_manual")
+    requested_runs = MULTI_START_RUNS + len(search_config["deterministic_seeds"])
+    # Phase 3: LNS (Ruin & Recreate) auf der besten Loesung
+    if LNS_ENABLED and ranked:
+        best_entry = ranked[0]
+        lns_labels = run_lns_phase(
+            clubs, dist_matrix,
+            best_labels=best_entry["labels_matrix"],
+            iterations=LNS_ITERATIONS,
+            destroy_fraction=LNS_DESTROY_FRACTION,
+        )
+        lns_score = _compute_intra_pair_sum(dist_matrix, lns_labels)
+        old_score = best_entry["matrix_intra_km"]
+        if lns_score < old_score:
+            print(
+                f"[LNS] Verbesserung gefunden: {old_score:.2f} -> {lns_score:.2f} km "
+                f"({(old_score - lns_score) / old_score * 100:.2f}%)"
+            )
+            # LNS-Loesung als neuen Kandidaten einfuegen
+            lns_entry = optimize_candidate_from_seed(
+                clubs=clubs,
+                dist_matrix=dist_matrix,
+                labels_start=lns_labels,
+                run_no=len(ranked) + 1,
+                base_seed=99999,
+                origin="lns_phase3",
+                centroid_iters=0,
+                matrix_iters=PHASE2_MATRIX_SWAP_ITERS,
+                component_iters=PHASE2_COMPONENT_SWAP_ITERS,
+                shake_fraction=0.0,
+                accept_equal_prob=PHASE2_MATRIX_ACCEPT_EQUAL_PROB,
+                anneal_start_temp_km=PHASE2_MATRIX_ANNEAL_START_TEMP_KM,
+                anneal_end_temp_km=PHASE2_MATRIX_ANNEAL_END_TEMP_KM,
+                move_2_prob=PHASE2_MATRIX_MOVE_2_PROB,
+                move_3_prob=PHASE2_MATRIX_MOVE_3_PROB,
+                move_4_prob=PHASE2_MATRIX_MOVE_4_PROB,
+                stagnation_shake_iters=PHASE2_MATRIX_STAGNATION_SHAKE_ITERS,
+                stagnation_shake_fraction=PHASE2_MATRIX_STAGNATION_SHAKE_FRACTION,
+            )
+            ranked.append(lns_entry)
+            ranked.sort(key=lambda x: (x["matrix_avg_away_km"],
+                                       x["matrix_intra_km"], x["run"]))
+            for idx, entry in enumerate(ranked, start=1):
+                entry["rank"] = idx
+        else:
+            print(f"[LNS] Keine Verbesserung (best bleibt {old_score:.2f} km)")
+
+    # Phase 4: CP-SAT (optional)
+    if CPSAT_ENABLED and ranked:
+        best_entry = ranked[0]
+        print(f"\n=== Phase 4: CP-SAT Solver (time_limit={CPSAT_TIME_LIMIT}s) ===")
+        cpsat_labels = solve_cpsat(
+            clubs, dist_matrix,
+            time_limit_s=CPSAT_TIME_LIMIT,
+            warm_start=best_entry["labels_matrix"],
+        )
+        if cpsat_labels is not None:
+            cpsat_score = _compute_intra_pair_sum(dist_matrix, cpsat_labels)
+            old_score = best_entry["matrix_intra_km"]
+            if cpsat_score < old_score:
+                print(
+                    f"[CP-SAT] Verbesserung: {old_score:.2f} -> {cpsat_score:.2f} km "
+                    f"({(old_score - cpsat_score) / old_score * 100:.2f}%)"
+                )
+                cpsat_entry = optimize_candidate_from_seed(
+                    clubs=clubs,
+                    dist_matrix=dist_matrix,
+                    labels_start=cpsat_labels,
+                    run_no=len(ranked) + 1,
+                    base_seed=88888,
+                    origin="cpsat_phase4",
+                    centroid_iters=0,
+                    matrix_iters=PHASE2_MATRIX_SWAP_ITERS,
+                    component_iters=PHASE2_COMPONENT_SWAP_ITERS,
+                    shake_fraction=0.0,
+                    accept_equal_prob=PHASE2_MATRIX_ACCEPT_EQUAL_PROB,
+                    anneal_start_temp_km=PHASE2_MATRIX_ANNEAL_START_TEMP_KM,
+                    anneal_end_temp_km=PHASE2_MATRIX_ANNEAL_END_TEMP_KM,
+                    move_2_prob=PHASE2_MATRIX_MOVE_2_PROB,
+                    move_3_prob=PHASE2_MATRIX_MOVE_3_PROB,
+                    move_4_prob=PHASE2_MATRIX_MOVE_4_PROB,
+                    stagnation_shake_iters=PHASE2_MATRIX_STAGNATION_SHAKE_ITERS,
+                    stagnation_shake_fraction=PHASE2_MATRIX_STAGNATION_SHAKE_FRACTION,
+                )
+                ranked.append(cpsat_entry)
+                ranked.sort(key=lambda x: (x["matrix_avg_away_km"],
+                                           x["matrix_intra_km"], x["run"]))
+                for idx, entry in enumerate(ranked, start=1):
+                    entry["rank"] = idx
+            else:
+                print(f"[CP-SAT] Keine Verbesserung (best bleibt {old_score:.2f} km)")
+    return ranked, requested_runs, search_config
+
+
 def main() -> None:
     record_output_snapshot()
     RECALCULATION_STANDINGS.clear()
-    # 1) Teamliste bauen
-    teams = select_teams_for_season(TARGET_TEAM_COUNT)
-    selection_standings = dict(RECALCULATION_STANDINGS)
-    kompass_transitions = load_json_file(SEASON_TRANSITIONS_FILE)
-    export_current_regionalliga_after_transitions(kompass_transitions)
+    sunday_search = None
+    if (SEASON == current_football_season() and USE_DFB_BASED_REFORM_RULE and ENABLE_MULTI_START_SEARCH
+            and not EXPORT_INITIAL_ONLY and not INITIAL_CSV_OVERRIDE and TABLE_SNAPSHOT_OVERRIDE is None):
+        from kompass_weekly import competition_specs, update_weekly_history
 
+        weekly_history = update_weekly_history()
+        if not weekly_history:
+            print("Der erste vollständige Sonntagsstand steht noch aus.")
+            return
+        sunday = weekly_history["snapshots"][-1]
+        sunday_search = weekly_history["search_results"][sunday["solution_key"]]
+        published_sunday = {
+            "as_of": sunday["as_of"],
+            "id": sunday["id"],
+            "standings_hash": sunday["standings_hash"],
+            "worst_case": WORST_SA_ENABLED,
+            "wish_list": WISH_SA_ENABLED,
+        }
+        previous = load_json_file(SEASON_TRANSITIONS_FILE)
+        expected_files = [
+            OUT_SOLUTIONS_RANKED_JSON, OUT_CSV_MATRIX, OUT_CSV_MATRIX_WORST, OUT_CSV_INITIAL,
+            OUT_CSV_CURRENT_REGIONALLIGA, str(Path(OUTPUT_JSON_DIR) / "kompass_fourth_tier.json"),
+            *(matrix_rank_output_csv(row["rank"]) for row in sunday_search["ranked"]
+              if row["rank"] in DISPLAY_MATRIX_RANKS),
+        ]
+        if WORST_SA_ENABLED:
+            expected_files.append(OUT_CSV_WISH_WORST)
+        if previous.get("weekly_snapshot") == published_sunday and all(Path(name).is_file() for name in expected_files):
+            print(f"Sonntagsstand {sunday['as_of']} wurde bereits vollständig ausgegeben.")
+            return
+        tables = {table["name"]: table["rows"] for table in sunday["tables"]}
+        selection_standings = {
+            json.dumps([spec["sources"], spec["table_pick"]], sort_keys=True): tables[spec["name"]]
+            for spec in competition_specs()
+        }
+        teams = sorted(sunday["teams"])
+        kompass_transitions = dict(sunday["transitions"], weekly_snapshot=published_sunday)
+    else:
+        teams = select_teams_for_season(TARGET_TEAM_COUNT)
+        selection_standings = dict(RECALCULATION_STANDINGS)
+        kompass_transitions = load_json_file(SEASON_TRANSITIONS_FILE)
+
+    from kompass_classic_regionalliga import MODEL_ID as CLASSIC_MODEL_ID, RULE_SEASON, project_classic_regionalliga
     from kompass_fourth_tier import build_fourth_tier_models
-    fourth_rows = {
+    regionalliga_rows = {
         league: selection_standings[json.dumps([sources, 0], sort_keys=True)]
         for league, sources in REGIONALLIGA_TABLE_URLS.items()
     }
-    fourth_relegated = _pick_3liga_relegated(
-        selection_standings[json.dumps([THIRD_LIGA_TABLE_URLS, 0], sort_keys=True)], 4, allow_reserves=True,
-    )
+    oberliga_rows = {
+        competition["name"]: selection_standings[json.dumps(
+            [competition["sources"], int(competition.get("wikipedia_table_pick", 0))], sort_keys=True,
+        )] for competition in OBERLIGA_MASTER_COMPETITIONS
+    }
+    third_rows = selection_standings[json.dumps([THIRD_LIGA_TABLE_URLS, 0], sort_keys=True)]
+    fourth_relegated = _pick_3liga_relegated(third_rows, 4, allow_reserves=True)
+    fourth_regions = assign_3liga_relegated_to_current_regionalliga(fourth_relegated)
+    if sunday_search:
+        reference = {region: list(members) for region, members in
+                     kompass_transitions["current_regionalliga_after_transitions"].items()}
+        for team, region in fourth_regions.items():
+            append_current_regionalliga_assignment(reference, region, team)
+        kompass_transitions["current_regionalliga_after_transitions"] = reference
+        kompass_transitions["relegated_from_3liga_league"] = fourth_regions
     fourth_tier = build_fourth_tier_models(
-        fourth_rows, fourth_relegated, assign_3liga_relegated_to_current_regionalliga(fourth_relegated),
+        regionalliga_rows, fourth_relegated, fourth_regions,
         SEASON, build_clubs, improve_by_swaps_distance_matrix, is_u23_or_reserve,
         excluded=[team for group in FORCED_REGIONALLIGA_RELEGATIONS.values() for team in group],
-        oberliga_rows={
-            competition["name"]: selection_standings[json.dumps(
-                [competition["sources"], int(competition.get("wikipedia_table_pick", 0))], sort_keys=True,
-            )] for competition in OBERLIGA_MASTER_COMPETITIONS
-        },
+        oberliga_rows=oberliga_rows,
         oberliga_regions=OBERLIGA_COMPETITION_TO_CURRENT_REGIONALLIGA,
     )
+    classic = project_classic_regionalliga(
+        regionalliga_rows, third_rows, oberliga_rows, fourth_tier["qualification"],
+        FORCED_REGIONALLIGA_RELEGATIONS, THIRD_LIGA_RELEGATED_REGIONALLIGA_OVERRIDES,
+    ) if SEASON == RULE_SEASON else {}
+    export_current_regionalliga_after_transitions(classic or kompass_transitions)
     fourth_transitions = {
         model: {
             "reform_rule": "Neue 4. Liga, 2x18, gemeinsamer Qualifikationspool",
@@ -4971,26 +4246,28 @@ def main() -> None:
         } for model in fourth_tier["models"]
     }
 
-    # 1b) Alternativmodell "Regionenmodell" als feste Vergleichsvariante erzeugen
-    _, regionenmodell_transitions = build_regionenmodell_solution()
-
-    # 1c) Alternativmodell "Bayern-Vorrunden-Split" (Top-8 je RL -> 4x10 Meisterrunde,
-    #     N-8 je RL bleiben fuer Abstiegsrunde in ihrer Liga).
+    from kompass_third_tier import MODEL_ID, project_third_tier
     try:
-        _, bayern_transitions = build_bayern_vorrunden_split_solution()
-    except Exception as exc:
-        print(f"[Warnung] Bayern-Modell konnte nicht erzeugt werden: {exc}")
-        bayern_transitions = {}
+        second_rows, _, second_url = extract_standings_rows_with_fallback(SECOND_BUNDESLIGA_TABLE_URLS)
+        promotion_candidates = {
+            league: [row for row in rows if row.get("rank") is not None
+                     and not is_forced_regionalliga_relegation(league, row["team"])]
+            for league, rows in regionalliga_rows.items()
+        }
+        third_tier = project_third_tier(
+            third_rows, second_rows, promotion_candidates, fourth_tier["qualification"], is_u23_or_reserve,
+        )
+        third_tier["second_bundesliga_source"] = second_url
+    except (ValueError, RuntimeError) as exc:
+        print(f"[Warnung] Drittliga-Vergleich nicht verfügbar: {exc}")
+        third_tier = {"unavailable": str(exc)}
 
-    write_combined_transitions_file(
-        default_model=TRANSITION_MODEL_KOMPASS,
-        model_payloads={
-            TRANSITION_MODEL_KOMPASS: kompass_transitions,
-            TRANSITION_MODEL_REGIONEN: regionenmodell_transitions,
-            TRANSITION_MODEL_BAYERN: bayern_transitions,
-            **fourth_transitions,
-        },
-    )
+    transition_models = {
+        TRANSITION_MODEL_KOMPASS: kompass_transitions,
+        **fourth_transitions,
+        **({CLASSIC_MODEL_ID: classic} if classic else {}),
+        MODEL_ID: third_tier,
+    }
 
     # 2) Koordinaten holen
     clubs = build_clubs(teams)
@@ -4998,26 +4275,23 @@ def main() -> None:
     dist_matrix = compute_distance_matrix_km(clubs)
 
     # 3) Initialverteilungen erzeugen
-    auto_initial_labels = export_initial_distribution(
-        clubs,
-        X,
-        use_multi_start_seed=ENABLE_MULTI_START_SEARCH,
-        out_csv=OUT_CSV_INITIAL_AUTO,
-        title="Initialverteilung (Auto) vor Optimierung",
+    extra_initial_seeds = (
+        [(name, np.asarray(labels, dtype=int)) for name, labels in sunday_search["initial_seeds"]]
+        if sunday_search else build_kompass_initial_seeds(clubs, X)
     )
-    north_south_initial_labels = build_extreme_initial_labels(
-        clubs, mode="north_south")
+    initial_seeds = dict(extra_initial_seeds)
+    auto_initial_labels = initial_seeds["initial_auto"]
+    export_solution(clubs, auto_initial_labels, OUT_CSV_INITIAL_AUTO,
+                    "4 Kompass-Ligen (Initialverteilung Auto vor Optimierung)")
     export_solution(
         clubs,
-        north_south_initial_labels,
+        initial_seeds["initial_north_south_extreme"],
         OUT_CSV_INITIAL_NORTH_SOUTH,
         "4 Kompass-Ligen (Initialverteilung Nord/Sued-Extrem)",
     )
-    west_east_initial_labels = build_extreme_initial_labels(
-        clubs, mode="west_east")
     export_solution(
         clubs,
-        west_east_initial_labels,
+        initial_seeds["initial_west_east_extreme"],
         OUT_CSV_INITIAL_WEST_EAST,
         "4 Kompass-Ligen (Initialverteilung West/Ost-Extrem)",
     )
@@ -5046,176 +4320,32 @@ def main() -> None:
             "4 Kompass-Ligen (Initialverteilung aktiv = Auto)",
         )
     if EXPORT_INITIAL_ONLY:
+        write_combined_transitions_file(TRANSITION_MODEL_KOMPASS, transition_models)
         print(
             f"Nur Anfangsverteilung exportiert (KOMPASS_EXPORT_INITIAL_ONLY=1): {OUT_CSV_INITIAL}"
         )
         return
 
-    extra_initial_seeds: List[Tuple[str, np.ndarray]] = [
-        ("initial_auto", auto_initial_labels),
-        ("initial_north_south_extreme", north_south_initial_labels),
-        ("initial_west_east_extreme", west_east_initial_labels),
-        ("initial_lat_stripes", build_geographic_stripe_labels(clubs, "lat")),
-        ("initial_lon_stripes", build_geographic_stripe_labels(clubs, "lon")),
-        ("initial_diag_nw_se", build_geographic_stripe_labels(clubs, "diag_nw_se")),
-        ("initial_diag_ne_sw", build_geographic_stripe_labels(clubs, "diag_ne_sw")),
-        ("initial_random_1", build_random_balanced_labels(len(clubs), seed=7777)),
-        ("initial_random_2", build_random_balanced_labels(len(clubs), seed=31415)),
-        ("initial_random_3", build_random_balanced_labels(len(clubs), seed=27182)),
-    ]
-
     if ENABLE_MULTI_START_SEARCH:
-        ranked = run_multi_start_search(
-            clubs,
-            X,
-            dist_matrix,
-            seeded_labels=initial_override_labels,
-            extra_initial_seeds=extra_initial_seeds,
-        )
-        if not ranked:
-            raise RuntimeError(
-                "Keine gueltige Loesung aus der Multi-Start-Suche erhalten.")
-        requested_runs = MULTI_START_RUNS + len(extra_initial_seeds)
-        if initial_override_labels is not None:
-            requested_runs += 1
-        search_config_override = {
-            "mode": "heuristic_two_phase",
-            "phase1_runs": MULTI_START_RUNS,
-            "deterministic_seeds": [name for name, _ in extra_initial_seeds]
-            + (["initial_manual"] if initial_override_labels is not None else []),
-            "base_seed": MULTI_START_BASE_SEED,
-            "kmeans_n_init": MULTI_START_KMEANS_N_INIT,
-            "phase1_centroid_swap_iters": MULTI_START_CENTROID_SWAP_ITERS,
-            "phase1_matrix_swap_iters": MULTI_START_MATRIX_SWAP_ITERS,
-            "phase1_component_swap_iters": MULTI_START_COMPONENT_SWAP_ITERS,
-            "phase1_shake_swap_fraction": MULTI_START_SHAKE_SWAP_FRACTION,
-            "phase1_matrix_accept_equal_prob": MATRIX_ACCEPT_EQUAL_PROB,
-            "phase1_matrix_anneal_start_temp_km": MATRIX_ANNEAL_START_TEMP_KM,
-            "phase1_matrix_anneal_end_temp_km": MATRIX_ANNEAL_END_TEMP_KM,
-            "phase1_move_2_prob": MATRIX_MOVE_2_PROB,
-            "phase1_move_3_prob": MATRIX_MOVE_3_PROB,
-            "phase1_move_4_prob": MATRIX_MOVE_4_PROB,
-            "phase1_stagnation_shake_iters": MATRIX_STAGNATION_SHAKE_ITERS,
-            "phase1_stagnation_shake_fraction": MATRIX_STAGNATION_SHAKE_FRACTION,
-            "phase2_elite_count": PHASE2_ELITE_COUNT,
-            "phase2_elite_selection_mode": PHASE2_ELITE_SELECTION_MODE,
-            "phase2_diverse_pool_multiplier": PHASE2_DIVERSE_POOL_MULTIPLIER,
-            "phase2_diverse_max_score_gap_km": PHASE2_DIVERSE_MAX_SCORE_GAP_KM,
-            "phase2_restarts_per_elite": PHASE2_RESTARTS_PER_ELITE,
-            "phase2_base_seed": PHASE2_BASE_SEED,
-            "phase2_centroid_swap_iters": PHASE2_CENTROID_SWAP_ITERS,
-            "phase2_matrix_swap_iters": PHASE2_MATRIX_SWAP_ITERS,
-            "phase2_component_swap_iters": PHASE2_COMPONENT_SWAP_ITERS,
-            "phase2_shake_swap_fraction": PHASE2_SHAKE_SWAP_FRACTION,
-            "phase2_matrix_accept_equal_prob": PHASE2_MATRIX_ACCEPT_EQUAL_PROB,
-            "phase2_matrix_anneal_start_temp_km": PHASE2_MATRIX_ANNEAL_START_TEMP_KM,
-            "phase2_matrix_anneal_end_temp_km": PHASE2_MATRIX_ANNEAL_END_TEMP_KM,
-            "phase2_move_2_prob": PHASE2_MATRIX_MOVE_2_PROB,
-            "phase2_move_3_prob": PHASE2_MATRIX_MOVE_3_PROB,
-            "phase2_move_4_prob": PHASE2_MATRIX_MOVE_4_PROB,
-            "phase2_stagnation_shake_iters": PHASE2_MATRIX_STAGNATION_SHAKE_ITERS,
-            "phase2_stagnation_shake_fraction": PHASE2_MATRIX_STAGNATION_SHAKE_FRACTION,
-            "derby_rule_enabled": ENFORCE_DERBY_SAME_LEAGUE,
-            "derby_max_distance_km": DERBY_MAX_DISTANCE_KM,
-        }
-        # Phase 3: LNS (Ruin & Recreate) auf der besten Loesung
-        if LNS_ENABLED and ranked:
-            best_entry = ranked[0]
-            lns_labels = run_lns_phase(
-                clubs, dist_matrix,
-                best_labels=best_entry["labels_matrix"],
-                iterations=LNS_ITERATIONS,
-                destroy_fraction=LNS_DESTROY_FRACTION,
+        if sunday_search:
+            ranked = [
+                dict(row, labels_matrix=np.asarray(row["labels_matrix"], dtype=int))
+                for row in sunday_search["ranked"]
+            ]
+            requested_runs = sunday_search["requested_runs"]
+            search_config_override = sunday_search["search_config"]
+            if labels_to_named_leagues(clubs, ranked[0]["labels_matrix"], N_LEAGUES) != sunday["assignments"]:
+                raise ValueError(f"Widersprüchliche gespeicherte Zuordnung für {sunday['as_of']}")
+        else:
+            ranked, requested_runs, search_config_override = optimize_ranked_kompass(
+                clubs, X, dist_matrix, extra_initial_seeds, initial_override_labels,
             )
-            lns_score = _compute_intra_pair_sum(dist_matrix, lns_labels)
-            old_score = best_entry["matrix_intra_km"]
-            if lns_score < old_score:
-                print(
-                    f"[LNS] Verbesserung gefunden: {old_score:.2f} -> {lns_score:.2f} km "
-                    f"({(old_score - lns_score) / old_score * 100:.2f}%)"
-                )
-                # LNS-Loesung als neuen Kandidaten einfuegen
-                lns_entry = optimize_candidate_from_seed(
-                    clubs=clubs,
-                    dist_matrix=dist_matrix,
-                    labels_start=lns_labels,
-                    run_no=len(ranked) + 1,
-                    base_seed=99999,
-                    origin="lns_phase3",
-                    centroid_iters=0,
-                    matrix_iters=PHASE2_MATRIX_SWAP_ITERS,
-                    component_iters=PHASE2_COMPONENT_SWAP_ITERS,
-                    shake_fraction=0.0,
-                    accept_equal_prob=PHASE2_MATRIX_ACCEPT_EQUAL_PROB,
-                    anneal_start_temp_km=PHASE2_MATRIX_ANNEAL_START_TEMP_KM,
-                    anneal_end_temp_km=PHASE2_MATRIX_ANNEAL_END_TEMP_KM,
-                    move_2_prob=PHASE2_MATRIX_MOVE_2_PROB,
-                    move_3_prob=PHASE2_MATRIX_MOVE_3_PROB,
-                    move_4_prob=PHASE2_MATRIX_MOVE_4_PROB,
-                    stagnation_shake_iters=PHASE2_MATRIX_STAGNATION_SHAKE_ITERS,
-                    stagnation_shake_fraction=PHASE2_MATRIX_STAGNATION_SHAKE_FRACTION,
-                )
-                ranked.append(lns_entry)
-                ranked.sort(key=lambda x: (x["matrix_avg_away_km"],
-                                           x["matrix_intra_km"], x["run"]))
-                for idx, entry in enumerate(ranked, start=1):
-                    entry["rank"] = idx
-                search_config_override["lns_iterations"] = LNS_ITERATIONS
-                search_config_override["lns_destroy_fraction"] = LNS_DESTROY_FRACTION
-            else:
-                print(f"[LNS] Keine Verbesserung (best bleibt {old_score:.2f} km)")
-
-        # Phase 4: CP-SAT (optional)
-        if CPSAT_ENABLED and ranked:
-            best_entry = ranked[0]
-            print(f"\n=== Phase 4: CP-SAT Solver (time_limit={CPSAT_TIME_LIMIT}s) ===")
-            cpsat_labels = solve_cpsat(
-                clubs, dist_matrix,
-                time_limit_s=CPSAT_TIME_LIMIT,
-                warm_start=best_entry["labels_matrix"],
-            )
-            if cpsat_labels is not None:
-                cpsat_score = _compute_intra_pair_sum(dist_matrix, cpsat_labels)
-                old_score = best_entry["matrix_intra_km"]
-                if cpsat_score < old_score:
-                    print(
-                        f"[CP-SAT] Verbesserung: {old_score:.2f} -> {cpsat_score:.2f} km "
-                        f"({(old_score - cpsat_score) / old_score * 100:.2f}%)"
-                    )
-                    cpsat_entry = optimize_candidate_from_seed(
-                        clubs=clubs,
-                        dist_matrix=dist_matrix,
-                        labels_start=cpsat_labels,
-                        run_no=len(ranked) + 1,
-                        base_seed=88888,
-                        origin="cpsat_phase4",
-                        centroid_iters=0,
-                        matrix_iters=PHASE2_MATRIX_SWAP_ITERS,
-                        component_iters=PHASE2_COMPONENT_SWAP_ITERS,
-                        shake_fraction=0.0,
-                        accept_equal_prob=PHASE2_MATRIX_ACCEPT_EQUAL_PROB,
-                        anneal_start_temp_km=PHASE2_MATRIX_ANNEAL_START_TEMP_KM,
-                        anneal_end_temp_km=PHASE2_MATRIX_ANNEAL_END_TEMP_KM,
-                        move_2_prob=PHASE2_MATRIX_MOVE_2_PROB,
-                        move_3_prob=PHASE2_MATRIX_MOVE_3_PROB,
-                        move_4_prob=PHASE2_MATRIX_MOVE_4_PROB,
-                        stagnation_shake_iters=PHASE2_MATRIX_STAGNATION_SHAKE_ITERS,
-                        stagnation_shake_fraction=PHASE2_MATRIX_STAGNATION_SHAKE_FRACTION,
-                    )
-                    ranked.append(cpsat_entry)
-                    ranked.sort(key=lambda x: (x["matrix_avg_away_km"],
-                                               x["matrix_intra_km"], x["run"]))
-                    for idx, entry in enumerate(ranked, start=1):
-                        entry["rank"] = idx
-                else:
-                    print(f"[CP-SAT] Keine Verbesserung (best bleibt {old_score:.2f} km)")
-                search_config_override["cpsat_time_limit_s"] = CPSAT_TIME_LIMIT
-
         export_ranked_matrix_outputs(
             clubs,
             ranked,
             requested_runs_override=requested_runs,
             search_config_override=search_config_override,
+            saved_search=sunday_search,
         )
         best_labels_found: np.ndarray = ranked[0]["labels_matrix"]
     else:
@@ -5394,12 +4524,11 @@ def main() -> None:
                 "4 Kompass-Ligen (Worst-Case-Optimierung, Maximale Distanz)",
             )
 
+    write_combined_transitions_file(TRANSITION_MODEL_KOMPASS, transition_models)
     if record_output_snapshot(selection_standings):
         print("Neuberechnung in data/recalculation_history gespeichert.")
-    if SEASON == current_football_season():
-        print("Aktualisiere Wochenverlauf bis zum letzten abgeschlossenen Sonntag.", flush=True)
-        subprocess.run([sys.executable, "-u", str(Path(__file__).with_name("kompass_weekly.py"))], check=True)
 
 
 if __name__ == "__main__":
+    sys.modules["kompass"] = sys.modules[__name__]
     main()

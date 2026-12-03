@@ -10,13 +10,9 @@ Dieses Repo berechnet eine saisonale 4x20-Kompass-Regionalliga, erzeugt CSV + Ka
 - Bei Koordinaten zuerst Wikipedia/Wikidata, Nominatim nur als Fallback.
 
 ## Kernregeln (aktueller Modus)
-- Standard ist die Reformlogik `12+4+14+2`.
-- Zusammensetzung:
-  - je Regionalliga Platz `2-13`
-  - 4 Absteiger aus 3. Liga
-  - 14 Oberliga-Meister
-  - 2 Zusatzplätze (aktuell Bayern + Nordost)
-- Reserve-/U-Teams sind im aktuellen Reformmodus erlaubt.
+- Standard sind die DFB-Startkontingente mit 60 Regionalligisten, 16 Oberliga-Zugängen und vier Drittliga-Absteigern.
+- Für den Start wird die spätere Oberliga-Verteilung angenommen. Der gemeinsame Platz Bayern/Nordost geht in allen Projektionen an Nordost.
+- Die Teilnahme von Reserveteams wird anhand der erfassten ersten Mannschaften projiziert.
 
 ## Dateien mit zentraler Logik
 - `kompass.py`: Datenbeschaffung, Saisonlogik, Clustering, CSV

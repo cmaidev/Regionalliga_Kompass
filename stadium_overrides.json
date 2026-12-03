@@ -1,4 +1,18 @@
 {
+  "Eintracht Rheine": {
+    "lat": 52.294597222222,
+    "lon": 7.4318861111111,
+    "stadium": "OBI-Arena (Stadion Delsen)",
+    "address": "Bentlager Weg 40, 48431 Rheine",
+    "source_url": "https://de.wikipedia.org/wiki/BA.rena",
+    "venue_source_url": "https://www.fupa.net/club/fc-eintracht-rheine",
+    "additional_venue_source_url": "https://www.fussball-st.de/index.php/oberliga-westfalen/gesamtspielplan/nextmatch/0/15/108%3Aoberliga-westfalen-2026-2027/21223",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-03",
+    "notes": "Herren-Heimspiel gegen SC Verl II am 23.08.2026 in der OBI-Arena."
+  },
   "USC Paloma": {
     "lat": 53.5839662,
     "lon": 10.0349024,
@@ -2218,5 +2232,137 @@
     "verified_at": "2026-11-30",
     "notes": "Punkt auf einem Fußballfeld der bestätigten Anlage an der Ingolstädter Straße 50; Zuordnung zum einzelnen Hauptspielfeld nicht gesondert belegt. Wikipedia/Wikidata lieferten keinen geeigneten Stadionpunkt; nach Nominatim-Suche mit OSM-Sportanlagen-/Spielfeldobjekt abgeglichen.",
     "additional_venue_source_url": "https://pfaffenhofen.de/artikel/staedtisches-stadion-sportgelaende/"
+  },
+  "Viktoria Köln": {
+    "lat": 50.945166,
+    "lon": 7.030422,
+    "stadium": "Sportpark Höhenberg",
+    "source_url": "https://de.wikipedia.org/wiki/Sportpark_H%C3%B6henberg",
+    "venue_source_url": "https://de.wikipedia.org/wiki/3._Fu%C3%9Fball-Liga_2026/27",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-02"
+  },
+  "MSV Duisburg": {
+    "lat": 51.409039,
+    "lon": 6.778662,
+    "stadium": "Schauinsland-Reisen-Arena",
+    "source_url": "https://de.wikipedia.org/wiki/Schauinsland-Reisen-Arena",
+    "venue_source_url": "https://de.wikipedia.org/wiki/3._Fu%C3%9Fball-Liga_2026/27",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-02"
+  },
+  "Rot-Weiss Essen": {
+    "lat": 51.486873,
+    "lon": 6.976628,
+    "stadium": "Stadion an der Hafenstraße",
+    "source_url": "https://de.wikipedia.org/wiki/Stadion_an_der_Hafenstra%C3%9Fe",
+    "venue_source_url": "https://de.wikipedia.org/wiki/3._Fu%C3%9Fball-Liga_2026/27",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-02"
+  },
+  "Alemannia Aachen": {
+    "lat": 50.793333,
+    "lon": 6.097222,
+    "stadium": "Tivoli",
+    "source_url": "https://de.wikipedia.org/wiki/Tivoli_(Aachen)",
+    "venue_source_url": "https://de.wikipedia.org/wiki/3._Fu%C3%9Fball-Liga_2026/27",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-02"
+  },
+  "1. FC Saarbrücken": {
+    "lat": 49.248108,
+    "lon": 6.983954,
+    "stadium": "Ludwigsparkstadion",
+    "source_url": "https://de.wikipedia.org/wiki/Ludwigsparkstadion",
+    "venue_source_url": "https://de.wikipedia.org/wiki/3._Fu%C3%9Fball-Liga_2026/27",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-02"
+  },
+  "VfB Stuttgart II": {
+    "lat": 48.979865,
+    "lon": 9.394126,
+    "stadium": "WIRmachenDRUCK Arena",
+    "source_url": "https://de.wikipedia.org/wiki/WIRmachenDRUCK_Arena",
+    "venue_source_url": "https://www.vfb.de/de/vfb/aktuell/neues/junge-wilde/26-27/ansetzungen-3--liga/",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-02"
+  },
+  "TSG 1899 Hoffenheim II": {
+    "lat": 49.27827,
+    "lon": 8.84212,
+    "stadium": "Dietmar-Hopp-Stadion",
+    "source_url": "https://de.wikipedia.org/wiki/Dietmar-Hopp-Stadion",
+    "venue_source_url": "https://datencenter.dfb.de/vereine/tsg-1899-hoffenheim-e-v",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-02"
+  },
+  "F.C. Hansa Rostock": {
+    "lat": 54.084958,
+    "lon": 12.095136,
+    "stadium": "Ostseestadion",
+    "source_url": "https://de.wikipedia.org/wiki/Ostseestadion",
+    "venue_source_url": "https://de.wikipedia.org/wiki/3._Fu%C3%9Fball-Liga_2026/27",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-02"
+  },
+  "SV Waldhof Mannheim": {
+    "lat": 49.479534,
+    "lon": 8.502516,
+    "stadium": "Carl-Benz-Stadion",
+    "source_url": "https://de.wikipedia.org/wiki/Carl-Benz-Stadion",
+    "venue_source_url": "https://de.wikipedia.org/wiki/3._Fu%C3%9Fball-Liga_2026/27",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-02"
+  },
+  "SC Preußen Münster": {
+    "lat": 51.929831,
+    "lon": 7.624605,
+    "stadium": "Preußenstadion",
+    "source_url": "https://de.wikipedia.org/wiki/Preu%C3%9Fenstadion",
+    "venue_source_url": "https://de.wikipedia.org/wiki/3._Fu%C3%9Fball-Liga_2026/27",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-02"
+  },
+  "Holstein Kiel": {
+    "lat": 54.349167,
+    "lon": 10.123611,
+    "stadium": "Holstein-Stadion",
+    "source_url": "https://de.wikipedia.org/wiki/Holstein-Stadion",
+    "venue_source_url": "https://de.wikipedia.org/wiki/2._Fu%C3%9Fball-Bundesliga_2026/27",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-02"
+  },
+  "FC Energie Cottbus": {
+    "lat": 51.751389,
+    "lon": 14.345556,
+    "stadium": "LEAG Energie Stadion",
+    "source_url": "https://de.wikipedia.org/wiki/LEAG_Energie_Stadion",
+    "venue_source_url": "https://de.wikipedia.org/wiki/2._Fu%C3%9Fball-Bundesliga_2026/27",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-02"
   }
 }
