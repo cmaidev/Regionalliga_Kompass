@@ -2364,5 +2364,44 @@
     "coordinate_precision": "stadium_or_pitch",
     "verified_season": "2026/27",
     "verified_at": "2026-12-02"
+  },
+  "1. FC Düren": {
+    "lat": 50.801214,
+    "lon": 6.463243,
+    "stadium": "Westkampfbahn",
+    "address": "Mariaweilerstraße 81, 52349 Düren",
+    "source_url": "https://de.wikipedia.org/wiki/Westkampfbahn",
+    "venue_source_url": "https://www.fupa.net/club/1-fc-dueren",
+    "additional_venue_source_url": "https://www.fussball.de/mannschaft/1-fc-dueren-1-fc-dueren-mittelrhein/-/saison/2627/team-id/023K48F318000000VS548984VTFV1I8K",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-07"
+  },
+  "VfL Osnabrück": {
+    "lat": 52.280833333333,
+    "lon": 8.0711111111111,
+    "stadium": "Bremer Brücke",
+    "address": "Hannes-Haferkamp-Platz 1, 49084 Osnabrück",
+    "source_url": "https://de.wikipedia.org/wiki/Bremer_Br%C3%BCcke",
+    "venue_source_url": "https://www.fupa.net/news/vfl-osnabrueck-unterliegt-hannover-96-an-der-bremer-bruecke-3235194",
+    "additional_venue_source_url": "https://www.fussball.de/mannschaft/vfl-osnabrueck-vfl-osnabrueck-niedersachsen/-/saison/2627/team-id/011MIAR0GO000000VTVG0001VTR8C1K7",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-07"
+  },
+  "Karlsruher SC": {
+    "lat": 49.020019,
+    "lon": 8.413035,
+    "stadium": "BBBank Wildpark",
+    "address": "Walther-Bensemann-Ring 1, 76131 Karlsruhe",
+    "source_url": "https://de.wikipedia.org/wiki/Wildparkstadion",
+    "venue_source_url": "https://www.fupa.net/club/karlsruher-sc",
+    "additional_venue_source_url": "https://www.bundesliga.com/de/2bundesliga/clubs/karlsruher-sc/stats",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-07"
   }
 }

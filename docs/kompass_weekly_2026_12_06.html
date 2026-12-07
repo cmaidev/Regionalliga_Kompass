@@ -1,0 +1,4859 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <title>Kompassmodell · Matrix · kürzeste Wege · 4. Ebene</title>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c863e0c330aa002c0fb3bd731b0d3384 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-dvf/0.3.0/leaflet-dvf.markers.min.js"></script>
+</head>
+<body>
+
+    <div class="kompass-map-heading" style="position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1000;max-width:60%;padding:8px 12px;background:white;border:1px solid #ccc;border-radius:6px;font:13px/1.4 sans-serif;text-align:center;"><strong>Kompassmodell · Matrix · kürzeste Wege · 4. Ebene</strong><br>Rekonstruierte Projektion zum 2026-12-06 – heutiger Spielwertungsstand</div>
+
+    <div style="
+      position: fixed;
+      bottom: 20px; left: 20px; z-index: 9999;
+      max-width: 260px;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid #d9e1eb;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.35;">
+      <b>Farben: Liga</b><br>
+      <span style="color:#2563eb;">●</span> Nord<br><span style="color:#dc2626;">●</span> West<br><span style="color:#16a34a;">●</span> Ost<br><span style="color:#f59e0b;">●</span> Süd / Südwest<br>
+      <hr style="border:0;border-top:1px solid #d9e1eb;margin:8px 0;">
+
+      <span style="color:gray;">◯</span> Absteiger RL<br>
+      <span style="color:#ffd700;">▲</span> Aufsteiger in 3. Liga<br>
+      <span style="color:#2f2f2f;">□</span> Absteiger aus 3. Liga (nur Form)<br>
+      <span style="color:#2f2f2f;">⬟</span> Aufsteiger aus Oberliga (nur Form)<br>
+      <span style="color:#111;">◯</span> Unterschied STD/MATRIX
+
+    </div>
+
+
+            <div class="folium-map" id="map_c863e0c330aa002c0fb3bd731b0d3384" ></div>
+
+</body>
+<script>
+
+
+            var map_c863e0c330aa002c0fb3bd731b0d3384 = L.map(
+                "map_c863e0c330aa002c0fb3bd731b0d3384",
+                {
+                    center: [50.95381861346875, 9.689128751437499],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+
+
+
+
+            var tile_layer_f3e0b8c7a534a99ec74898530de6c20f = L.tileLayer(
+                "https://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+
+
+            tile_layer_f3e0b8c7a534a99ec74898530de6c20f.addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+            var circle_marker_75e0d709d796995c0454d77c1789e5a3 = L.circleMarker(
+                [51.85734, 6.609713],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_3e3212ad0763a99520e9d40aae931fa7 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4f3e5020b50627def9b6f45aa611ef60 = $(`<div id="html_4f3e5020b50627def9b6f45aa611ef60" style="width: 100.0%; height: 100.0%;">1. FC Bocholt (West)<br>Stadion: Stadion am Hünting<br><a href="https://www.fupa.net/match/1-fc-bocholt-m1-sportfreunde-lotte-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_am_Hünting" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_3e3212ad0763a99520e9d40aae931fa7.setContent(html_4f3e5020b50627def9b6f45aa611ef60);
+
+
+
+        circle_marker_75e0d709d796995c0454d77c1789e5a3.bindPopup(popup_3e3212ad0763a99520e9d40aae931fa7)
+        ;
+
+
+
+
+            circle_marker_75e0d709d796995c0454d77c1789e5a3.bindTooltip(
+                `<div>
+                     1. FC Bocholt | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_c16ea746cdd838833618f77cf2d4d421 = L.circleMarker(
+                [51.9727458, 7.5811764],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_3deeb9dccb8c1b8e39cb10daeff98403 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_d5d71415808c31854e180e64afe89911 = $(`<div id="html_d5d71415808c31854e180e64afe89911" style="width: 100.0%; height: 100.0%;">1. FC Gievenbeck (Nord)<br>Stadion: Brückinger Arena<br><a href="https://www.1fcg.de/sportpark" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/82292259" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Punkt innerhalb der Sportanlage<br>Geprüft: 2026-10-14</div>`)[0];
+                popup_3deeb9dccb8c1b8e39cb10daeff98403.setContent(html_d5d71415808c31854e180e64afe89911);
+
+
+
+        circle_marker_c16ea746cdd838833618f77cf2d4d421.bindPopup(popup_3deeb9dccb8c1b8e39cb10daeff98403)
+        ;
+
+
+
+
+            circle_marker_c16ea746cdd838833618f77cf2d4d421.bindTooltip(
+                `<div>
+                     1. FC Gievenbeck | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_1f2146c339f93c12afae4e0d91d0723a = L.circleMarker(
+                [50.90833333, 6.90555556],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_4fa127f149893022f10b032c14196499 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4fb8cc086ec885303a963580f2d90345 = $(`<div id="html_4fb8cc086ec885303a963580f2d90345" style="width: 100.0%; height: 100.0%;">1. FC Köln II (West)<br>Stadion: Franz-Kremer-Stadion<br><a href="https://www.fupa.net/match/1-fc-koeln-m2-borussia-moenchengladbach-m2-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/RheinEnergieSportpark" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_4fa127f149893022f10b032c14196499.setContent(html_4fb8cc086ec885303a963580f2d90345);
+
+
+
+        circle_marker_1f2146c339f93c12afae4e0d91d0723a.bindPopup(popup_4fa127f149893022f10b032c14196499)
+        ;
+
+
+
+
+            circle_marker_1f2146c339f93c12afae4e0d91d0723a.bindTooltip(
+                `<div>
+                     1. FC Köln II | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_490df73b5ef93c89115ef1e0a0127ff5 = L.circleMarker(
+                [51.30290278, 12.41924167],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_493a5fbd02df06435c4065b50224bfbb = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_199a02de1400460f2f134986bb98860c = $(`<div id="html_199a02de1400460f2f134986bb98860c" style="width: 100.0%; height: 100.0%;">1. FC Lokomotive Leipzig (Ost)<br>Stadion: Bruno-Plache-Stadion<br><a href="https://www.fupa.net/match/1-fc-lokomotive-leipzig-m1-bsg-chemie-leipzig-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Bruno-Plache-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_493a5fbd02df06435c4065b50224bfbb.setContent(html_199a02de1400460f2f134986bb98860c);
+
+
+
+        circle_marker_490df73b5ef93c89115ef1e0a0127ff5.bindPopup(popup_493a5fbd02df06435c4065b50224bfbb)
+        ;
+
+
+
+
+            circle_marker_490df73b5ef93c89115ef1e0a0127ff5.bindTooltip(
+                `<div>
+                     1. FC Lokomotive Leipzig | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_ea54bdd43207d6f7a4b70c8ac76aaabe = L.circleMarker(
+                [52.1251, 11.67079],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_df64dac043d4cf028e3ac2244e4234ad = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_515fa65fa4bccd7af4326dd10979af4b = $(`<div id="html_515fa65fa4bccd7af4326dd10979af4b" style="width: 100.0%; height: 100.0%;">1. FC Magdeburg II (Ost)<br>Stadion: Avnet Arena<br><a href="https://1.fc-magdeburg.de/news/u23" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Avnet_Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_df64dac043d4cf028e3ac2244e4234ad.setContent(html_515fa65fa4bccd7af4326dd10979af4b);
+
+
+
+        circle_marker_ea54bdd43207d6f7a4b70c8ac76aaabe.bindPopup(popup_df64dac043d4cf028e3ac2244e4234ad)
+        ;
+
+
+
+
+            circle_marker_ea54bdd43207d6f7a4b70c8ac76aaabe.bindTooltip(
+                `<div>
+                     1. FC Magdeburg II | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_883b4481faf5571b83f5413480c78e19 = L.circleMarker(
+                [49.43566111, 11.13218056],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_328d5d4aebe417a227abe9e4ff76da46 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_996fcbeba4aa81f725f2c9239ab51611 = $(`<div id="html_996fcbeba4aa81f725f2c9239ab51611" style="width: 100.0%; height: 100.0%;">1. FC Nürnberg II (Ost)<br>Stadion: Max-Morlock-Platz<br><a href="https://www.fupa.net/match/1-fc-nuernberg-m2-tsv-aubstadt-m1-261024/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/1._FC_Nürnberg" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_328d5d4aebe417a227abe9e4ff76da46.setContent(html_996fcbeba4aa81f725f2c9239ab51611);
+
+
+
+        circle_marker_883b4481faf5571b83f5413480c78e19.bindPopup(popup_328d5d4aebe417a227abe9e4ff76da46)
+        ;
+
+
+
+
+            circle_marker_883b4481faf5571b83f5413480c78e19.bindTooltip(
+                `<div>
+                     1. FC Nürnberg II | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_c3d531ef9f0715ded5a553c558cfa0ef = L.circleMarker(
+                [53.85827778, 10.68133333],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_b31d13200da259a6fd43c1cdc763ecc6 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_9d0bb9780a5e55503801fc37a5812340 = $(`<div id="html_9d0bb9780a5e55503801fc37a5812340" style="width: 100.0%; height: 100.0%;">1. FC Phönix Lübeck (Nord)<br>Stadion: Buniamshof<br><a href="https://www.fussball.de/mannschaft/1fc-phoenix-luebeck-1-fc-phoenix-luebeck-schleswig-holstein/-/saison/2627/team-id/011MIETO5K000000VTVG0001VTR8C1K7" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Buniamshof" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_b31d13200da259a6fd43c1cdc763ecc6.setContent(html_9d0bb9780a5e55503801fc37a5812340);
+
+
+
+        circle_marker_c3d531ef9f0715ded5a553c558cfa0ef.bindPopup(popup_b31d13200da259a6fd43c1cdc763ecc6)
+        ;
+
+
+
+
+            circle_marker_c3d531ef9f0715ded5a553c558cfa0ef.bindTooltip(
+                `<div>
+                     1. FC Phönix Lübeck | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f2e9278025616eadd9caa536453b9c0b = L.circleMarker(
+                [50.05133, 10.202978],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_968103df564bdd37025a09f72389dcce = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b80d0e74b184b1b179040fd721582d6c = $(`<div id="html_b80d0e74b184b1b179040fd721582d6c" style="width: 100.0%; height: 100.0%;">1. FC Schweinfurt 05 (Ost)<br>Stadion: Sachs-Stadion<br><a href="https://www.fupa.net/match/1-fc-schweinfurt-05-m1-spvgg-ansbach-m1-261013/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Sachs-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_968103df564bdd37025a09f72389dcce.setContent(html_b80d0e74b184b1b179040fd721582d6c);
+
+
+
+        circle_marker_f2e9278025616eadd9caa536453b9c0b.bindPopup(popup_968103df564bdd37025a09f72389dcce)
+        ;
+
+
+
+
+            circle_marker_f2e9278025616eadd9caa536453b9c0b.bindTooltip(
+                `<div>
+                     1. FC Schweinfurt 05 | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_b05a7f9c1e19ac39d79dbc2f631fdd50 = L.circleMarker(
+                [49.2330876, 12.6778489],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_0262eae2e5b8c4a0e1e7d6bd43f48eb7 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_1be097e8d37522ced5537de11dc83b55 = $(`<div id="html_1be097e8d37522ced5537de11dc83b55" style="width: 100.0%; height: 100.0%;">ASV Cham (Ost)<br>Stadion: Kappenberger Sportzentrum im Quader<br><a href="https://www.asv-cham.de/sportstaetten-vereinsheim/" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/483294346" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_0262eae2e5b8c4a0e1e7d6bd43f48eb7.setContent(html_1be097e8d37522ced5537de11dc83b55);
+
+
+
+        circle_marker_b05a7f9c1e19ac39d79dbc2f631fdd50.bindPopup(popup_0262eae2e5b8c4a0e1e7d6bd43f48eb7)
+        ;
+
+
+
+
+            circle_marker_b05a7f9c1e19ac39d79dbc2f631fdd50.bindTooltip(
+                `<div>
+                     ASV Cham | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_8feb24dc3fea6ee643b99c9ba9b1cd3b = L.circleMarker(
+                [52.54, 13.4764],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_441c3102996fe42ab27192f000e1d3a2 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_0eb34e872d5e500ec785b40b1eca80b3 = $(`<div id="html_0eb34e872d5e500ec785b40b1eca80b3" style="width: 100.0%; height: 100.0%;">BFC Dynamo (Ost)<br>Stadion: Stadion im Sportforum<br><a href="https://www.fupa.net/match/bfc-dynamo-m1-chemnitzer-fc-m1-261018/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.wikidata.org/wiki/Q551837" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_441c3102996fe42ab27192f000e1d3a2.setContent(html_0eb34e872d5e500ec785b40b1eca80b3);
+
+
+
+        circle_marker_8feb24dc3fea6ee643b99c9ba9b1cd3b.bindPopup(popup_441c3102996fe42ab27192f000e1d3a2)
+        ;
+
+
+
+
+            circle_marker_8feb24dc3fea6ee643b99c9ba9b1cd3b.bindTooltip(
+                `<div>
+                     BFC Dynamo | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_26824065d4db953761659f0520d8a4b3 = L.circleMarker(
+                [52.43263889, 13.35483333],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_c1082bd525a1bb4782fec87d1d1f3417 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_710a49813ddf03ff5eb64cd6a7eb9e94 = $(`<div id="html_710a49813ddf03ff5eb64cd6a7eb9e94" style="width: 100.0%; height: 100.0%;">BFC Preussen (Ost)<br>Stadion: Preussenstadion<br><a href="https://www.fupa.net/match/bfc-preussen-m1-vsg-altglienicke-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Preussenstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_c1082bd525a1bb4782fec87d1d1f3417.setContent(html_710a49813ddf03ff5eb64cd6a7eb9e94);
+
+
+
+        circle_marker_26824065d4db953761659f0520d8a4b3.bindPopup(popup_c1082bd525a1bb4782fec87d1d1f3417)
+        ;
+
+
+
+
+            circle_marker_26824065d4db953761659f0520d8a4b3.bindTooltip(
+                `<div>
+                     BFC Preussen | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_bf945cd3510a02eabf429cc0bff073bc = L.circleMarker(
+                [52.5261, 13.625],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_eeae527e535dbcc6d27a97326c234dd0 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_e65e3a422593116d8fd7b69f751de29c = $(`<div id="html_e65e3a422593116d8fd7b69f751de29c" style="width: 100.0%; height: 100.0%;">BSV Eintracht Mahlsdorf (Ost)<br>Stadion: Sportplatz Am Rosenhag<br><a href="https://www.fupa.net/club/bsv-eintracht-mahlsdorf" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Eintracht_Mahlsdorf#Sportplatz" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-21</div>`)[0];
+                popup_eeae527e535dbcc6d27a97326c234dd0.setContent(html_e65e3a422593116d8fd7b69f751de29c);
+
+
+
+        circle_marker_bf945cd3510a02eabf429cc0bff073bc.bindPopup(popup_eeae527e535dbcc6d27a97326c234dd0)
+        ;
+
+
+
+
+            circle_marker_bf945cd3510a02eabf429cc0bff073bc.bindTooltip(
+                `<div>
+                     BSV Eintracht Mahlsdorf | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_943021da7429ef3816ea094e981ec924 = L.circleMarker(
+                [50.748125, 7.08449722],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_3c00c207676ce2aab6671258acecbbcd = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_031942476c0472934c58b6d8acab0b4b = $(`<div id="html_031942476c0472934c58b6d8acab0b4b" style="width: 100.0%; height: 100.0%;">Bonner SC (West)<br>Stadion: Sportpark Nord<br><a href="https://www.fupa.net/match/bonner-sc-m1-vfb-03-hilden-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Sportpark_Nord_(Bonn)" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_3c00c207676ce2aab6671258acecbbcd.setContent(html_031942476c0472934c58b6d8acab0b4b);
+
+
+
+        circle_marker_943021da7429ef3816ea094e981ec924.bindPopup(popup_3c00c207676ce2aab6671258acecbbcd)
+        ;
+
+
+
+
+            circle_marker_943021da7429ef3816ea094e981ec924.bindTooltip(
+                `<div>
+                     Bonner SC | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_cf9fb8f55dd19c4412270f6c18026f05 = L.circleMarker(
+                [51.4925, 7.45444444],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_b4f8e5ef0183c8eb2a8c60dfc17ed2ce = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_9bdcd6f4cf29ee825fb11c29f149c07f = $(`<div id="html_9bdcd6f4cf29ee825fb11c29f149c07f" style="width: 100.0%; height: 100.0%;">Borussia Dortmund II (West)<br>Stadion: Stadion Rote Erde<br><a href="https://www.fupa.net/match/borussia-dortmund-m2-sg-wattenscheid-09-m1-261010/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_Rote_Erde" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_b4f8e5ef0183c8eb2a8c60dfc17ed2ce.setContent(html_9bdcd6f4cf29ee825fb11c29f149c07f);
+
+
+
+        circle_marker_cf9fb8f55dd19c4412270f6c18026f05.bindPopup(popup_b4f8e5ef0183c8eb2a8c60dfc17ed2ce)
+        ;
+
+
+
+
+            circle_marker_cf9fb8f55dd19c4412270f6c18026f05.bindTooltip(
+                `<div>
+                     Borussia Dortmund II | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_3f31cdd3525f7634941abb217720f0ef = L.circleMarker(
+                [51.176594, 6.449062],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_5f189cded172dce094e36b853540e301 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_da6019c2dc43dbe2118d9c1b9bed9ab3 = $(`<div id="html_da6019c2dc43dbe2118d9c1b9bed9ab3" style="width: 100.0%; height: 100.0%;">Borussia Mönchengladbach II (West)<br>Stadion: Grenzlandstadion<br><a href="https://www.fupa.net/match/borussia-moenchengladbach-m2-sv-bergisch-gladbach-09-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Grenzlandstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_5f189cded172dce094e36b853540e301.setContent(html_da6019c2dc43dbe2118d9c1b9bed9ab3);
+
+
+
+        circle_marker_3f31cdd3525f7634941abb217720f0ef.bindPopup(popup_5f189cded172dce094e36b853540e301)
+        ;
+
+
+
+
+            circle_marker_3f31cdd3525f7634941abb217720f0ef.bindTooltip(
+                `<div>
+                     Borussia Mönchengladbach II | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_e5081734a6d9f363f76af372db8a448e = L.circleMarker(
+                [53.086732, 8.794422],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_8ad305f5cfe7dc2f27168f6596b2fde9 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_f5a853503f3d034691bd0b9530c8e7c7 = $(`<div id="html_f5a853503f3d034691bd0b9530c8e7c7" style="width: 100.0%; height: 100.0%;">Bremer SV (Nord)<br>Stadion: Stadion am Panzenberg<br><a href="https://www.fupa.net/match/bremer-sv-m1-sv-drochtersenassel-m1-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_am_Panzenberg" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_8ad305f5cfe7dc2f27168f6596b2fde9.setContent(html_f5a853503f3d034691bd0b9530c8e7c7);
+
+
+
+        circle_marker_e5081734a6d9f363f76af372db8a448e.bindPopup(popup_8ad305f5cfe7dc2f27168f6596b2fde9)
+        ;
+
+
+
+
+            circle_marker_e5081734a6d9f363f76af372db8a448e.bindTooltip(
+                `<div>
+                     Bremer SV | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_a8d22b2e8a7da27c44030c9e7899668e = L.circleMarker(
+                [50.84218611, 12.94566944],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_8b2a80191dfeb22980787fa3717e5517 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_55a2153d5e1e85a15d7a20c34413fd90 = $(`<div id="html_55a2153d5e1e85a15d7a20c34413fd90" style="width: 100.0%; height: 100.0%;">Chemnitzer FC (Ost)<br>Stadion: eins-Stadion an der Gellertstraße<br><a href="https://www.fupa.net/match/chemnitzer-fc-m1-fc-rot-weiss-erfurt-m1-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_an_der_Gellertstraße" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_8b2a80191dfeb22980787fa3717e5517.setContent(html_55a2153d5e1e85a15d7a20c34413fd90);
+
+
+
+        circle_marker_a8d22b2e8a7da27c44030c9e7899668e.bindPopup(popup_8b2a80191dfeb22980787fa3717e5517)
+        ;
+
+
+
+
+            circle_marker_a8d22b2e8a7da27c44030c9e7899668e.bindTooltip(
+                `<div>
+                     Chemnitzer FC | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_9ebad9f47d20109d91bc3dfb782f49e9 = L.circleMarker(
+                [53.5811796, 10.0988441],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_312f1363a2aa41f489737df3b2b97a95 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_437fc2f7035615921cc660c3ec365281 = $(`<div id="html_437fc2f7035615921cc660c3ec365281" style="width: 100.0%; height: 100.0%;">Eimsbütteler TV (Nord)<br>Stadion: Sportpark Hinschenfelde<br><a href="https://www.fussball.de/mannschaft/eimsbuetteler-tv-eimsbuettel-hamburg/-/saison/2627/team-id/011MIB2PMK000000VTVG0001VTR8C1K7" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/relation/1106317" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Punkt innerhalb der Sportanlage<br>Geprüft: 2026-10-14</div>`)[0];
+                popup_312f1363a2aa41f489737df3b2b97a95.setContent(html_437fc2f7035615921cc660c3ec365281);
+
+
+
+        circle_marker_9ebad9f47d20109d91bc3dfb782f49e9.bindPopup(popup_312f1363a2aa41f489737df3b2b97a95)
+        ;
+
+
+
+
+            circle_marker_9ebad9f47d20109d91bc3dfb782f49e9.bindTooltip(
+                `<div>
+                     Eimsbütteler TV | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_9aa3da9daea853030acfc04007624073 = L.circleMarker(
+                [50.0062916, 8.6819166],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_4e33675d625c274240aec4f598ad8a0d = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_cc1a903831c1f0821c3b961a58407b1e = $(`<div id="html_cc1a903831c1f0821c3b961a58407b1e" style="width: 100.0%; height: 100.0%;">Eintracht Frankfurt II (West)<br>Stadion: maxworks Sportpark<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/1074210225" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_4e33675d625c274240aec4f598ad8a0d.setContent(html_cc1a903831c1f0821c3b961a58407b1e);
+
+
+
+        circle_marker_9aa3da9daea853030acfc04007624073.bindPopup(popup_4e33675d625c274240aec4f598ad8a0d)
+        ;
+
+
+
+
+            circle_marker_9aa3da9daea853030acfc04007624073.bindTooltip(
+                `<div>
+                     Eintracht Frankfurt II | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_5a7a1a6315af7e588d91734d11cdf452 = L.circleMarker(
+                [49.31611111, 7.355],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_ba9b356082b4a0c3ff0c307e3f6d0e33 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_a724bc5833a9163a30ca7b2fa997b494 = $(`<div id="html_a724bc5833a9163a30ca7b2fa997b494" style="width: 100.0%; height: 100.0%;">FC 08 Homburg (West)<br>Stadion: Waldstadion Homburg<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Waldstadion_Homburg" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_ba9b356082b4a0c3ff0c307e3f6d0e33.setContent(html_a724bc5833a9163a30ca7b2fa997b494);
+
+
+
+        circle_marker_5a7a1a6315af7e588d91734d11cdf452.bindPopup(popup_ba9b356082b4a0c3ff0c307e3f6d0e33)
+        ;
+
+
+
+
+            circle_marker_5a7a1a6315af7e588d91734d11cdf452.bindTooltip(
+                `<div>
+                     FC 08 Homburg | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_e4eb4085ae596a25ffce2498985f6055 = L.circleMarker(
+                [48.35541667, 10.87611111],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_0cd769b16eabbfa0890331be5463c687 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ff20c6050a66adf3654ef8d321a12c7e = $(`<div id="html_ff20c6050a66adf3654ef8d321a12c7e" style="width: 100.0%; height: 100.0%;">FC Augsburg II (Süd)<br>Stadion: Rosenaustadion<br><a href="https://www.fupa.net/match/fc-augsburg-m2-1-fc-schweinfurt-05-m1-261018/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Rosenaustadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_0cd769b16eabbfa0890331be5463c687.setContent(html_ff20c6050a66adf3654ef8d321a12c7e);
+
+
+
+        circle_marker_e4eb4085ae596a25ffce2498985f6055.bindPopup(popup_0cd769b16eabbfa0890331be5463c687)
+        ;
+
+
+
+
+            circle_marker_e4eb4085ae596a25ffce2498985f6055.bindTooltip(
+                `<div>
+                     FC Augsburg II | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_75d9390d30eb09caaa9eb1ab3258ce07 = L.circleMarker(
+                [48.110996, 11.574472],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_5c570690cd3b65477be92580f1fbc0a4 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_645a109b1c7cf64fb6dacb675e06df7d = $(`<div id="html_645a109b1c7cf64fb6dacb675e06df7d" style="width: 100.0%; height: 100.0%;">FC Bayern München II (Süd)<br>Stadion: Grünwalder Stadion<br><a href="https://www.fupa.net/match/fc-bayern-muenchen-m2-spvgg-unterhaching-m1-261009/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Städtisches_Stadion_an_der_Grünwalder_Straße" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_5c570690cd3b65477be92580f1fbc0a4.setContent(html_645a109b1c7cf64fb6dacb675e06df7d);
+
+
+
+        circle_marker_75d9390d30eb09caaa9eb1ab3258ce07.bindPopup(popup_5c570690cd3b65477be92580f1fbc0a4)
+        ;
+
+
+
+
+            circle_marker_75d9390d30eb09caaa9eb1ab3258ce07.bindTooltip(
+                `<div>
+                     FC Bayern München II | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_9eda266c4dbb95f27ad4a48d5c261928 = L.circleMarker(
+                [50.91583333, 11.58277778],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_638f550d3a9eb1f5a82967d1f3789abf = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_922522343cede790771082753eb4bcaf = $(`<div id="html_922522343cede790771082753eb4bcaf" style="width: 100.0%; height: 100.0%;">FC Carl Zeiss Jena (Ost)<br>Stadion: ad hoc arena im Ernst-Abbe-Sportfeld<br><a href="https://www.fupa.net/match/fc-carl-zeiss-jena-m1-1-fc-magdeburg-m2-261010/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Ernst-Abbe-Sportfeld" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_638f550d3a9eb1f5a82967d1f3789abf.setContent(html_922522343cede790771082753eb4bcaf);
+
+
+
+        circle_marker_9eda266c4dbb95f27ad4a48d5c261928.bindPopup(popup_638f550d3a9eb1f5a82967d1f3789abf)
+        ;
+
+
+
+
+            circle_marker_9eda266c4dbb95f27ad4a48d5c261928.bindTooltip(
+                `<div>
+                     FC Carl Zeiss Jena | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_0d45a6d2c43843e07f2b0ed6fcdb5ab2 = L.circleMarker(
+                [50.597755, 12.711264],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_cb031eeea5d23bb17a8eb2a641463344 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_8fb8548aee64b440589c4e4742857dd6 = $(`<div id="html_8fb8548aee64b440589c4e4742857dd6" style="width: 100.0%; height: 100.0%;">FC Erzgebirge Aue (Ost)<br>Stadion: eins-Erzgebirgsstadion<br><a href="https://www.fupa.net/match/fc-erzgebirge-aue-m1-hallescher-fc-m1-261018/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Erzgebirgsstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_cb031eeea5d23bb17a8eb2a641463344.setContent(html_8fb8548aee64b440589c4e4742857dd6);
+
+
+
+        circle_marker_0d45a6d2c43843e07f2b0ed6fcdb5ab2.bindPopup(popup_cb031eeea5d23bb17a8eb2a641463344)
+        ;
+
+
+
+
+            circle_marker_0d45a6d2c43843e07f2b0ed6fcdb5ab2.bindTooltip(
+                `<div>
+                     FC Erzgebirge Aue | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_d0858f97dd5faed0ff6a67006af2c84e = L.circleMarker(
+                [51.891765, 8.388059],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_c47822fce633923298d75c687398446c = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_7019be172d8aa0e9e5a5002f3cc90c6e = $(`<div id="html_7019be172d8aa0e9e5a5002f3cc90c6e" style="width: 100.0%; height: 100.0%;">FC Gütersloh (Nord)<br>Stadion: Heidewaldstadion<br><a href="https://www.fupa.net/match/fc-guetersloh-m1-sportfreunde-siegen-m1-261010/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Heidewaldstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_c47822fce633923298d75c687398446c.setContent(html_7019be172d8aa0e9e5a5002f3cc90c6e);
+
+
+
+        circle_marker_d0858f97dd5faed0ff6a67006af2c84e.bindPopup(popup_c47822fce633923298d75c687398446c)
+        ;
+
+
+
+
+            circle_marker_d0858f97dd5faed0ff6a67006af2c84e.bindTooltip(
+                `<div>
+                     FC Gütersloh | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_94b195a31b38d0bea421c39e57a40c17 = L.circleMarker(
+                [54.31888889, 10.10138889],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_1054127f63f3a8a813f95ed6b29b3416 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_c9bff23c28deb61fa915964ff3b483c4 = $(`<div id="html_c9bff23c28deb61fa915964ff3b483c4" style="width: 100.0%; height: 100.0%;">FC Kilia Kiel (Nord)<br>Stadion: Kilia-Stadion<br><a href="https://www.fupa.net/match/fc-kilia-kiel-m1-vfr-neumuenster-m1-261114/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/FC_Kilia_Kiel" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-11-16</div>`)[0];
+                popup_1054127f63f3a8a813f95ed6b29b3416.setContent(html_c9bff23c28deb61fa915964ff3b483c4);
+
+
+
+        circle_marker_94b195a31b38d0bea421c39e57a40c17.bindPopup(popup_1054127f63f3a8a813f95ed6b29b3416)
+        ;
+
+
+
+
+            circle_marker_94b195a31b38d0bea421c39e57a40c17.bindTooltip(
+                `<div>
+                     FC Kilia Kiel | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_42fe3e4cfbfff214dd499a4f9fdfcc85 = L.circleMarker(
+                [47.979242, 10.165114],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_ca3ab81ce22643fafc103ef624d7bba4 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ceb91743437c4ab19f6fa68c05a2fbd2 = $(`<div id="html_ceb91743437c4ab19f6fa68c05a2fbd2" style="width: 100.0%; height: 100.0%;">FC Memmingen (Süd)<br>Stadion: e-con ArenaPark<br><a href="https://www.fupa.net/match/fc-memmingen-m1-1-fc-nuernberg-m2-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Memminger_Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_ca3ab81ce22643fafc103ef624d7bba4.setContent(html_ceb91743437c4ab19f6fa68c05a2fbd2);
+
+
+
+        circle_marker_42fe3e4cfbfff214dd499a4f9fdfcc85.bindPopup(popup_ca3ab81ce22643fafc103ef624d7bba4)
+        ;
+
+
+
+
+            circle_marker_42fe3e4cfbfff214dd499a4f9fdfcc85.bindTooltip(
+                `<div>
+                     FC Memmingen | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_0934a148ce8c40574a16028829f9bdc9 = L.circleMarker(
+                [51.559253, 7.067625],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_c3c68beea2ef85e2cbb4cb5bdff97074 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_e8a15c4f36b6541ebb8e149eafe83516 = $(`<div id="html_e8a15c4f36b6541ebb8e149eafe83516" style="width: 100.0%; height: 100.0%;">FC Schalke 04 II (West)<br>Stadion: Parkstadion<br><a href="https://www.fupa.net/match/fc-schalke-04-m2-sv-westfalia-rhynern-m1-261016/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Parkstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_c3c68beea2ef85e2cbb4cb5bdff97074.setContent(html_e8a15c4f36b6541ebb8e149eafe83516);
+
+
+
+        circle_marker_0934a148ce8c40574a16028829f9bdc9.bindPopup(popup_c3c68beea2ef85e2cbb4cb5bdff97074)
+        ;
+
+
+
+
+            circle_marker_0934a148ce8c40574a16028829f9bdc9.bindTooltip(
+                `<div>
+                     FC Schalke 04 II | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_bde18c5bfba8ba0106244c215075494b = L.circleMarker(
+                [49.3151713, 8.6423121],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_dda24808eb00c4276efefe237890de48 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_5b924b693cfd0b92500eadeaaf66d25b = $(`<div id="html_5b924b693cfd0b92500eadeaaf66d25b" style="width: 100.0%; height: 100.0%;">FC-Astoria Walldorf (Süd)<br>Stadion: Stadion im Dietmar-Hopp-Sportpark<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/159034730" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_dda24808eb00c4276efefe237890de48.setContent(html_5b924b693cfd0b92500eadeaaf66d25b);
+
+
+
+        circle_marker_bde18c5bfba8ba0106244c215075494b.bindPopup(popup_dda24808eb00c4276efefe237890de48)
+        ;
+
+
+
+
+            circle_marker_bde18c5bfba8ba0106244c215075494b.bindTooltip(
+                `<div>
+                     FC-Astoria Walldorf | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f7441e1960bab3bf643e2b29c36157d4 = L.circleMarker(
+                [50.128119, 8.723262],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_6b339088276457fde35e081d337a47b7 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_31e29280e5426dcba0d12384f1aaa854 = $(`<div id="html_31e29280e5426dcba0d12384f1aaa854" style="width: 100.0%; height: 100.0%;">FSV Frankfurt (West)<br>Stadion: BBBank Arena<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/BBBank_Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_6b339088276457fde35e081d337a47b7.setContent(html_31e29280e5426dcba0d12384f1aaa854);
+
+
+
+        circle_marker_f7441e1960bab3bf643e2b29c36157d4.bindPopup(popup_6b339088276457fde35e081d337a47b7)
+        ;
+
+
+
+
+            circle_marker_f7441e1960bab3bf643e2b29c36157d4.bindTooltip(
+                `<div>
+                     FSV Frankfurt | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_e8b837cda565cdb72ba2e47abc1120fe = L.circleMarker(
+                [52.1435218, 10.9545348],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_1476dd22d91a262c37f0d23a811f9a06 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_156e794e74c12588e67c8f1e1d84645f = $(`<div id="html_156e794e74c12588e67c8f1e1d84645f" style="width: 100.0%; height: 100.0%;">FSV Schöningen (Ost)<br>Stadion: Elm-Stadion<br><a href="https://www.fupa.net/match/fsv-schoeningen-m1-hamburger-sv-m2-261010/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/237007153" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Punkt innerhalb der Sportanlage<br>Geprüft: 2026-10-14</div>`)[0];
+                popup_1476dd22d91a262c37f0d23a811f9a06.setContent(html_156e794e74c12588e67c8f1e1d84645f);
+
+
+
+        circle_marker_e8b837cda565cdb72ba2e47abc1120fe.bindPopup(popup_1476dd22d91a262c37f0d23a811f9a06)
+        ;
+
+
+
+
+            circle_marker_e8b837cda565cdb72ba2e47abc1120fe.bindTooltip(
+                `<div>
+                     FSV Schöningen | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_7b04035335da1d4aef5388a6cc77946e = L.circleMarker(
+                [50.728539, 12.519325],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_f05d11068518a9d30ec7688d5500893d = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_2cd409b584aec273213099435b74744e = $(`<div id="html_2cd409b584aec273213099435b74744e" style="width: 100.0%; height: 100.0%;">FSV Zwickau (Ost)<br>Stadion: GGZ-Arena<br><a href="https://www.fupa.net/match/fsv-zwickau-m1-sv-tasmania-berlin-m1-261009/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/GGZ-Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_f05d11068518a9d30ec7688d5500893d.setContent(html_2cd409b584aec273213099435b74744e);
+
+
+
+        circle_marker_7b04035335da1d4aef5388a6cc77946e.bindPopup(popup_f05d11068518a9d30ec7688d5500893d)
+        ;
+
+
+
+
+            circle_marker_7b04035335da1d4aef5388a6cc77946e.bindTooltip(
+                `<div>
+                     FSV Zwickau | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_41c0d004ffe2c18e73de3586c6939f24 = L.circleMarker(
+                [48.21797, 10.09233],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_e7432a357870c0dc9bd8c7a8a2ae5ea2 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_768f17afda02018066438ba8267558f0 = $(`<div id="html_768f17afda02018066438ba8267558f0" style="width: 100.0%; height: 100.0%;">FV Illertissen (Süd)<br>Stadion: Vöhlinstadion<br><a href="https://www.fupa.net/match/fv-illertissen-m1-tsv-buchbach-m1-261016/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Vöhlinstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_e7432a357870c0dc9bd8c7a8a2ae5ea2.setContent(html_768f17afda02018066438ba8267558f0);
+
+
+
+        circle_marker_41c0d004ffe2c18e73de3586c6939f24.bindPopup(popup_e7432a357870c0dc9bd8c7a8a2ae5ea2)
+        ;
+
+
+
+
+            circle_marker_41c0d004ffe2c18e73de3586c6939f24.bindTooltip(
+                `<div>
+                     FV Illertissen | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_100e69207d75fc7a9f8bfc5d41cb153e = L.circleMarker(
+                [54.09063, 13.41472],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_b6fda2e7e4ea30476437f187fab29e3f = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_3457f219b1ff713de77100717f7eeb22 = $(`<div id="html_3457f219b1ff713de77100717f7eeb22" style="width: 100.0%; height: 100.0%;">Greifswalder FC (Ost)<br>Stadion: Volksstadion Greifswald<br><a href="https://www.fupa.net/match/greifswalder-fc-m1-fc-erzgebirge-aue-m1-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Volksstadion_Greifswald" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_b6fda2e7e4ea30476437f187fab29e3f.setContent(html_3457f219b1ff713de77100717f7eeb22);
+
+
+
+        circle_marker_100e69207d75fc7a9f8bfc5d41cb153e.bindPopup(popup_b6fda2e7e4ea30476437f187fab29e3f)
+        ;
+
+
+
+
+            circle_marker_100e69207d75fc7a9f8bfc5d41cb153e.bindTooltip(
+                `<div>
+                     Greifswalder FC | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_b3eecb628d8e4044ee277ebd4a9ea816 = L.circleMarker(
+                [51.46527778, 11.96194444],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_646540c0174a447d4fb7873e56eb5dd7 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b73e885ffe030b19e08aeeee93c9fd40 = $(`<div id="html_b73e885ffe030b19e08aeeee93c9fd40" style="width: 100.0%; height: 100.0%;">Hallescher FC (Ost)<br>Stadion: Leuna-Chemie-Stadion<br><a href="https://www.fupa.net/match/hallescher-fc-m1-rsv-eintracht-1949-m1-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Leuna-Chemie-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_646540c0174a447d4fb7873e56eb5dd7.setContent(html_b73e885ffe030b19e08aeeee93c9fd40);
+
+
+
+        circle_marker_b3eecb628d8e4044ee277ebd4a9ea816.bindPopup(popup_646540c0174a447d4fb7873e56eb5dd7)
+        ;
+
+
+
+
+            circle_marker_b3eecb628d8e4044ee277ebd4a9ea816.bindTooltip(
+                `<div>
+                     Hallescher FC | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_3384d4b0d874bdbb4779a39aa9fcca79 = L.circleMarker(
+                [53.587398, 9.969657],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_fade1d7a94a2d2375edaacfe8e296fe3 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_c6940f50c63766de6daa5839cf57a09c = $(`<div id="html_c6940f50c63766de6daa5839cf57a09c" style="width: 100.0%; height: 100.0%;">Hamburger SV II (Nord)<br>Stadion: Stadion Hoheluft<br><a href="https://www.hsv.de/teams/nachwuchs/spielorte-tickets" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_Hoheluft" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_fade1d7a94a2d2375edaacfe8e296fe3.setContent(html_c6940f50c63766de6daa5839cf57a09c);
+
+
+
+        circle_marker_3384d4b0d874bdbb4779a39aa9fcca79.bindPopup(popup_fade1d7a94a2d2375edaacfe8e296fe3)
+        ;
+
+
+
+
+            circle_marker_3384d4b0d874bdbb4779a39aa9fcca79.bindTooltip(
+                `<div>
+                     Hamburger SV II | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_1e9cb4c406e92c1de9a6dd13b9238255 = L.circleMarker(
+                [53.37920556, 7.20337222],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_0344a443aa515a80e2c31004a011088e = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4612b201941d37726eba1a821d450c58 = $(`<div id="html_4612b201941d37726eba1a821d450c58" style="width: 100.0%; height: 100.0%;">Kickers Emden (Nord)<br>Stadion: Ostfriesland-Stadion<br><a href="https://www.fupa.net/match/bsv-kickers-emden-m1-1-fc-phoenix-luebeck-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Ostfriesland-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_0344a443aa515a80e2c31004a011088e.setContent(html_4612b201941d37726eba1a821d450c58);
+
+
+
+        circle_marker_1e9cb4c406e92c1de9a6dd13b9238255.bindPopup(popup_0344a443aa515a80e2c31004a011088e)
+        ;
+
+
+
+
+            circle_marker_1e9cb4c406e92c1de9a6dd13b9238255.bindTooltip(
+                `<div>
+                     Kickers Emden | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_14a12a80c2bcaa3c0ad62220da0f617f = L.circleMarker(
+                [50.094743, 8.798646],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_258b41ffdf185e9c85704b8ec54d01b3 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_09d36a785d13238395dd702d70661ef3 = $(`<div id="html_09d36a785d13238395dd702d70661ef3" style="width: 100.0%; height: 100.0%;">Kickers Offenbach (West)<br>Stadion: Stadion am Bieberer Berg<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_am_Bieberer_Berg" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_258b41ffdf185e9c85704b8ec54d01b3.setContent(html_09d36a785d13238395dd702d70661ef3);
+
+
+
+        circle_marker_14a12a80c2bcaa3c0ad62220da0f617f.bindPopup(popup_258b41ffdf185e9c85704b8ec54d01b3)
+        ;
+
+
+
+
+            circle_marker_14a12a80c2bcaa3c0ad62220da0f617f.bindTooltip(
+                `<div>
+                     Kickers Offenbach | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_a01184082ac0fc65265faf8bf8562dba = L.circleMarker(
+                [50.9175, 6.943611],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_4ca56fd9d8b39967254685987f227324 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ad6d24d32872eff3fcb8dd9d2d477261 = $(`<div id="html_ad6d24d32872eff3fcb8dd9d2d477261" style="width: 100.0%; height: 100.0%;">SC Fortuna Köln (West)<br>Stadion: Südstadion<br><a href="https://www.fupa.net/club/sc-fortuna-koeln" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/S%C3%BCdstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-21</div>`)[0];
+                popup_4ca56fd9d8b39967254685987f227324.setContent(html_ad6d24d32872eff3fcb8dd9d2d477261);
+
+
+
+        circle_marker_a01184082ac0fc65265faf8bf8562dba.bindPopup(popup_4ca56fd9d8b39967254685987f227324)
+        ;
+
+
+
+
+            circle_marker_a01184082ac0fc65265faf8bf8562dba.bindTooltip(
+                `<div>
+                     SC Fortuna Köln | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_13aca6f6542ede57cc7311cb53da9faf = L.circleMarker(
+                [47.988968, 7.892903],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_33ab024116d80937b61f2f5e7d9eaeb3 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_bc5d781ec669ae983f111bb1e8c2bd5d = $(`<div id="html_bc5d781ec669ae983f111bb1e8c2bd5d" style="width: 100.0%; height: 100.0%;">SC Freiburg II (Süd)<br>Stadion: Dreisamstadion<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Dreisamstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_33ab024116d80937b61f2f5e7d9eaeb3.setContent(html_bc5d781ec669ae983f111bb1e8c2bd5d);
+
+
+
+        circle_marker_13aca6f6542ede57cc7311cb53da9faf.bindPopup(popup_33ab024116d80937b61f2f5e7d9eaeb3)
+        ;
+
+
+
+
+            circle_marker_13aca6f6542ede57cc7311cb53da9faf.bindTooltip(
+                `<div>
+                     SC Freiburg II | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_773ee2f2f6f86c339ec78174390eeb94 = L.circleMarker(
+                [51.73138889, 8.71083333],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_8589dbfa667aa5a64e22cf369447733a = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_8e385734b7d4db650e5c80cce043c3d1 = $(`<div id="html_8e385734b7d4db650e5c80cce043c3d1" style="width: 100.0%; height: 100.0%;">SC Paderborn 07 II (Nord)<br>Stadion: Home-Deluxe-Arena<br><a href="https://www.scp07.de/U21/U21.html" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Home-Deluxe-Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_8589dbfa667aa5a64e22cf369447733a.setContent(html_8e385734b7d4db650e5c80cce043c3d1);
+
+
+
+        circle_marker_773ee2f2f6f86c339ec78174390eeb94.bindPopup(popup_8589dbfa667aa5a64e22cf369447733a)
+        ;
+
+
+
+
+            circle_marker_773ee2f2f6f86c339ec78174390eeb94.bindTooltip(
+                `<div>
+                     SC Paderborn 07 II | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_178064ec7afbe8b37fcf38c7e35b9a06 = L.circleMarker(
+                [52.3872337, 8.9105297],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_e38a1399299a30436f1c29f01ae9d79b = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_72e9d30ba3186b3377716f07c87fad60 = $(`<div id="html_72e9d30ba3186b3377716f07c87fad60" style="width: 100.0%; height: 100.0%;">SC RW Maaslingen (Nord)<br>Stadion: Ösper-Sport-Park<br><a href="https://www.fupa.net/match/sc-rot-weiss-maaslingen-m1-sv-lippstadt-08-m1-261107/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/45070221" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Punkt innerhalb der Sportanlage<br>Geprüft: 2026-11-30</div>`)[0];
+                popup_e38a1399299a30436f1c29f01ae9d79b.setContent(html_72e9d30ba3186b3377716f07c87fad60);
+
+
+
+        circle_marker_178064ec7afbe8b37fcf38c7e35b9a06.bindPopup(popup_e38a1399299a30436f1c29f01ae9d79b)
+        ;
+
+
+
+
+            circle_marker_178064ec7afbe8b37fcf38c7e35b9a06.bindTooltip(
+                `<div>
+                     SC RW Maaslingen | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_03393b17caeb510b53742d12695b0f7e = L.circleMarker(
+                [51.883405, 8.513408],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_93f3a764be7af8f5eb74bb39455f22e0 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_7091d8bb3bdd79a03af50bf158e4ac86 = $(`<div id="html_7091d8bb3bdd79a03af50bf158e4ac86" style="width: 100.0%; height: 100.0%;">SC Verl (Nord)<br>Stadion: Sportclub Arena<br><a href="https://www.fupa.net/club/sc-verl" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Sportclub_Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-21</div>`)[0];
+                popup_93f3a764be7af8f5eb74bb39455f22e0.setContent(html_7091d8bb3bdd79a03af50bf158e4ac86);
+
+
+
+        circle_marker_03393b17caeb510b53742d12695b0f7e.bindPopup(popup_93f3a764be7af8f5eb74bb39455f22e0)
+        ;
+
+
+
+
+            circle_marker_03393b17caeb510b53742d12695b0f7e.bindTooltip(
+                `<div>
+                     SC Verl | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_9a0bd753c8a9572ef84498259fb03f7c = L.circleMarker(
+                [54.7603613, 9.4068663],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_592c9d50a18ee4aea2b2a7ef001dd75d = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_fe5b2807e6f9b0a7aab8ff32fc99d022 = $(`<div id="html_fe5b2807e6f9b0a7aab8ff32fc99d022" style="width: 100.0%; height: 100.0%;">SC Weiche Flensburg 08 (Nord)<br>Stadion: Manfred-Werner-Stadion<br><a href="https://www.fupa.net/match/sc-weiche-flensburg-08-m1-sv-drochtersenassel-m1-261016/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/159639086" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_592c9d50a18ee4aea2b2a7ef001dd75d.setContent(html_fe5b2807e6f9b0a7aab8ff32fc99d022);
+
+
+
+        circle_marker_9a0bd753c8a9572ef84498259fb03f7c.bindPopup(popup_592c9d50a18ee4aea2b2a7ef001dd75d)
+        ;
+
+
+
+
+            circle_marker_9a0bd753c8a9572ef84498259fb03f7c.bindTooltip(
+                `<div>
+                     SC Weiche Flensburg 08 | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_835c95b84b3ed663f6de2baf57aeb7e0 = L.circleMarker(
+                [48.979865, 9.394126],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_a7aeaafb5bbc74929e4eb0486f6904fc = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_19efe78e1b6e9646f7a3b8d1318131e3 = $(`<div id="html_19efe78e1b6e9646f7a3b8d1318131e3" style="width: 100.0%; height: 100.0%;">SG Sonnenhof Großaspach (Süd)<br>Stadion: WIRmachenDRUCK Arena<br><a href="https://de.wikipedia.org/wiki/3._Fu%C3%9Fball-Liga_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/WIRmachenDRUCK_Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_a7aeaafb5bbc74929e4eb0486f6904fc.setContent(html_19efe78e1b6e9646f7a3b8d1318131e3);
+
+
+
+        circle_marker_835c95b84b3ed663f6de2baf57aeb7e0.bindPopup(popup_a7aeaafb5bbc74929e4eb0486f6904fc)
+        ;
+
+
+
+
+            circle_marker_835c95b84b3ed663f6de2baf57aeb7e0.bindTooltip(
+                `<div>
+                     SG Sonnenhof Großaspach | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_45d75410bbe5f51c2afff4fd0673333e = L.circleMarker(
+                [49.134918, 9.203432],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_a9d1f3cb2fe61c4ded44116395cdf7c3 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_be4d90e7d2d223b00007946543bf0e21 = $(`<div id="html_be4d90e7d2d223b00007946543bf0e21" style="width: 100.0%; height: 100.0%;">SGV Heilbronn-Freiberg (Süd)<br>Stadion: Frankenstadion Heilbronn<br><a href="https://www.fupa.net/match/sgv-heilbronn-freiberg-m1-sg-barockstadt-fulda-lehnerz-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Frankenstadion_Heilbronn" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_a9d1f3cb2fe61c4ded44116395cdf7c3.setContent(html_be4d90e7d2d223b00007946543bf0e21);
+
+
+
+        circle_marker_45d75410bbe5f51c2afff4fd0673333e.bindPopup(popup_a9d1f3cb2fe61c4ded44116395cdf7c3)
+        ;
+
+
+
+
+            circle_marker_45d75410bbe5f51c2afff4fd0673333e.bindTooltip(
+                `<div>
+                     SGV Heilbronn-Freiberg | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_8a9ee09b8d7f37c11410624402b32744 = L.circleMarker(
+                [53.0913877, 8.0580029],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_d7a36052a6e6d22ab18dabd93ed9afaa = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_67245ea898a5021a979db878682c685b = $(`<div id="html_67245ea898a5021a979db878682c685b" style="width: 100.0%; height: 100.0%;">SSV Jeddeloh (Nord)<br>Stadion: HASKAMP-Arena<br><a href="https://www.fupa.net/match/ssv-jeddeloh-m1-vfb-luebeck-m1-261012/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/1121559196" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_d7a36052a6e6d22ab18dabd93ed9afaa.setContent(html_67245ea898a5021a979db878682c685b);
+
+
+
+        circle_marker_8a9ee09b8d7f37c11410624402b32744.bindPopup(popup_d7a36052a6e6d22ab18dabd93ed9afaa)
+        ;
+
+
+
+
+            circle_marker_8a9ee09b8d7f37c11410624402b32744.bindTooltip(
+                `<div>
+                     SSV Jeddeloh | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_2567e96cf18a15ab2d655c186de4df57 = L.circleMarker(
+                [50.777782875, 6.908318275],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_fe0a875a42844047617bd21cf8c4ff50 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4107ee065aa7091ead24d2d156f62814 = $(`<div id="html_4107ee065aa7091ead24d2d156f62814" style="width: 100.0%; height: 100.0%;">SSV Merten (West)<br>Stadion: MerKur Arena<br><a href="https://www.fupa.net/club/ssv-merten" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/30120643" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-11-16</div>`)[0];
+                popup_fe0a875a42844047617bd21cf8c4ff50.setContent(html_4107ee065aa7091ead24d2d156f62814);
+
+
+
+        circle_marker_2567e96cf18a15ab2d655c186de4df57.bindPopup(popup_fe0a875a42844047617bd21cf8c4ff50)
+        ;
+
+
+
+
+            circle_marker_2567e96cf18a15ab2d655c186de4df57.bindTooltip(
+                `<div>
+                     SSV Merten | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_dab95a69eac7e70d2909413950bdde33 = L.circleMarker(
+                [48.404503, 10.009542],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_1389579c8c1ed52b9002824c9ef00abb = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ac5b24afc1577d01986589e100a21e26 = $(`<div id="html_ac5b24afc1577d01986589e100a21e26" style="width: 100.0%; height: 100.0%;">SSV Ulm 1846 (Süd)<br>Stadion: Donaustadion<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Donaustadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_1389579c8c1ed52b9002824c9ef00abb.setContent(html_ac5b24afc1577d01986589e100a21e26);
+
+
+
+        circle_marker_dab95a69eac7e70d2909413950bdde33.bindPopup(popup_1389579c8c1ed52b9002824c9ef00abb)
+        ;
+
+
+
+
+            circle_marker_dab95a69eac7e70d2909413950bdde33.bindTooltip(
+                `<div>
+                     SSV Ulm 1846 | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_2684089ae553ca6542a77a9aacbb87e4 = L.circleMarker(
+                [53.038495, 8.643092],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_e5ae110db8f1a72ec28c9aa1357aed73 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_590c8f06c1860678be77467c325442e0 = $(`<div id="html_590c8f06c1860678be77467c325442e0" style="width: 100.0%; height: 100.0%;">SV Atlas Delmenhorst (Nord)<br>Stadion: Stadion an der Düsternortstraße<br><a href="https://www.fupa.net/match/sv-atlas-delmenhorst-m1-bremer-sv-m1-261016/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Städtisches_Stadion_an_der_Düsternortstraße" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_e5ae110db8f1a72ec28c9aa1357aed73.setContent(html_590c8f06c1860678be77467c325442e0);
+
+
+
+        circle_marker_2684089ae553ca6542a77a9aacbb87e4.bindPopup(popup_e5ae110db8f1a72ec28c9aa1357aed73)
+        ;
+
+
+
+
+            circle_marker_2684089ae553ca6542a77a9aacbb87e4.bindTooltip(
+                `<div>
+                     SV Atlas Delmenhorst | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_37dc1d749e56e5789e2c6e9d2c1fd7fc = L.circleMarker(
+                [53.7038101, 9.3804659],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_e0a82bf1cd6768c68857f995fb320d40 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_de8bae0e1dd7a37402f004abc0366709 = $(`<div id="html_de8bae0e1dd7a37402f004abc0366709" style="width: 100.0%; height: 100.0%;">SV Drochtersen/Assel (Nord)<br>Stadion: Kehdinger Stadion<br><a href="https://www.fupa.net/match/sv-drochtersenassel-m1-sv-todesfelde-m1-261024/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/1110584842" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_e0a82bf1cd6768c68857f995fb320d40.setContent(html_de8bae0e1dd7a37402f004abc0366709);
+
+
+
+        circle_marker_37dc1d749e56e5789e2c6e9d2c1fd7fc.bindPopup(popup_e0a82bf1cd6768c68857f995fb320d40)
+        ;
+
+
+
+
+            circle_marker_37dc1d749e56e5789e2c6e9d2c1fd7fc.bindTooltip(
+                `<div>
+                     SV Drochtersen/Assel | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_2597b1a75bfbeb4bcefdc5b110c68c9e = L.circleMarker(
+                [49.76805556, 6.64777778],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_8fdf8787c1e5b18b2165042939529e61 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_9757eabdc140525a4a93959bb1592490 = $(`<div id="html_9757eabdc140525a4a93959bb1592490" style="width: 100.0%; height: 100.0%;">SV Eintracht Trier (West)<br>Stadion: Moselstadion<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Moselstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_8fdf8787c1e5b18b2165042939529e61.setContent(html_9757eabdc140525a4a93959bb1592490);
+
+
+
+        circle_marker_2597b1a75bfbeb4bcefdc5b110c68c9e.bindPopup(popup_8fdf8787c1e5b18b2165042939529e61)
+        ;
+
+
+
+
+            circle_marker_2597b1a75bfbeb4bcefdc5b110c68c9e.bindTooltip(
+                `<div>
+                     SV Eintracht Trier | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_8a035263bcc4fd836775d048a98a1a44 = L.circleMarker(
+                [53.0451417, 8.8986259],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_75aad5f1d4a10ebb538c937021935ff6 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_c17314567170137f6aa5caaa02418cc6 = $(`<div id="html_c17314567170137f6aa5caaa02418cc6" style="width: 100.0%; height: 100.0%;">SV Hemelingen (Nord)<br>Stadion: Sportplatz Hemelingen<br><a href="https://www.svhemelingen.de/kontakt/index.php?dynamisch=1" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/233064866" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Punkt innerhalb der Sportanlage<br>Geprüft: 2026-10-14</div>`)[0];
+                popup_75aad5f1d4a10ebb538c937021935ff6.setContent(html_c17314567170137f6aa5caaa02418cc6);
+
+
+
+        circle_marker_8a035263bcc4fd836775d048a98a1a44.bindPopup(popup_75aad5f1d4a10ebb538c937021935ff6)
+        ;
+
+
+
+
+            circle_marker_8a035263bcc4fd836775d048a98a1a44.bindTooltip(
+                `<div>
+                     SV Hemelingen | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_cba8f1deea34aa0dacebb5841e67c898 = L.circleMarker(
+                [49.33208333, 8.64766667],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_5037a8e36bf1d99231fab0be37239897 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_100be5c7d54e086f2435847d2f760d01 = $(`<div id="html_100be5c7d54e086f2435847d2f760d01" style="width: 100.0%; height: 100.0%;">SV Sandhausen (Süd)<br>Stadion: Hardtwaldstadion<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Hardtwaldstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_5037a8e36bf1d99231fab0be37239897.setContent(html_100be5c7d54e086f2435847d2f760d01);
+
+
+
+        circle_marker_cba8f1deea34aa0dacebb5841e67c898.bindPopup(popup_5037a8e36bf1d99231fab0be37239897)
+        ;
+
+
+
+
+            circle_marker_cba8f1deea34aa0dacebb5841e67c898.bindTooltip(
+                `<div>
+                     SV Sandhausen | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_d0778e81d3d8ed013f024d0ea6a99ebe = L.circleMarker(
+                [53.53613, 8.09622],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_cd4deee9cb42cf86814f58c5d8b808db = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_6a7dfa5699e6304181de5a57861d3baa = $(`<div id="html_6a7dfa5699e6304181de5a57861d3baa" style="width: 100.0%; height: 100.0%;">SV Wilhelmshaven (Nord)<br>Stadion: Jadestadion<br><a href="https://www.fupa.net/club/sv-wilhelmshaven" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Jadestadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-11-16</div>`)[0];
+                popup_cd4deee9cb42cf86814f58c5d8b808db.setContent(html_6a7dfa5699e6304181de5a57861d3baa);
+
+
+
+        circle_marker_d0778e81d3d8ed013f024d0ea6a99ebe.bindPopup(popup_cd4deee9cb42cf86814f58c5d8b808db)
+        ;
+
+
+
+
+            circle_marker_d0778e81d3d8ed013f024d0ea6a99ebe.bindTooltip(
+                `<div>
+                     SV Wilhelmshaven | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_82fa7401eb961262059a5880ee2b124f = L.circleMarker(
+                [51.4785523, 7.0694301],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_5cb64ba60990d6284c245733e74e7e1d = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_507488fd91bb7c477f01b5627891bf5e = $(`<div id="html_507488fd91bb7c477f01b5627891bf5e" style="width: 100.0%; height: 100.0%;">SpVg Schonnebeck (West)<br>Stadion: Schetters Busch<br><a href="https://www.sv-schonnebeck.com/verein/schetters-busch" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/25008774" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_5cb64ba60990d6284c245733e74e7e1d.setContent(html_507488fd91bb7c477f01b5627891bf5e);
+
+
+
+        circle_marker_82fa7401eb961262059a5880ee2b124f.bindPopup(popup_5cb64ba60990d6284c245733e74e7e1d)
+        ;
+
+
+
+
+            circle_marker_82fa7401eb961262059a5880ee2b124f.bindTooltip(
+                `<div>
+                     SpVg Schonnebeck | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_63f43c7ce77def5de0d8b8fdaed8f326 = L.circleMarker(
+                [49.945331, 11.587192],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_d4fa799e8ea6a4c3d09bd4bc722a6dad = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_766853b56b9d9acc0711e23d6db03877 = $(`<div id="html_766853b56b9d9acc0711e23d6db03877" style="width: 100.0%; height: 100.0%;">SpVgg Bayreuth (Ost)<br>Stadion: Hans-Walter-Wild-Stadion<br><a href="https://www.fupa.net/match/spvgg-bayreuth-m1-vfb-eichstaett-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Hans-Walter-Wild-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_d4fa799e8ea6a4c3d09bd4bc722a6dad.setContent(html_766853b56b9d9acc0711e23d6db03877);
+
+
+
+        circle_marker_63f43c7ce77def5de0d8b8fdaed8f326.bindPopup(popup_d4fa799e8ea6a4c3d09bd4bc722a6dad)
+        ;
+
+
+
+
+            circle_marker_63f43c7ce77def5de0d8b8fdaed8f326.bindTooltip(
+                `<div>
+                     SpVgg Bayreuth | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_0add2ccc2913643cf695db924b18fcdf = L.circleMarker(
+                [48.073791, 11.615835],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_e967128e9c7e3839fd5279b8233dba9f = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_346e7aed6bc82496fcba1e1a8422064b = $(`<div id="html_346e7aed6bc82496fcba1e1a8422064b" style="width: 100.0%; height: 100.0%;">SpVgg Unterhaching (Süd)<br>Stadion: Uhlsport Park<br><a href="https://www.fupa.net/match/spvgg-unterhaching-m1-tsv-landsberg-m1-261013/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Sportpark_Unterhaching" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_e967128e9c7e3839fd5279b8233dba9f.setContent(html_346e7aed6bc82496fcba1e1a8422064b);
+
+
+
+        circle_marker_0add2ccc2913643cf695db924b18fcdf.bindPopup(popup_e967128e9c7e3839fd5279b8233dba9f)
+        ;
+
+
+
+
+            circle_marker_0add2ccc2913643cf695db924b18fcdf.bindTooltip(
+                `<div>
+                     SpVgg Unterhaching | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_33335123006b112a9d1aa9fd14ce6fa1 = L.circleMarker(
+                [50.85222222, 8.02611111],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_839158aa4ecefa65d392dbf7438544f4 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_a5ecf110b52914241741268fe81887c7 = $(`<div id="html_a5ecf110b52914241741268fe81887c7" style="width: 100.0%; height: 100.0%;">Sportfreunde Siegen (West)<br>Stadion: Leimbachstadion<br><a href="https://www.fupa.net/match/sportfreunde-siegen-m1-sc-rot-weiss-oberhausen-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Leimbachstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_839158aa4ecefa65d392dbf7438544f4.setContent(html_a5ecf110b52914241741268fe81887c7);
+
+
+
+        circle_marker_33335123006b112a9d1aa9fd14ce6fa1.bindPopup(popup_839158aa4ecefa65d392dbf7438544f4)
+        ;
+
+
+
+
+            circle_marker_33335123006b112a9d1aa9fd14ce6fa1.bindTooltip(
+                `<div>
+                     Sportfreunde Siegen | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_5406e6b1590a9b47b684905e431615e2 = L.circleMarker(
+                [48.754001, 9.188316],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_700d0f8821d4c2ad8a9675be81273a4a = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4e73fa7244ad1e13b60171a0a99aa15f = $(`<div id="html_4e73fa7244ad1e13b60171a0a99aa15f" style="width: 100.0%; height: 100.0%;">Stuttgarter Kickers (Süd)<br>Stadion: Gazi-Stadion auf der Waldau<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Gazi-Stadion_auf_der_Waldau" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_700d0f8821d4c2ad8a9675be81273a4a.setContent(html_4e73fa7244ad1e13b60171a0a99aa15f);
+
+
+
+        circle_marker_5406e6b1590a9b47b684905e431615e2.bindPopup(popup_700d0f8821d4c2ad8a9675be81273a4a)
+        ;
+
+
+
+
+            circle_marker_5406e6b1590a9b47b684905e431615e2.bindTooltip(
+                `<div>
+                     Stuttgarter Kickers | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_dd5bd3719bde56815b658ce36fb6359f = L.circleMarker(
+                [48.9415880125, 9.41259205],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_05f6d97d460fd5ad10beace01fd4969d = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_a2b3914df0e6abb3a34d30219ec41497 = $(`<div id="html_a2b3914df0e6abb3a34d30219ec41497" style="width: 100.0%; height: 100.0%;">TSG Backnang (Süd)<br>Stadion: ELCO Arena (Etzwiesenstadion)<br><a href="https://www.fupa.net/club/tsg-backnang" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/41285560" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-21</div>`)[0];
+                popup_05f6d97d460fd5ad10beace01fd4969d.setContent(html_a2b3914df0e6abb3a34d30219ec41497);
+
+
+
+        circle_marker_dd5bd3719bde56815b658ce36fb6359f.bindPopup(popup_05f6d97d460fd5ad10beace01fd4969d)
+        ;
+
+
+
+
+            circle_marker_dd5bd3719bde56815b658ce36fb6359f.bindTooltip(
+                `<div>
+                     TSG Backnang | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_a5eafadcadacbd7b2fc7494c4016eb8b = L.circleMarker(
+                [48.110996, 11.574472],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_3c9f87b036db07aeeb6b800747f2df87 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_afce20d6de0688e0fda4b01e3c49f784 = $(`<div id="html_afce20d6de0688e0fda4b01e3c49f784" style="width: 100.0%; height: 100.0%;">TSV 1860 München (Süd)<br>Stadion: Grünwalder Stadion<br><a href="https://www.fupa.net/match/tsv-1860-muenchen-m1-spvgg-bayreuth-m1-261013/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Städtisches_Stadion_an_der_Grünwalder_Straße" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_3c9f87b036db07aeeb6b800747f2df87.setContent(html_afce20d6de0688e0fda4b01e3c49f784);
+
+
+
+        circle_marker_a5eafadcadacbd7b2fc7494c4016eb8b.bindPopup(popup_3c9f87b036db07aeeb6b800747f2df87)
+        ;
+
+
+
+
+            circle_marker_a5eafadcadacbd7b2fc7494c4016eb8b.bindTooltip(
+                `<div>
+                     TSV 1860 München | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_56da7f1871627f3b8a1199091ad8bc40 = L.circleMarker(
+                [48.064116, 12.235594],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_f077195825bc6e801fbc02c9d023366e = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_9effb4a149275964f1eabe691d2fcfcb = $(`<div id="html_9effb4a149275964f1eabe691d2fcfcb" style="width: 100.0%; height: 100.0%;">TSV 1880 Wasserburg (Süd)<br>Stadion: Altstadt Stadion an der Landwehrstraße<br><a href="https://www.fupa.net/club/tsv-1880-wasserburg" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://fussball-wasserburg.de/club/spielstaetten/" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-11-26</div>`)[0];
+                popup_f077195825bc6e801fbc02c9d023366e.setContent(html_9effb4a149275964f1eabe691d2fcfcb);
+
+
+
+        circle_marker_56da7f1871627f3b8a1199091ad8bc40.bindPopup(popup_f077195825bc6e801fbc02c9d023366e)
+        ;
+
+
+
+
+            circle_marker_56da7f1871627f3b8a1199091ad8bc40.bindTooltip(
+                `<div>
+                     TSV 1880 Wasserburg | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_a943209831dde468f58945310e8e0fa7 = L.circleMarker(
+                [48.31495021, 12.2758913],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_7f1ee0781941901740416e10e01bffaf = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_be4679440d4e8e3254d73daa9d1a5c87 = $(`<div id="html_be4679440d4e8e3254d73daa9d1a5c87" style="width: 100.0%; height: 100.0%;">TSV Buchbach (Süd)<br>Stadion: SMR-Arena<br><a href="https://www.fupa.net/match/tsv-buchbach-m1-fc-augsburg-m2-261013/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/SMR-Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_7f1ee0781941901740416e10e01bffaf.setContent(html_be4679440d4e8e3254d73daa9d1a5c87);
+
+
+
+        circle_marker_a943209831dde468f58945310e8e0fa7.bindPopup(popup_7f1ee0781941901740416e10e01bffaf)
+        ;
+
+
+
+
+            circle_marker_a943209831dde468f58945310e8e0fa7.bindTooltip(
+                `<div>
+                     TSV Buchbach | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_d57b96a351daae0616d20a0504a76072 = L.circleMarker(
+                [50.826857, 9.004787],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_952542b21bf1905a00003c515b966073 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_86c112bb17b587204bb4a938d54cf10b = $(`<div id="html_86c112bb17b587204bb4a938d54cf10b" style="width: 100.0%; height: 100.0%;">TSV Eintracht Stadtallendorf (Ost)<br>Stadion: Herrenwaldstadion<br><a href="https://www.fupa.net/club/tsv-eintracht-stadtallendorf" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Herrenwaldstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_952542b21bf1905a00003c515b966073.setContent(html_86c112bb17b587204bb4a938d54cf10b);
+
+
+
+        circle_marker_d57b96a351daae0616d20a0504a76072.bindPopup(popup_952542b21bf1905a00003c515b966073)
+        ;
+
+
+
+
+            circle_marker_d57b96a351daae0616d20a0504a76072.bindTooltip(
+                `<div>
+                     TSV Eintracht Stadtallendorf | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_c9793a6cfd7f9bc2e646d58d2a0e9a45 = L.circleMarker(
+                [52.360018, 9.731219],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_8b81111f0386e8efe84171a572a99197 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_803877c43cd4652e08d485122ef0b079 = $(`<div id="html_803877c43cd4652e08d485122ef0b079" style="width: 100.0%; height: 100.0%;">TSV Havelse (Nord)<br>Stadion: Heinz-von-Heiden-Arena<br><a href="https://de.wikipedia.org/wiki/3._Fu%C3%9Fball-Liga_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Heinz-von-Heiden-Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_8b81111f0386e8efe84171a572a99197.setContent(html_803877c43cd4652e08d485122ef0b079);
+
+
+
+        circle_marker_c9793a6cfd7f9bc2e646d58d2a0e9a45.bindPopup(popup_8b81111f0386e8efe84171a572a99197)
+        ;
+
+
+
+
+            circle_marker_c9793a6cfd7f9bc2e646d58d2a0e9a45.bindTooltip(
+                `<div>
+                     TSV Havelse | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_a93d9c7a8493c10ef5e2c4b5da98fa9d = L.circleMarker(
+                [50.01424, 8.22515],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_655739238f8de97334b5eac573924fc9 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_6afd125e5e20a93f6a5d3ffc53a0eb3e = $(`<div id="html_6afd125e5e20a93f6a5d3ffc53a0eb3e" style="width: 100.0%; height: 100.0%;">TSV Schott Mainz (West)<br>Stadion: Bezirkssportanlage Mainz-Mombach<br><a href="https://www.fupa.net/club/tsv-schott-mainz" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/1531109957" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Punkt innerhalb der Sportanlage<br>Geprüft: 2026-10-21</div>`)[0];
+                popup_655739238f8de97334b5eac573924fc9.setContent(html_6afd125e5e20a93f6a5d3ffc53a0eb3e);
+
+
+
+        circle_marker_a93d9c7a8493c10ef5e2c4b5da98fa9d.bindPopup(popup_655739238f8de97334b5eac573924fc9)
+        ;
+
+
+
+
+            circle_marker_a93d9c7a8493c10ef5e2c4b5da98fa9d.bindTooltip(
+                `<div>
+                     TSV Schott Mainz | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_42e779f866219930706f6f87d49fe097 = L.circleMarker(
+                [48.35541667, 10.87611111],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_27909190c5292d1ba4170776b035346e = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_fff60da24e8918e8e17cf3809190a9e1 = $(`<div id="html_fff60da24e8918e8e17cf3809190a9e1" style="width: 100.0%; height: 100.0%;">TSV Schwaben Augsburg (Süd)<br>Stadion: Rosenaustadion<br><a href="https://www.fupa.net/match/tsv-schwaben-augsburg-m1-tsv-aubstadt-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Rosenaustadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_27909190c5292d1ba4170776b035346e.setContent(html_fff60da24e8918e8e17cf3809190a9e1);
+
+
+
+        circle_marker_42e779f866219930706f6f87d49fe097.bindPopup(popup_27909190c5292d1ba4170776b035346e)
+        ;
+
+
+
+
+            circle_marker_42e779f866219930706f6f87d49fe097.bindTooltip(
+                `<div>
+                     TSV Schwaben Augsburg | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_6bd285a0e4fbfe1a964ed68269eee2fe = L.circleMarker(
+                [50.741305, 8.19008],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_6562a04863af8c557bbae81670a11c2f = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_d804d8c2222ba420363e52fe99f3d31c = $(`<div id="html_d804d8c2222ba420363e52fe99f3d31c" style="width: 100.0%; height: 100.0%;">TSV Steinbach Haiger (West)<br>Stadion: Sportzentrum Haarwasen Haiger<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_S%C3%BCdwest_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/750296487" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Punkt innerhalb der Sportanlage<br>Geprüft: 2026-10-14</div>`)[0];
+                popup_6562a04863af8c557bbae81670a11c2f.setContent(html_d804d8c2222ba420363e52fe99f3d31c);
+
+
+
+        circle_marker_6bd285a0e4fbfe1a964ed68269eee2fe.bindPopup(popup_6562a04863af8c557bbae81670a11c2f)
+        ;
+
+
+
+
+            circle_marker_6bd285a0e4fbfe1a964ed68269eee2fe.bindTooltip(
+                `<div>
+                     TSV Steinbach Haiger | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_476075d55a6f612972d8858146edc24d = L.circleMarker(
+                [49.2607264, 8.4047601],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_26e81b5f7ec6b2afe4fdc9760f7f2da5 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_79aaf207f2f1d0e763ddd78659f446cd = $(`<div id="html_79aaf207f2f1d0e763ddd78659f446cd" style="width: 100.0%; height: 100.0%;">TuS Mechtersheim (Süd)<br>Stadion: Stadion an der Kirschenallee<br><a href="https://www.fupa.net/club/tus-mechtersheim" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/118395325" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_26e81b5f7ec6b2afe4fdc9760f7f2da5.setContent(html_79aaf207f2f1d0e763ddd78659f446cd);
+
+
+
+        circle_marker_476075d55a6f612972d8858146edc24d.bindPopup(popup_26e81b5f7ec6b2afe4fdc9760f7f2da5)
+        ;
+
+
+
+
+            circle_marker_476075d55a6f612972d8858146edc24d.bindTooltip(
+                `<div>
+                     TuS Mechtersheim | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_3bad33b137019e1617c090072a5bd1ab = L.circleMarker(
+                [52.3663274, 14.0352782],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_4f31ea85dd87249121ff1d2c0a8ca1b0 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_49c3a4f271175974c3d1c9b3d3779e78 = $(`<div id="html_49c3a4f271175974c3d1c9b3d3779e78" style="width: 100.0%; height: 100.0%;">VSG Altglienicke (Ost)<br>Stadion: Spree-Arena<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_Nordost_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/96391455" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Punkt innerhalb der Sportanlage<br>Geprüft: 2026-10-14</div>`)[0];
+                popup_4f31ea85dd87249121ff1d2c0a8ca1b0.setContent(html_49c3a4f271175974c3d1c9b3d3779e78);
+
+
+
+        circle_marker_3bad33b137019e1617c090072a5bd1ab.bindPopup(popup_4f31ea85dd87249121ff1d2c0a8ca1b0)
+        ;
+
+
+
+
+            circle_marker_3bad33b137019e1617c090072a5bd1ab.bindTooltip(
+                `<div>
+                     VSG Altglienicke | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_8a3b6377d112a6de0e18d3f6c34f58f1 = L.circleMarker(
+                [51.162561, 6.951492],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_7943fe8f4bd659e9068e6d14fdd81d3e = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_8f1a94cb7dba7df73c036980e82c4404 = $(`<div id="html_8f1a94cb7dba7df73c036980e82c4404" style="width: 100.0%; height: 100.0%;">VfB 03 Hilden (West)<br>Stadion: Stadion am Bandsbusch<br><a href="https://www.vfb-hilden.de/details-registrierung/vfb-03-hilden-1-fc-bocholt-regionalliga-west" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_am_Bandsbusch" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_7943fe8f4bd659e9068e6d14fdd81d3e.setContent(html_8f1a94cb7dba7df73c036980e82c4404);
+
+
+
+        circle_marker_8a3b6377d112a6de0e18d3f6c34f58f1.bindPopup(popup_7943fe8f4bd659e9068e6d14fdd81d3e)
+        ;
+
+
+
+
+            circle_marker_8a3b6377d112a6de0e18d3f6c34f58f1.bindTooltip(
+                `<div>
+                     VfB 03 Hilden | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_6f7dc4d33d069d47ad927e8fbd57e72d = L.circleMarker(
+                [48.8877505, 11.1922818],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_b5d4f25994129c0cd706a966464c188b = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_8e830c7d9784ac67b52ddc751a942760 = $(`<div id="html_8e830c7d9784ac67b52ddc751a942760" style="width: 100.0%; height: 100.0%;">VfB Eichstätt (Süd)<br>Stadion: Hirsch-Sportpark<br><a href="https://www.vfb-eichstaett.de/stadion" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/652930200" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_b5d4f25994129c0cd706a966464c188b.setContent(html_8e830c7d9784ac67b52ddc751a942760);
+
+
+
+        circle_marker_6f7dc4d33d069d47ad927e8fbd57e72d.bindPopup(popup_b5d4f25994129c0cd706a966464c188b)
+        ;
+
+
+
+
+            circle_marker_6f7dc4d33d069d47ad927e8fbd57e72d.bindTooltip(
+                `<div>
+                     VfB Eichstätt | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_62161859abafb3ab1014d23e23eceaa9 = L.circleMarker(
+                [51.87636389, 11.05009722],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_a93aee62bd69fa376ae53a59fa25ea1a = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4d44717ce3c8b29cd9a7e6b88ced1088 = $(`<div id="html_4d44717ce3c8b29cd9a7e6b88ced1088" style="width: 100.0%; height: 100.0%;">VfB Germania Halberstadt (Ost)<br>Stadion: Friedensstadion<br><a href="https://www.fupa.net/club/vfb-germania-halberstadt" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Friedensstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_a93aee62bd69fa376ae53a59fa25ea1a.setContent(html_4d44717ce3c8b29cd9a7e6b88ced1088);
+
+
+
+        circle_marker_62161859abafb3ab1014d23e23eceaa9.bindPopup(popup_a93aee62bd69fa376ae53a59fa25ea1a)
+        ;
+
+
+
+
+            circle_marker_62161859abafb3ab1014d23e23eceaa9.bindTooltip(
+                `<div>
+                     VfB Germania Halberstadt | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_046d8491b9e0d5eb60825aee2d44072b = L.circleMarker(
+                [53.88111111, 10.66888889],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_3538f3e3d18f2cdc6a7702dbbe7fd798 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_d48708589936bd177d29bf0f04d2fa1e = $(`<div id="html_d48708589936bd177d29bf0f04d2fa1e" style="width: 100.0%; height: 100.0%;">VfB Lübeck (Nord)<br>Stadion: Stadion an der Lohmühle<br><a href="https://www.fupa.net/match/vfb-luebeck-m1-fc-st-pauli-m2-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Stadion_an_der_Lohmühle" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_3538f3e3d18f2cdc6a7702dbbe7fd798.setContent(html_d48708589936bd177d29bf0f04d2fa1e);
+
+
+
+        circle_marker_046d8491b9e0d5eb60825aee2d44072b.bindPopup(popup_3538f3e3d18f2cdc6a7702dbbe7fd798)
+        ;
+
+
+
+
+            circle_marker_046d8491b9e0d5eb60825aee2d44072b.bindTooltip(
+                `<div>
+                     VfB Lübeck | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_196a78813097adbd71e9507428921aaf = L.circleMarker(
+                [53.12916667, 8.20638889],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_45463227c8a732689f4f1655cc6070fa = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_159aeabcc8188f42ddb54017a0d096a2 = $(`<div id="html_159aeabcc8188f42ddb54017a0d096a2" style="width: 100.0%; height: 100.0%;">VfB Oldenburg (Nord)<br>Stadion: Marschweg-Stadion<br><a href="https://www.fupa.net/match/vfb-oldenburg-m1-bsv-kickers-emden-m1-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Marschweg-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_45463227c8a732689f4f1655cc6070fa.setContent(html_159aeabcc8188f42ddb54017a0d096a2);
+
+
+
+        circle_marker_196a78813097adbd71e9507428921aaf.bindPopup(popup_45463227c8a732689f4f1655cc6070fa)
+        ;
+
+
+
+
+            circle_marker_196a78813097adbd71e9507428921aaf.bindTooltip(
+                `<div>
+                     VfB Oldenburg | Nord
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_8fc34f59b9692c9ef32000809b3ede60 = L.circleMarker(
+                [51.522, 7.1719],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_ea49a2955c737e31ee42322748bb3f94 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_dc9c1ffbc14e24723ac89c09708ced7d = $(`<div id="html_dc9c1ffbc14e24723ac89c09708ced7d" style="width: 100.0%; height: 100.0%;">VfL Bochum II (West)<br>Stadion: Mondpalast-Arena<br><a href="https://www.vfl-bochum.de/aktuelles/2026/10/talentwerk-wochenende-u21-u19-und-u17-am-sonntag-gefordert/" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Mondpalast-Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_ea49a2955c737e31ee42322748bb3f94.setContent(html_dc9c1ffbc14e24723ac89c09708ced7d);
+
+
+
+        circle_marker_8fc34f59b9692c9ef32000809b3ede60.bindPopup(popup_ea49a2955c737e31ee42322748bb3f94)
+        ;
+
+
+
+
+            circle_marker_8fc34f59b9692c9ef32000809b3ede60.bindTooltip(
+                `<div>
+                     VfL Bochum II | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_21ce9c8f3de746e076b602a1a23752bc = L.circleMarker(
+                [48.840545, 10.072193],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_93ab25c9b83cda5d51acabb9e792ae80 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_23f23f06eee84b13a4119717650b1f26 = $(`<div id="html_23f23f06eee84b13a4119717650b1f26" style="width: 100.0%; height: 100.0%;">VfR Aalen (Süd)<br>Stadion: Bediani-Arena<br><a href="https://www.fupa.net/match/vfr-aalen-m1-fc-astoria-walldorf-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Bediani-Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_93ab25c9b83cda5d51acabb9e792ae80.setContent(html_23f23f06eee84b13a4119717650b1f26);
+
+
+
+        circle_marker_21ce9c8f3de746e076b602a1a23752bc.bindPopup(popup_93ab25c9b83cda5d51acabb9e792ae80)
+        ;
+
+
+
+
+            circle_marker_21ce9c8f3de746e076b602a1a23752bc.bindTooltip(
+                `<div>
+                     VfR Aalen | Süd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_45a567b8582407d3c503286bc966d137 = L.circleMarker(
+                [51.6379505, 7.8679407],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_56b57d358de8869f3ea96f0bc06fb343 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_13c9914b16b2821edcd8d167ddffced3 = $(`<div id="html_13c9914b16b2821edcd8d167ddffced3" style="width: 100.0%; height: 100.0%;">Westfalia Rhynern (West)<br>Stadion: Kümpel+Hellmeister Arena<br><a href="https://www.westfalia-rhynern.de/verein/ueber-den-verein/sportstaetten" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://www.openstreetmap.org/way/992009922" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_56b57d358de8869f3ea96f0bc06fb343.setContent(html_13c9914b16b2821edcd8d167ddffced3);
+
+
+
+        circle_marker_45a567b8582407d3c503286bc966d137.bindPopup(popup_56b57d358de8869f3ea96f0bc06fb343)
+        ;
+
+
+
+
+            circle_marker_45a567b8582407d3c503286bc966d137.bindTooltip(
+                `<div>
+                     Westfalia Rhynern | West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_197afca50dea0716c84f1b513d2b3ba4 = L.circleMarker(
+                [51.053611, 12.283056],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_da07c884ebe7428f6d97699999654167 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_174e9f8c8d71c3e10e01750e3931e561 = $(`<div id="html_174e9f8c8d71c3e10e01750e3931e561" style="width: 100.0%; height: 100.0%;">ZFC Meuselwitz (Ost)<br>Stadion: bluechip-Arena<br><a href="https://www.fupa.net/club/zfc-meuselwitz" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Bluechip-Arena" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-21</div>`)[0];
+                popup_da07c884ebe7428f6d97699999654167.setContent(html_174e9f8c8d71c3e10e01750e3931e561);
+
+
+
+        circle_marker_197afca50dea0716c84f1b513d2b3ba4.bindPopup(popup_da07c884ebe7428f6d97699999654167)
+        ;
+
+
+
+
+            circle_marker_197afca50dea0716c84f1b513d2b3ba4.bindTooltip(
+                `<div>
+                     ZFC Meuselwitz | Ost
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_850bc53feaf2ec3e10abf68656075be3 = L.circleMarker(
+                [49.434697, 7.776466],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_e6e8e2abb99bd79be830d2a0d6c55da6 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_a91041fb930843e6afa6ac0c497225c6 = $(`<div id="html_a91041fb930843e6afa6ac0c497225c6" style="width: 100.0%; height: 100.0%;">1. FC Kaiserslautern II (Absteiger Regionalliga)</div>`)[0];
+                popup_e6e8e2abb99bd79be830d2a0d6c55da6.setContent(html_a91041fb930843e6afa6ac0c497225c6);
+
+
+
+        circle_marker_850bc53feaf2ec3e10abf68656075be3.bindPopup(popup_e6e8e2abb99bd79be830d2a0d6c55da6)
+        ;
+
+
+
+
+            circle_marker_850bc53feaf2ec3e10abf68656075be3.bindTooltip(
+                `<div>
+                     1. FC Kaiserslautern II | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_9554cc7fae48671317836e0ec735a153 = L.circleMarker(
+                [50.00083333, 8.24555556],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_9080a4c8ae23c675a08eaff1c978792e = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_bcb0724a23b4a8ae711dc145056ed3ba = $(`<div id="html_bcb0724a23b4a8ae711dc145056ed3ba" style="width: 100.0%; height: 100.0%;">1. FSV Mainz 05 II (Absteiger Regionalliga)</div>`)[0];
+                popup_9080a4c8ae23c675a08eaff1c978792e.setContent(html_bcb0724a23b4a8ae711dc145056ed3ba);
+
+
+
+        circle_marker_9554cc7fae48671317836e0ec735a153.bindPopup(popup_9080a4c8ae23c675a08eaff1c978792e)
+        ;
+
+
+
+
+            circle_marker_9554cc7fae48671317836e0ec735a153.bindTooltip(
+                `<div>
+                     1. FSV Mainz 05 II | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_71b179e47cd636bbc239c78b0e6e9301 = L.circleMarker(
+                [51.358056, 12.307778],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_45d25db46548120c393f06d1ae1558d0 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4aea6802f1ecbb97a84d41980a41a235 = $(`<div id="html_4aea6802f1ecbb97a84d41980a41a235" style="width: 100.0%; height: 100.0%;">BSG Chemie Leipzig (Absteiger Regionalliga)</div>`)[0];
+                popup_45d25db46548120c393f06d1ae1558d0.setContent(html_4aea6802f1ecbb97a84d41980a41a235);
+
+
+
+        circle_marker_71b179e47cd636bbc239c78b0e6e9301.bindPopup(popup_45d25db46548120c393f06d1ae1558d0)
+        ;
+
+
+
+
+            circle_marker_71b179e47cd636bbc239c78b0e6e9301.bindTooltip(
+                `<div>
+                     BSG Chemie Leipzig | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_97588756d9e8a2d46ee45e60bc3ae62b = L.circleMarker(
+                [49.175929, 12.6691265],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_b957bbf015de1d1fe5c705ff51fd8059 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_96e28b7dee8e50b2c9cc1f7a72d11c9f = $(`<div id="html_96e28b7dee8e50b2c9cc1f7a72d11c9f" style="width: 100.0%; height: 100.0%;">DJK Vilzing (Absteiger Regionalliga)</div>`)[0];
+                popup_b957bbf015de1d1fe5c705ff51fd8059.setContent(html_96e28b7dee8e50b2c9cc1f7a72d11c9f);
+
+
+
+        circle_marker_97588756d9e8a2d46ee45e60bc3ae62b.bindPopup(popup_b957bbf015de1d1fe5c705ff51fd8059)
+        ;
+
+
+
+
+            circle_marker_97588756d9e8a2d46ee45e60bc3ae62b.bindTooltip(
+                `<div>
+                     DJK Vilzing | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_85df1b893db5c50f229a7ef6d136f9f2 = L.circleMarker(
+                [53.676986, 9.977053],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_3f3a22d0cf393a1d40315dba4d61684d = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_22ffb1f2fdef2d5e2d2fce26f6a71fe6 = $(`<div id="html_22ffb1f2fdef2d5e2d2fce26f6a71fe6" style="width: 100.0%; height: 100.0%;">Eintracht Norderstedt (Absteiger Regionalliga)</div>`)[0];
+                popup_3f3a22d0cf393a1d40315dba4d61684d.setContent(html_22ffb1f2fdef2d5e2d2fce26f6a71fe6);
+
+
+
+        circle_marker_85df1b893db5c50f229a7ef6d136f9f2.bindPopup(popup_3f3a22d0cf393a1d40315dba4d61684d)
+        ;
+
+
+
+
+            circle_marker_85df1b893db5c50f229a7ef6d136f9f2.bindTooltip(
+                `<div>
+                     Eintracht Norderstedt | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_4672f93c9c23d7eaef650f46b7a64946 = L.circleMarker(
+                [53.676986, 9.977053],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_19f5e838f942a6e983a03634133e7e58 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_0b0d00708078d0e5205fa2c71256d5d9 = $(`<div id="html_0b0d00708078d0e5205fa2c71256d5d9" style="width: 100.0%; height: 100.0%;">FC St. Pauli II (Absteiger Regionalliga)</div>`)[0];
+                popup_19f5e838f942a6e983a03634133e7e58.setContent(html_0b0d00708078d0e5205fa2c71256d5d9);
+
+
+
+        circle_marker_4672f93c9c23d7eaef650f46b7a64946.bindPopup(popup_19f5e838f942a6e983a03634133e7e58)
+        ;
+
+
+
+
+            circle_marker_4672f93c9c23d7eaef650f46b7a64946.bindTooltip(
+                `<div>
+                     FC St. Pauli II | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_ec81bbd0e747a5a3252ee449857d8e7d = L.circleMarker(
+                [52.1032984, 13.1482959],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_15f38fcbcd1867a3669aed5264854ae0 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_7fa593dd9870c63cb9867406b68c393c = $(`<div id="html_7fa593dd9870c63cb9867406b68c393c" style="width: 100.0%; height: 100.0%;">FSV 63 Luckenwalde (Absteiger Regionalliga)</div>`)[0];
+                popup_15f38fcbcd1867a3669aed5264854ae0.setContent(html_7fa593dd9870c63cb9867406b68c393c);
+
+
+
+        circle_marker_ec81bbd0e747a5a3252ee449857d8e7d.bindPopup(popup_15f38fcbcd1867a3669aed5264854ae0)
+        ;
+
+
+
+
+            circle_marker_ec81bbd0e747a5a3252ee449857d8e7d.bindTooltip(
+                `<div>
+                     FSV 63 Luckenwalde | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_b8cf2ef893bbd22240ae4e43e98d4e17 = L.circleMarker(
+                [52.4030691, 9.768556],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_738386d2a0b3bfb4450b1c22f5ac3f25 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_cba0045838a5c0adfde46111f51b9f8d = $(`<div id="html_cba0045838a5c0adfde46111f51b9f8d" style="width: 100.0%; height: 100.0%;">HSC Hannover (Absteiger Regionalliga)</div>`)[0];
+                popup_738386d2a0b3bfb4450b1c22f5ac3f25.setContent(html_cba0045838a5c0adfde46111f51b9f8d);
+
+
+
+        circle_marker_b8cf2ef893bbd22240ae4e43e98d4e17.bindPopup(popup_738386d2a0b3bfb4450b1c22f5ac3f25)
+        ;
+
+
+
+
+            circle_marker_b8cf2ef893bbd22240ae4e43e98d4e17.bindTooltip(
+                `<div>
+                     HSC Hannover | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_77a5ce635a7412f61e8d3347588d38d4 = L.circleMarker(
+                [52.51719055, 13.23669438],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_1f8ca258cb988e21625d3e8949a0d6cd = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_11712050ce4a32ce8f8148927e8baf84 = $(`<div id="html_11712050ce4a32ce8f8148927e8baf84" style="width: 100.0%; height: 100.0%;">Hertha BSC II (Absteiger Regionalliga)</div>`)[0];
+                popup_1f8ca258cb988e21625d3e8949a0d6cd.setContent(html_11712050ce4a32ce8f8148927e8baf84);
+
+
+
+        circle_marker_77a5ce635a7412f61e8d3347588d38d4.bindPopup(popup_1f8ca258cb988e21625d3e8949a0d6cd)
+        ;
+
+
+
+
+            circle_marker_77a5ce635a7412f61e8d3347588d38d4.bindTooltip(
+                `<div>
+                     Hertha BSC II | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_6bea93fe493fbf66a1028efa2c5d601b = L.circleMarker(
+                [51.29861111, 9.48416667],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_ef0c9363f2bfc90f1c54783b73af7fbe = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_83857bbf1e723a2fe5192fb48c85271f = $(`<div id="html_83857bbf1e723a2fe5192fb48c85271f" style="width: 100.0%; height: 100.0%;">KSV Hessen Kassel (Absteiger Regionalliga)</div>`)[0];
+                popup_ef0c9363f2bfc90f1c54783b73af7fbe.setContent(html_83857bbf1e723a2fe5192fb48c85271f);
+
+
+
+        circle_marker_6bea93fe493fbf66a1028efa2c5d601b.bindPopup(popup_ef0c9363f2bfc90f1c54783b73af7fbe)
+        ;
+
+
+
+
+            circle_marker_6bea93fe493fbf66a1028efa2c5d601b.bindTooltip(
+                `<div>
+                     KSV Hessen Kassel | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f76ca50480d50be4c60030b3f9acea93 = L.circleMarker(
+                [52.43263889, 13.35483333],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_92c6ceda1acd25d26c4ed80662b6d4b9 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ff2968aaf8b03f34cd36753f36d79d8e = $(`<div id="html_ff2968aaf8b03f34cd36753f36d79d8e" style="width: 100.0%; height: 100.0%;">RSV Eintracht 1949 (Absteiger Regionalliga)</div>`)[0];
+                popup_92c6ceda1acd25d26c4ed80662b6d4b9.setContent(html_ff2968aaf8b03f34cd36753f36d79d8e);
+
+
+
+        circle_marker_f76ca50480d50be4c60030b3f9acea93.bindPopup(popup_92c6ceda1acd25d26c4ed80662b6d4b9)
+        ;
+
+
+
+
+            circle_marker_f76ca50480d50be4c60030b3f9acea93.bindTooltip(
+                `<div>
+                     RSV Eintracht 1949 | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_d192f6c6d6ba01d4503cee41700969c7 = L.circleMarker(
+                [49.55572, 10.99467],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_4e904a6e962380c86acdf16ad7ee86a4 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_5b0ba506ea4cd409aeb77a268739b238 = $(`<div id="html_5b0ba506ea4cd409aeb77a268739b238" style="width: 100.0%; height: 100.0%;">SC Eltersdorf (Absteiger Regionalliga)</div>`)[0];
+                popup_4e904a6e962380c86acdf16ad7ee86a4.setContent(html_5b0ba506ea4cd409aeb77a268739b238);
+
+
+
+        circle_marker_d192f6c6d6ba01d4503cee41700969c7.bindPopup(popup_4e904a6e962380c86acdf16ad7ee86a4)
+        ;
+
+
+
+
+            circle_marker_d192f6c6d6ba01d4503cee41700969c7.bindTooltip(
+                `<div>
+                     SC Eltersdorf | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_d07060210882c4583a4687eb43f81d92 = L.circleMarker(
+                [51.83361667, 8.32201389],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_98d1510e9a0e94be0da8466de908aed8 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_47b96372792521839116436e88c65bda = $(`<div id="html_47b96372792521839116436e88c65bda" style="width: 100.0%; height: 100.0%;">SC Wiedenbrück (Absteiger Regionalliga)</div>`)[0];
+                popup_98d1510e9a0e94be0da8466de908aed8.setContent(html_47b96372792521839116436e88c65bda);
+
+
+
+        circle_marker_d07060210882c4583a4687eb43f81d92.bindPopup(popup_98d1510e9a0e94be0da8466de908aed8)
+        ;
+
+
+
+
+            circle_marker_d07060210882c4583a4687eb43f81d92.bindTooltip(
+                `<div>
+                     SC Wiedenbrück | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_8595077ca468879cfa94580dcb17e69a = L.circleMarker(
+                [50.540115, 9.665335],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_61b45beff5252bb736ba9d4785b6aa78 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_712669684556fd71c5cb732b4f9ca3aa = $(`<div id="html_712669684556fd71c5cb732b4f9ca3aa" style="width: 100.0%; height: 100.0%;">SG Barockstadt Fulda-Lehnerz (Absteiger Regionalliga)</div>`)[0];
+                popup_61b45beff5252bb736ba9d4785b6aa78.setContent(html_712669684556fd71c5cb732b4f9ca3aa);
+
+
+
+        circle_marker_8595077ca468879cfa94580dcb17e69a.bindPopup(popup_61b45beff5252bb736ba9d4785b6aa78)
+        ;
+
+
+
+
+            circle_marker_8595077ca468879cfa94580dcb17e69a.bindTooltip(
+                `<div>
+                     SG Barockstadt Fulda-Lehnerz | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_97184e220f6ed581f74ec9435580c9bf = L.circleMarker(
+                [51.48555556, 7.11861111],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_0af6de40f119cc63ba932503c8d141d0 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_d4da091077e6cbeb588bec22b44a31ef = $(`<div id="html_d4da091077e6cbeb588bec22b44a31ef" style="width: 100.0%; height: 100.0%;">SG Wattenscheid 09 (Absteiger Regionalliga)</div>`)[0];
+                popup_0af6de40f119cc63ba932503c8d141d0.setContent(html_d4da091077e6cbeb588bec22b44a31ef);
+
+
+
+        circle_marker_97184e220f6ed581f74ec9435580c9bf.bindPopup(popup_0af6de40f119cc63ba932503c8d141d0)
+        ;
+
+
+
+
+            circle_marker_97184e220f6ed581f74ec9435580c9bf.bindTooltip(
+                `<div>
+                     SG Wattenscheid 09 | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_67c1a4e8f5db954b5247fa8d6adce8df = L.circleMarker(
+                [52.399093, 13.094777],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_352e73de1b3c353eefa4ab2df562cb3d = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_7cbb6872385110951015b3ac389068f9 = $(`<div id="html_7cbb6872385110951015b3ac389068f9" style="width: 100.0%; height: 100.0%;">SV Babelsberg 03 (Absteiger Regionalliga)</div>`)[0];
+                popup_352e73de1b3c353eefa4ab2df562cb3d.setContent(html_7cbb6872385110951015b3ac389068f9);
+
+
+
+        circle_marker_67c1a4e8f5db954b5247fa8d6adce8df.bindPopup(popup_352e73de1b3c353eefa4ab2df562cb3d)
+        ;
+
+
+
+
+            circle_marker_67c1a4e8f5db954b5247fa8d6adce8df.bindTooltip(
+                `<div>
+                     SV Babelsberg 03 | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_73d5fee87c9b0cc133600a22f7771b53 = L.circleMarker(
+                [50.99394968, 7.11969316],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_a2acd5af7f1a75e7a2d3e0dba47733db = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b33993f4e0fe6d8b97e29baccef81ee7 = $(`<div id="html_b33993f4e0fe6d8b97e29baccef81ee7" style="width: 100.0%; height: 100.0%;">SV Bergisch Gladbach 09 (Absteiger Regionalliga)</div>`)[0];
+                popup_a2acd5af7f1a75e7a2d3e0dba47733db.setContent(html_b33993f4e0fe6d8b97e29baccef81ee7);
+
+
+
+        circle_marker_73d5fee87c9b0cc133600a22f7771b53.bindPopup(popup_a2acd5af7f1a75e7a2d3e0dba47733db)
+        ;
+
+
+
+
+            circle_marker_73d5fee87c9b0cc133600a22f7771b53.bindTooltip(
+                `<div>
+                     SV Bergisch Gladbach 09 | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_31313b6931427593637cbc3131345c3f = L.circleMarker(
+                [52.249362, 8.507001],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_6bfc5d19c81c10c2b66263bb08d7205f = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_0cdd3091eabe4eb8d4ead814bfade4e2 = $(`<div id="html_0cdd3091eabe4eb8d4ead814bfade4e2" style="width: 100.0%; height: 100.0%;">SV Rödinghausen (Absteiger Regionalliga)</div>`)[0];
+                popup_6bfc5d19c81c10c2b66263bb08d7205f.setContent(html_0cdd3091eabe4eb8d4ead814bfade4e2);
+
+
+
+        circle_marker_31313b6931427593637cbc3131345c3f.bindPopup(popup_6bfc5d19c81c10c2b66263bb08d7205f)
+        ;
+
+
+
+
+            circle_marker_31313b6931427593637cbc3131345c3f.bindTooltip(
+                `<div>
+                     SV Rödinghausen | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_df766190492ac2e6094df4eaf2ad026e = L.circleMarker(
+                [52.46916667, 13.41666667],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_32dd1fb4864a03cc43595b62b4c5f1fc = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_9781ef70310b00c0073ed52891b88292 = $(`<div id="html_9781ef70310b00c0073ed52891b88292" style="width: 100.0%; height: 100.0%;">SV Tasmania Berlin (Absteiger Regionalliga)</div>`)[0];
+                popup_32dd1fb4864a03cc43595b62b4c5f1fc.setContent(html_9781ef70310b00c0073ed52891b88292);
+
+
+
+        circle_marker_df766190492ac2e6094df4eaf2ad026e.bindPopup(popup_32dd1fb4864a03cc43595b62b4c5f1fc)
+        ;
+
+
+
+
+            circle_marker_df766190492ac2e6094df4eaf2ad026e.bindTooltip(
+                `<div>
+                     SV Tasmania Berlin | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_93fa2a7c36efc405a8159d716e67fe83 = L.circleMarker(
+                [53.8981956, 10.185532],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_c4519349fa55af19899c21c9fb503be0 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_8aa9e8362b16949efb2a9e7a9956f335 = $(`<div id="html_8aa9e8362b16949efb2a9e7a9956f335" style="width: 100.0%; height: 100.0%;">SV Todesfelde (Absteiger Regionalliga)</div>`)[0];
+                popup_c4519349fa55af19899c21c9fb503be0.setContent(html_8aa9e8362b16949efb2a9e7a9956f335);
+
+
+
+        circle_marker_93fa2a7c36efc405a8159d716e67fe83.bindPopup(popup_c4519349fa55af19899c21c9fb503be0)
+        ;
+
+
+
+
+            circle_marker_93fa2a7c36efc405a8159d716e67fe83.bindTooltip(
+                `<div>
+                     SV Todesfelde | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_1502326dd1f31bd62bdfd61f2c0bc998 = L.circleMarker(
+                [49.3064171, 10.557135],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_18d978db2d6cbf35deabdf707b8ead78 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_fc13d2cac03c2c637f4ed7998f012493 = $(`<div id="html_fc13d2cac03c2c637f4ed7998f012493" style="width: 100.0%; height: 100.0%;">SpVgg Ansbach 09 (Absteiger Regionalliga)</div>`)[0];
+                popup_18d978db2d6cbf35deabdf707b8ead78.setContent(html_fc13d2cac03c2c637f4ed7998f012493);
+
+
+
+        circle_marker_1502326dd1f31bd62bdfd61f2c0bc998.bindPopup(popup_18d978db2d6cbf35deabdf707b8ead78)
+        ;
+
+
+
+
+            circle_marker_1502326dd1f31bd62bdfd61f2c0bc998.bindTooltip(
+                `<div>
+                     SpVgg Ansbach 09 | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_4ce83193fb53e56bd8d308fb233e4a79 = L.circleMarker(
+                [49.4937551, 10.9089799],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_1a705898d6dd7c32c21f1a5598d08496 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_432d7a9a3937836b4060b89dffcd1c34 = $(`<div id="html_432d7a9a3937836b4060b89dffcd1c34" style="width: 100.0%; height: 100.0%;">SpVgg Greuther Fürth II (Absteiger Regionalliga)</div>`)[0];
+                popup_1a705898d6dd7c32c21f1a5598d08496.setContent(html_432d7a9a3937836b4060b89dffcd1c34);
+
+
+
+        circle_marker_4ce83193fb53e56bd8d308fb233e4a79.bindPopup(popup_1a705898d6dd7c32c21f1a5598d08496)
+        ;
+
+
+
+
+            circle_marker_4ce83193fb53e56bd8d308fb233e4a79.bindTooltip(
+                `<div>
+                     SpVgg Greuther Fürth II | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_cc4ad02e7e739ad02e8c98dca932f9af = L.circleMarker(
+                [52.270935, 7.920443],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_4fd8c5e5806e0d352ce02199f08d3c25 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_e355820f222536b29fede10dcd5e5cf3 = $(`<div id="html_e355820f222536b29fede10dcd5e5cf3" style="width: 100.0%; height: 100.0%;">Sportfreunde Lotte (Absteiger Regionalliga)</div>`)[0];
+                popup_4fd8c5e5806e0d352ce02199f08d3c25.setContent(html_e355820f222536b29fede10dcd5e5cf3);
+
+
+
+        circle_marker_cc4ad02e7e739ad02e8c98dca932f9af.bindPopup(popup_4fd8c5e5806e0d352ce02199f08d3c25)
+        ;
+
+
+
+
+            circle_marker_cc4ad02e7e739ad02e8c98dca932f9af.bindTooltip(
+                `<div>
+                     Sportfreunde Lotte | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_25590d639d219b2bb4a94692d08d796d = L.circleMarker(
+                [50.3296341, 10.4324094],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_e34276b3ad98e765ffe6db71bd06196f = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_27b729736ef133a9d141a0504be47da1 = $(`<div id="html_27b729736ef133a9d141a0504be47da1" style="width: 100.0%; height: 100.0%;">TSV Aubstadt (Absteiger Regionalliga)</div>`)[0];
+                popup_e34276b3ad98e765ffe6db71bd06196f.setContent(html_27b729736ef133a9d141a0504be47da1);
+
+
+
+        circle_marker_25590d639d219b2bb4a94692d08d796d.bindPopup(popup_e34276b3ad98e765ffe6db71bd06196f)
+        ;
+
+
+
+
+            circle_marker_25590d639d219b2bb4a94692d08d796d.bindTooltip(
+                `<div>
+                     TSV Aubstadt | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_94f40783d8964cec9ffc6ad650ac6012 = L.circleMarker(
+                [48.0471681, 10.8638493],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_f2ee759bb83444ff375e12dff0acee2c = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_442eb7258aa69c636737f4dca9f92ff1 = $(`<div id="html_442eb7258aa69c636737f4dca9f92ff1" style="width: 100.0%; height: 100.0%;">TSV Landsberg (Absteiger Regionalliga)</div>`)[0];
+                popup_f2ee759bb83444ff375e12dff0acee2c.setContent(html_442eb7258aa69c636737f4dca9f92ff1);
+
+
+
+        circle_marker_94f40783d8964cec9ffc6ad650ac6012.bindPopup(popup_f2ee759bb83444ff375e12dff0acee2c)
+        ;
+
+
+
+
+            circle_marker_94f40783d8964cec9ffc6ad650ac6012.bindTooltip(
+                `<div>
+                     TSV Landsberg | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_1792b0e71210ea13b56db09e1ef45e2d = L.circleMarker(
+                [48.17888889, 12.83638889],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_00123195d22af3e4dd25f9b14b307acd = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b4755143eca695b387c0cf9d088bb5c0 = $(`<div id="html_b4755143eca695b387c0cf9d088bb5c0" style="width: 100.0%; height: 100.0%;">Wacker Burghausen (Absteiger Regionalliga)</div>`)[0];
+                popup_00123195d22af3e4dd25f9b14b307acd.setContent(html_b4755143eca695b387c0cf9d088bb5c0);
+
+
+
+        circle_marker_1792b0e71210ea13b56db09e1ef45e2d.bindPopup(popup_00123195d22af3e4dd25f9b14b307acd)
+        ;
+
+
+
+
+            circle_marker_1792b0e71210ea13b56db09e1ef45e2d.bindTooltip(
+                `<div>
+                     Wacker Burghausen | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_6092686a275201a1e3c49e30112c85c6 = L.circleMarker(
+                [53.063775, 8.842982],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_4c87de43b895440d3c568ba6dd4a0c39 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_5b422bfcac35351f5aaa2456599e421f = $(`<div id="html_5b422bfcac35351f5aaa2456599e421f" style="width: 100.0%; height: 100.0%;">Werder Bremen II (Absteiger Regionalliga)</div>`)[0];
+                popup_4c87de43b895440d3c568ba6dd4a0c39.setContent(html_5b422bfcac35351f5aaa2456599e421f);
+
+
+
+        circle_marker_6092686a275201a1e3c49e30112c85c6.bindPopup(popup_4c87de43b895440d3c568ba6dd4a0c39)
+        ;
+
+
+
+
+            circle_marker_6092686a275201a1e3c49e30112c85c6.bindTooltip(
+                `<div>
+                     Werder Bremen II | Absteiger Regionalliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_cf75622b6c956943ce6918df98e8dc1e = new L.RegularPolygonMarker(
+                [50.960227, 11.037247],
+                {
+  "stroke": true,
+  "color": "#b8860b",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffd700",
+  "fillOpacity": 0.9,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 11,
+  "numberOfSides": 3,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_7774adda20c60d0f885414c7b0b5c6bb = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_765b18b16fc811a60e9d8bf826ae7cf0 = $(`<div id="html_765b18b16fc811a60e9d8bf826ae7cf0" style="width: 100.0%; height: 100.0%;">FC Rot-Weiß Erfurt (Aufsteiger in 3. Liga)</div>`)[0];
+                popup_7774adda20c60d0f885414c7b0b5c6bb.setContent(html_765b18b16fc811a60e9d8bf826ae7cf0);
+
+
+
+        regular_polygon_marker_cf75622b6c956943ce6918df98e8dc1e.bindPopup(popup_7774adda20c60d0f885414c7b0b5c6bb)
+        ;
+
+
+
+
+            regular_polygon_marker_cf75622b6c956943ce6918df98e8dc1e.bindTooltip(
+                `<div>
+                     FC Rot-Weiß Erfurt | Aufsteiger in 3. Liga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_6e7b114f0b56c0c5815aae548a952444 = new L.RegularPolygonMarker(
+                [52.37658889, 9.7729],
+                {
+  "stroke": true,
+  "color": "#b8860b",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffd700",
+  "fillOpacity": 0.9,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 11,
+  "numberOfSides": 3,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_a2e0d45be8b6ec7ab8288c7d4c033b0f = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_cc13ead06b2e0dacb2460f223f116d5b = $(`<div id="html_cc13ead06b2e0dacb2460f223f116d5b" style="width: 100.0%; height: 100.0%;">Hannover 96 II (Aufsteiger in 3. Liga)</div>`)[0];
+                popup_a2e0d45be8b6ec7ab8288c7d4c033b0f.setContent(html_cc13ead06b2e0dacb2460f223f116d5b);
+
+
+
+        regular_polygon_marker_6e7b114f0b56c0c5815aae548a952444.bindPopup(popup_a2e0d45be8b6ec7ab8288c7d4c033b0f)
+        ;
+
+
+
+
+            regular_polygon_marker_6e7b114f0b56c0c5815aae548a952444.bindTooltip(
+                `<div>
+                     Hannover 96 II | Aufsteiger in 3. Liga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_b4f39b780b2241b6ec18de534e70d8a5 = new L.RegularPolygonMarker(
+                [51.493611, 6.854444],
+                {
+  "stroke": true,
+  "color": "#b8860b",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffd700",
+  "fillOpacity": 0.9,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 11,
+  "numberOfSides": 3,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_7279ba0b0bf1becfa27bf67c52db2eba = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_dce3c9f19a648a083550f4e1e3dcd9ff = $(`<div id="html_dce3c9f19a648a083550f4e1e3dcd9ff" style="width: 100.0%; height: 100.0%;">Rot-Weiß Oberhausen (Aufsteiger in 3. Liga)</div>`)[0];
+                popup_7279ba0b0bf1becfa27bf67c52db2eba.setContent(html_dce3c9f19a648a083550f4e1e3dcd9ff);
+
+
+
+        regular_polygon_marker_b4f39b780b2241b6ec18de534e70d8a5.bindPopup(popup_7279ba0b0bf1becfa27bf67c52db2eba)
+        ;
+
+
+
+
+            regular_polygon_marker_b4f39b780b2241b6ec18de534e70d8a5.bindTooltip(
+                `<div>
+                     Rot-Weiß Oberhausen | Aufsteiger in 3. Liga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_ab450d8ba232929f4f8b4e668b7a7e1c = new L.RegularPolygonMarker(
+                [49.47916667, 8.49944444],
+                {
+  "stroke": true,
+  "color": "#b8860b",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffd700",
+  "fillOpacity": 0.9,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 11,
+  "numberOfSides": 3,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_11473d5573f824483cc7f65f30d4b93f = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b9bc39bb14a44a478403d64c72d70607 = $(`<div id="html_b9bc39bb14a44a478403d64c72d70607" style="width: 100.0%; height: 100.0%;">VfR Mannheim (Aufsteiger in 3. Liga)</div>`)[0];
+                popup_11473d5573f824483cc7f65f30d4b93f.setContent(html_b9bc39bb14a44a478403d64c72d70607);
+
+
+
+        regular_polygon_marker_ab450d8ba232929f4f8b4e668b7a7e1c.bindPopup(popup_11473d5573f824483cc7f65f30d4b93f)
+        ;
+
+
+
+
+            regular_polygon_marker_ab450d8ba232929f4f8b4e668b7a7e1c.bindTooltip(
+                `<div>
+                     VfR Mannheim | Aufsteiger in 3. Liga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_ae04b2e51c48709b9530d8b9dbcf17c7 = new L.RegularPolygonMarker(
+                [50.9175, 6.943611],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 10,
+  "numberOfSides": 4,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_a98adeb09ed0ca48bff8d88b76ee221f = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b9144c880dd41b77b113a2edfd1a2a69 = $(`<div id="html_b9144c880dd41b77b113a2edfd1a2a69" style="width: 100.0%; height: 100.0%;">SC Fortuna Köln (Absteiger aus 3. Liga)</div>`)[0];
+                popup_a98adeb09ed0ca48bff8d88b76ee221f.setContent(html_b9144c880dd41b77b113a2edfd1a2a69);
+
+
+
+        regular_polygon_marker_ae04b2e51c48709b9530d8b9dbcf17c7.bindPopup(popup_a98adeb09ed0ca48bff8d88b76ee221f)
+        ;
+
+
+
+
+            regular_polygon_marker_ae04b2e51c48709b9530d8b9dbcf17c7.bindTooltip(
+                `<div>
+                     SC Fortuna Köln | Absteiger aus 3. Liga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_c7858702966e8dc9f99dce17de544cd0 = new L.RegularPolygonMarker(
+                [51.883405, 8.513408],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 10,
+  "numberOfSides": 4,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_c16486f69ef2712001a993a565866af3 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_f6e91a9fc9d3487a95bb04b69209202d = $(`<div id="html_f6e91a9fc9d3487a95bb04b69209202d" style="width: 100.0%; height: 100.0%;">SC Verl (Absteiger aus 3. Liga)</div>`)[0];
+                popup_c16486f69ef2712001a993a565866af3.setContent(html_f6e91a9fc9d3487a95bb04b69209202d);
+
+
+
+        regular_polygon_marker_c7858702966e8dc9f99dce17de544cd0.bindPopup(popup_c16486f69ef2712001a993a565866af3)
+        ;
+
+
+
+
+            regular_polygon_marker_c7858702966e8dc9f99dce17de544cd0.bindTooltip(
+                `<div>
+                     SC Verl | Absteiger aus 3. Liga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_540832004303e03341806fe562e2a1b8 = new L.RegularPolygonMarker(
+                [48.979865, 9.394126],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 10,
+  "numberOfSides": 4,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_65e73731fd9d9822a89bdc718cc8369c = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_40cc8719f4c09f7ba5d2cdedff309037 = $(`<div id="html_40cc8719f4c09f7ba5d2cdedff309037" style="width: 100.0%; height: 100.0%;">SG Sonnenhof Großaspach (Absteiger aus 3. Liga)</div>`)[0];
+                popup_65e73731fd9d9822a89bdc718cc8369c.setContent(html_40cc8719f4c09f7ba5d2cdedff309037);
+
+
+
+        regular_polygon_marker_540832004303e03341806fe562e2a1b8.bindPopup(popup_65e73731fd9d9822a89bdc718cc8369c)
+        ;
+
+
+
+
+            regular_polygon_marker_540832004303e03341806fe562e2a1b8.bindTooltip(
+                `<div>
+                     SG Sonnenhof Großaspach | Absteiger aus 3. Liga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_3076904692cbb70459db2c74dca840bb = new L.RegularPolygonMarker(
+                [52.360018, 9.731219],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 10,
+  "numberOfSides": 4,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_747909a928754066001ad160ba1707e8 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4ab4bca6e49d94d6de878213cfcf8d7d = $(`<div id="html_4ab4bca6e49d94d6de878213cfcf8d7d" style="width: 100.0%; height: 100.0%;">TSV Havelse (Absteiger aus 3. Liga)</div>`)[0];
+                popup_747909a928754066001ad160ba1707e8.setContent(html_4ab4bca6e49d94d6de878213cfcf8d7d);
+
+
+
+        regular_polygon_marker_3076904692cbb70459db2c74dca840bb.bindPopup(popup_747909a928754066001ad160ba1707e8)
+        ;
+
+
+
+
+            regular_polygon_marker_3076904692cbb70459db2c74dca840bb.bindTooltip(
+                `<div>
+                     TSV Havelse | Absteiger aus 3. Liga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_3f753100c5ca07c637dae49adde8a506 = new L.RegularPolygonMarker(
+                [53.53613, 8.09622],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_a57fca2abb76ea9bd5f3d63010f8733a = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_d10224821d29a291196e5280317ff923 = $(`<div id="html_d10224821d29a291196e5280317ff923" style="width: 100.0%; height: 100.0%;">SV Wilhelmshaven (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_a57fca2abb76ea9bd5f3d63010f8733a.setContent(html_d10224821d29a291196e5280317ff923);
+
+
+
+        regular_polygon_marker_3f753100c5ca07c637dae49adde8a506.bindPopup(popup_a57fca2abb76ea9bd5f3d63010f8733a)
+        ;
+
+
+
+
+            regular_polygon_marker_3f753100c5ca07c637dae49adde8a506.bindTooltip(
+                `<div>
+                     SV Wilhelmshaven | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_bd0939ddc51658e2881a51d6befd3ad3 = new L.RegularPolygonMarker(
+                [53.0451417, 8.8986259],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_c2a71efb3442abe4f86573769565ccb0 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_6c094f43c04735870d67e8f3c8cc8183 = $(`<div id="html_6c094f43c04735870d67e8f3c8cc8183" style="width: 100.0%; height: 100.0%;">SV Hemelingen (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_c2a71efb3442abe4f86573769565ccb0.setContent(html_6c094f43c04735870d67e8f3c8cc8183);
+
+
+
+        regular_polygon_marker_bd0939ddc51658e2881a51d6befd3ad3.bindPopup(popup_c2a71efb3442abe4f86573769565ccb0)
+        ;
+
+
+
+
+            regular_polygon_marker_bd0939ddc51658e2881a51d6befd3ad3.bindTooltip(
+                `<div>
+                     SV Hemelingen | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_8203f0b80be854d5bc77c9a2dcf09878 = new L.RegularPolygonMarker(
+                [54.31888889, 10.10138889],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_980a1d0960b0b3b87400550a27fe9beb = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_f139a05c204c68201da0b2daf953375d = $(`<div id="html_f139a05c204c68201da0b2daf953375d" style="width: 100.0%; height: 100.0%;">FC Kilia Kiel (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_980a1d0960b0b3b87400550a27fe9beb.setContent(html_f139a05c204c68201da0b2daf953375d);
+
+
+
+        regular_polygon_marker_8203f0b80be854d5bc77c9a2dcf09878.bindPopup(popup_980a1d0960b0b3b87400550a27fe9beb)
+        ;
+
+
+
+
+            regular_polygon_marker_8203f0b80be854d5bc77c9a2dcf09878.bindTooltip(
+                `<div>
+                     FC Kilia Kiel | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_51d209750b126c01472e848dc1f96a0b = new L.RegularPolygonMarker(
+                [52.5261, 13.625],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_9b46351b17a8d5688a82dc72c25d1203 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ec59d0f242c6fc840c37267e5386e24d = $(`<div id="html_ec59d0f242c6fc840c37267e5386e24d" style="width: 100.0%; height: 100.0%;">BSV Eintracht Mahlsdorf (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_9b46351b17a8d5688a82dc72c25d1203.setContent(html_ec59d0f242c6fc840c37267e5386e24d);
+
+
+
+        regular_polygon_marker_51d209750b126c01472e848dc1f96a0b.bindPopup(popup_9b46351b17a8d5688a82dc72c25d1203)
+        ;
+
+
+
+
+            regular_polygon_marker_51d209750b126c01472e848dc1f96a0b.bindTooltip(
+                `<div>
+                     BSV Eintracht Mahlsdorf | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_b0df930d246c87611ef56b896c47dc56 = new L.RegularPolygonMarker(
+                [51.87636389, 11.05009722],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_3205ca49de663e267ff1cc3ff1614d5a = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4bb79385a5f82103c1c394746983738b = $(`<div id="html_4bb79385a5f82103c1c394746983738b" style="width: 100.0%; height: 100.0%;">VfB Germania Halberstadt (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_3205ca49de663e267ff1cc3ff1614d5a.setContent(html_4bb79385a5f82103c1c394746983738b);
+
+
+
+        regular_polygon_marker_b0df930d246c87611ef56b896c47dc56.bindPopup(popup_3205ca49de663e267ff1cc3ff1614d5a)
+        ;
+
+
+
+
+            regular_polygon_marker_b0df930d246c87611ef56b896c47dc56.bindTooltip(
+                `<div>
+                     VfB Germania Halberstadt | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_74f754958885218854aff5eadcffcb44 = new L.RegularPolygonMarker(
+                [51.053611, 12.283056],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_1cf3f898961faf538136ec8695db10ca = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b6d4454d52e03a3c789a1201d02199f8 = $(`<div id="html_b6d4454d52e03a3c789a1201d02199f8" style="width: 100.0%; height: 100.0%;">ZFC Meuselwitz (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_1cf3f898961faf538136ec8695db10ca.setContent(html_b6d4454d52e03a3c789a1201d02199f8);
+
+
+
+        regular_polygon_marker_74f754958885218854aff5eadcffcb44.bindPopup(popup_1cf3f898961faf538136ec8695db10ca)
+        ;
+
+
+
+
+            regular_polygon_marker_74f754958885218854aff5eadcffcb44.bindTooltip(
+                `<div>
+                     ZFC Meuselwitz | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_ab9ff4c61ccb1fbc1c0bc919141aa472 = new L.RegularPolygonMarker(
+                [51.9727458, 7.5811764],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_be702db020acca12eb8a71530999644e = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_1252bd1b5e66a1da9a23fc72665884d6 = $(`<div id="html_1252bd1b5e66a1da9a23fc72665884d6" style="width: 100.0%; height: 100.0%;">1. FC Gievenbeck (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_be702db020acca12eb8a71530999644e.setContent(html_1252bd1b5e66a1da9a23fc72665884d6);
+
+
+
+        regular_polygon_marker_ab9ff4c61ccb1fbc1c0bc919141aa472.bindPopup(popup_be702db020acca12eb8a71530999644e)
+        ;
+
+
+
+
+            regular_polygon_marker_ab9ff4c61ccb1fbc1c0bc919141aa472.bindTooltip(
+                `<div>
+                     1. FC Gievenbeck | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_090d4f51044cebd9e0c8474299a908e8 = new L.RegularPolygonMarker(
+                [52.3872337, 8.9105297],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_92a54bdd1fc65cb0930fb502f6468906 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_660a2ad9310da24fb631883951e8960e = $(`<div id="html_660a2ad9310da24fb631883951e8960e" style="width: 100.0%; height: 100.0%;">SC RW Maaslingen (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_92a54bdd1fc65cb0930fb502f6468906.setContent(html_660a2ad9310da24fb631883951e8960e);
+
+
+
+        regular_polygon_marker_090d4f51044cebd9e0c8474299a908e8.bindPopup(popup_92a54bdd1fc65cb0930fb502f6468906)
+        ;
+
+
+
+
+            regular_polygon_marker_090d4f51044cebd9e0c8474299a908e8.bindTooltip(
+                `<div>
+                     SC RW Maaslingen | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_bedb0a8a99a0832aa036b5dea3dfc8d3 = new L.RegularPolygonMarker(
+                [51.4785523, 7.0694301],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_71571fec238ec56d343807c32f176842 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_6fcc89a77c72858dd886e5ee2bf92506 = $(`<div id="html_6fcc89a77c72858dd886e5ee2bf92506" style="width: 100.0%; height: 100.0%;">SpVg Schonnebeck (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_71571fec238ec56d343807c32f176842.setContent(html_6fcc89a77c72858dd886e5ee2bf92506);
+
+
+
+        regular_polygon_marker_bedb0a8a99a0832aa036b5dea3dfc8d3.bindPopup(popup_71571fec238ec56d343807c32f176842)
+        ;
+
+
+
+
+            regular_polygon_marker_bedb0a8a99a0832aa036b5dea3dfc8d3.bindTooltip(
+                `<div>
+                     SpVg Schonnebeck | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_315cff40ed92b9447b3d315a191d00bf = new L.RegularPolygonMarker(
+                [50.777782875, 6.908318275],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_3b645d6d9d7fc19dcf2921b2d6f63151 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_06b2406796dc94eb0c3c640795d28dd2 = $(`<div id="html_06b2406796dc94eb0c3c640795d28dd2" style="width: 100.0%; height: 100.0%;">SSV Merten (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_3b645d6d9d7fc19dcf2921b2d6f63151.setContent(html_06b2406796dc94eb0c3c640795d28dd2);
+
+
+
+        regular_polygon_marker_315cff40ed92b9447b3d315a191d00bf.bindPopup(popup_3b645d6d9d7fc19dcf2921b2d6f63151)
+        ;
+
+
+
+
+            regular_polygon_marker_315cff40ed92b9447b3d315a191d00bf.bindTooltip(
+                `<div>
+                     SSV Merten | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_9c6412ba5676cd3b63c474a525a3bcf8 = new L.RegularPolygonMarker(
+                [49.2330876, 12.6778489],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_66975c4ddc66f8b1d8e47d460022045d = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_7ad7fe3316341bf827a02cbe71127042 = $(`<div id="html_7ad7fe3316341bf827a02cbe71127042" style="width: 100.0%; height: 100.0%;">ASV Cham (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_66975c4ddc66f8b1d8e47d460022045d.setContent(html_7ad7fe3316341bf827a02cbe71127042);
+
+
+
+        regular_polygon_marker_9c6412ba5676cd3b63c474a525a3bcf8.bindPopup(popup_66975c4ddc66f8b1d8e47d460022045d)
+        ;
+
+
+
+
+            regular_polygon_marker_9c6412ba5676cd3b63c474a525a3bcf8.bindTooltip(
+                `<div>
+                     ASV Cham | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_f8caa2b3f8860b5994dfb53e49106b42 = new L.RegularPolygonMarker(
+                [48.064116, 12.235594],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_d07259cbfbdaa5f2c92d37d56d4f525a = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_f0235b32c59861fd9223249429172cb1 = $(`<div id="html_f0235b32c59861fd9223249429172cb1" style="width: 100.0%; height: 100.0%;">TSV 1880 Wasserburg (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_d07259cbfbdaa5f2c92d37d56d4f525a.setContent(html_f0235b32c59861fd9223249429172cb1);
+
+
+
+        regular_polygon_marker_f8caa2b3f8860b5994dfb53e49106b42.bindPopup(popup_d07259cbfbdaa5f2c92d37d56d4f525a)
+        ;
+
+
+
+
+            regular_polygon_marker_f8caa2b3f8860b5994dfb53e49106b42.bindTooltip(
+                `<div>
+                     TSV 1880 Wasserburg | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_6a673496fd5cc02a882f422dbb656c29 = new L.RegularPolygonMarker(
+                [48.9415880125, 9.41259205],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_7ea7fefd603b828ca01287b49b113299 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_73820ace54df92590d422b1c649b2d6c = $(`<div id="html_73820ace54df92590d422b1c649b2d6c" style="width: 100.0%; height: 100.0%;">TSG Backnang (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_7ea7fefd603b828ca01287b49b113299.setContent(html_73820ace54df92590d422b1c649b2d6c);
+
+
+
+        regular_polygon_marker_6a673496fd5cc02a882f422dbb656c29.bindPopup(popup_7ea7fefd603b828ca01287b49b113299)
+        ;
+
+
+
+
+            regular_polygon_marker_6a673496fd5cc02a882f422dbb656c29.bindTooltip(
+                `<div>
+                     TSG Backnang | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_4daec5feffb9b2efa4c6aded413a2dbe = new L.RegularPolygonMarker(
+                [50.826857, 9.004787],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_53a07548b6a37a089966bdedcc40815d = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_5abbed0d84f98b14d154563c02cc8be0 = $(`<div id="html_5abbed0d84f98b14d154563c02cc8be0" style="width: 100.0%; height: 100.0%;">TSV Eintracht Stadtallendorf (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_53a07548b6a37a089966bdedcc40815d.setContent(html_5abbed0d84f98b14d154563c02cc8be0);
+
+
+
+        regular_polygon_marker_4daec5feffb9b2efa4c6aded413a2dbe.bindPopup(popup_53a07548b6a37a089966bdedcc40815d)
+        ;
+
+
+
+
+            regular_polygon_marker_4daec5feffb9b2efa4c6aded413a2dbe.bindTooltip(
+                `<div>
+                     TSV Eintracht Stadtallendorf | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_478d10cab947f90a88f44e43b1929d28 = new L.RegularPolygonMarker(
+                [49.2607264, 8.4047601],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_4d6e4ef9e7f59fccb5e85896831c2b60 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_8720ef11bfb8c05479c573864f7a886b = $(`<div id="html_8720ef11bfb8c05479c573864f7a886b" style="width: 100.0%; height: 100.0%;">TuS Mechtersheim (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_4d6e4ef9e7f59fccb5e85896831c2b60.setContent(html_8720ef11bfb8c05479c573864f7a886b);
+
+
+
+        regular_polygon_marker_478d10cab947f90a88f44e43b1929d28.bindPopup(popup_4d6e4ef9e7f59fccb5e85896831c2b60)
+        ;
+
+
+
+
+            regular_polygon_marker_478d10cab947f90a88f44e43b1929d28.bindTooltip(
+                `<div>
+                     TuS Mechtersheim | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var regular_polygon_marker_8c3ffe3e8098f150156bf45fc00f452b = new L.RegularPolygonMarker(
+                [50.01424, 8.22515],
+                {
+  "stroke": true,
+  "color": "#2f2f2f",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#ffffff",
+  "fillOpacity": 0.0,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14,
+  "numberOfSides": 5,
+  "rotation": 0,
+}
+            ).addTo(map_c863e0c330aa002c0fb3bd731b0d3384);
+
+
+        var popup_8f4a6a43d55d70d95587f7bd1c6956e6 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4d4953562365f357c5f1de62918025dc = $(`<div id="html_4d4953562365f357c5f1de62918025dc" style="width: 100.0%; height: 100.0%;">TSV Schott Mainz (Aufsteiger aus Oberliga)</div>`)[0];
+                popup_8f4a6a43d55d70d95587f7bd1c6956e6.setContent(html_4d4953562365f357c5f1de62918025dc);
+
+
+
+        regular_polygon_marker_8c3ffe3e8098f150156bf45fc00f452b.bindPopup(popup_8f4a6a43d55d70d95587f7bd1c6956e6)
+        ;
+
+
+
+
+            regular_polygon_marker_8c3ffe3e8098f150156bf45fc00f452b.bindTooltip(
+                `<div>
+                     TSV Schott Mainz | Aufsteiger aus Oberliga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+</script>
+</html>
