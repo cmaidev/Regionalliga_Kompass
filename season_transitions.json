@@ -48,9 +48,9 @@
     "Eintracht Norderstedt": "Nord",
     "BSG Chemie Leipzig": "Nordost",
     "SV Babelsberg 03": "Nordost",
+    "FSV 63 Luckenwalde": "Nordost",
     "Hertha BSC II": "Nordost",
     "SV Tasmania Berlin": "Nordost",
-    "FSV 63 Luckenwalde": "Nordost",
     "RSV Eintracht 1949": "Nordost",
     "SV Bergisch Gladbach 09": "West",
     "SV Rödinghausen": "West",
@@ -71,12 +71,12 @@
   },
   "relegated_from_3liga": [
     "SC Fortuna Köln",
-    "SC Verl",
     "SG Sonnenhof Großaspach",
-    "TSV Havelse"
+    "TSV Havelse",
+    "Würzburger Kickers"
   ],
   "relegated_from_3liga_league": {
-    "SC Verl": "West",
+    "Würzburger Kickers": "Südwest",
     "SG Sonnenhof Großaspach": "Südwest",
     "SC Fortuna Köln": "West",
     "TSV Havelse": "Nord"
@@ -151,7 +151,6 @@
       "VfB 03 Hilden",
       "VfL Bochum II",
       "Westfalia Rhynern",
-      "SC Verl",
       "SC Fortuna Köln"
     ],
     "Bayern": [
@@ -188,6 +187,7 @@
       "TSV Steinbach Haiger",
       "TuS Mechtersheim",
       "VfR Aalen",
+      "Würzburger Kickers",
       "SG Sonnenhof Großaspach"
     ]
   },
@@ -241,16 +241,16 @@
     }
   },
   "weekly_snapshot": {
-    "as_of": "2026-12-06",
-    "id": "weekly:2026-12-06:0b3ee01ef881",
-    "standings_hash": "5f4775c02fe9d8cf017c571dc201a565a48aa168d671b94c7ac4a3d4698d9105",
+    "as_of": "2026-12-13",
+    "id": "weekly:2026-12-13:93502babed0a",
+    "standings_hash": "b45f094f7ea84108b01db7dd32052004de414f002fadb0b22cdc3b9165fc3825",
     "worst_case": true,
     "wish_list": false
   },
   "source_season": "2026/27",
   "target_season": "2027/28",
   "is_projection": true,
-  "generated_at": "2026-12-07T06:30:04.863267+00:00",
+  "generated_at": "2026-12-14T07:43:24.891512+00:00",
   "source_priority": [
     "fupa",
     "wikipedia"
@@ -307,9 +307,9 @@
         "Eintracht Norderstedt": "Nord",
         "BSG Chemie Leipzig": "Nordost",
         "SV Babelsberg 03": "Nordost",
+        "FSV 63 Luckenwalde": "Nordost",
         "Hertha BSC II": "Nordost",
         "SV Tasmania Berlin": "Nordost",
-        "FSV 63 Luckenwalde": "Nordost",
         "RSV Eintracht 1949": "Nordost",
         "SV Bergisch Gladbach 09": "West",
         "SV Rödinghausen": "West",
@@ -330,12 +330,12 @@
       },
       "relegated_from_3liga": [
         "SC Fortuna Köln",
-        "SC Verl",
         "SG Sonnenhof Großaspach",
-        "TSV Havelse"
+        "TSV Havelse",
+        "Würzburger Kickers"
       ],
       "relegated_from_3liga_league": {
-        "SC Verl": "West",
+        "Würzburger Kickers": "Südwest",
         "SG Sonnenhof Großaspach": "Südwest",
         "SC Fortuna Köln": "West",
         "TSV Havelse": "Nord"
@@ -410,7 +410,6 @@
           "VfB 03 Hilden",
           "VfL Bochum II",
           "Westfalia Rhynern",
-          "SC Verl",
           "SC Fortuna Köln"
         ],
         "Bayern": [
@@ -447,6 +446,7 @@
           "TSV Steinbach Haiger",
           "TuS Mechtersheim",
           "VfR Aalen",
+          "Würzburger Kickers",
           "SG Sonnenhof Großaspach"
         ]
       },
@@ -500,16 +500,16 @@
         }
       },
       "weekly_snapshot": {
-        "as_of": "2026-12-06",
-        "id": "weekly:2026-12-06:0b3ee01ef881",
-        "standings_hash": "5f4775c02fe9d8cf017c571dc201a565a48aa168d671b94c7ac4a3d4698d9105",
+        "as_of": "2026-12-13",
+        "id": "weekly:2026-12-13:93502babed0a",
+        "standings_hash": "b45f094f7ea84108b01db7dd32052004de414f002fadb0b22cdc3b9165fc3825",
         "worst_case": true,
         "wish_list": false
       },
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-12-07T06:30:04.863267+00:00",
+      "generated_at": "2026-12-14T07:43:24.891512+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"
@@ -530,7 +530,7 @@
         "Hannover 96 II": "Nord"
       },
       "relegated_from_3liga": [
-        "SC Verl",
+        "Würzburger Kickers",
         "SG Sonnenhof Großaspach",
         "SC Fortuna Köln",
         "TSV Havelse"
@@ -543,7 +543,7 @@
         "SC Paderborn 07 II": "West",
         "Bonner SC": "West",
         "1. FC Köln II": "West",
-        "1. FC Bocholt": "West",
+        "VfB 03 Hilden": "West",
         "Stuttgarter Kickers": "Südwest",
         "SGV Heilbronn-Freiberg": "Südwest",
         "VfR Aalen": "Südwest",
@@ -551,7 +551,7 @@
         "SV Eintracht Trier": "Südwest",
         "Kickers Offenbach": "Südwest",
         "TSV Steinbach Haiger": "Südwest",
-        "SC Verl": "West",
+        "Würzburger Kickers": "Südwest",
         "SG Sonnenhof Großaspach": "Südwest",
         "SC Fortuna Köln": "West",
         "VfB Oldenburg": "Nord",
@@ -561,10 +561,10 @@
         "FSV Schöningen": "Nord",
         "Chemnitzer FC": "Nordost",
         "Hallescher FC": "Nordost",
-        "FC Erzgebirge Aue": "Nordost",
         "Greifswalder FC": "Nordost",
+        "FC Erzgebirge Aue": "Nordost",
         "BFC Dynamo": "Nordost",
-        "VSG Altglienicke": "Nordost",
+        "1. FC Lokomotive Leipzig": "Nordost",
         "FC Memmingen": "Bayern",
         "TSV 1860 München": "Bayern",
         "TSV Buchbach": "Bayern",
@@ -577,7 +577,7 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-12-07T06:30:04.863288+00:00",
+      "generated_at": "2026-12-14T07:43:24.891526+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"
@@ -598,7 +598,7 @@
         "Hannover 96 II": "Nord"
       },
       "relegated_from_3liga": [
-        "SC Verl",
+        "Würzburger Kickers",
         "SG Sonnenhof Großaspach",
         "SC Fortuna Köln",
         "TSV Havelse"
@@ -611,7 +611,7 @@
         "SC Paderborn 07 II": "West",
         "Bonner SC": "West",
         "1. FC Köln II": "West",
-        "1. FC Bocholt": "West",
+        "VfB 03 Hilden": "West",
         "Stuttgarter Kickers": "Südwest",
         "SGV Heilbronn-Freiberg": "Südwest",
         "VfR Aalen": "Südwest",
@@ -619,7 +619,7 @@
         "SV Eintracht Trier": "Südwest",
         "Kickers Offenbach": "Südwest",
         "TSV Steinbach Haiger": "Südwest",
-        "SC Verl": "West",
+        "Würzburger Kickers": "Südwest",
         "SG Sonnenhof Großaspach": "Südwest",
         "SC Fortuna Köln": "West",
         "VfB Oldenburg": "Nord",
@@ -629,10 +629,10 @@
         "FSV Schöningen": "Nord",
         "Chemnitzer FC": "Nordost",
         "Hallescher FC": "Nordost",
-        "FC Erzgebirge Aue": "Nordost",
         "Greifswalder FC": "Nordost",
+        "FC Erzgebirge Aue": "Nordost",
         "BFC Dynamo": "Nordost",
-        "VSG Altglienicke": "Nordost",
+        "1. FC Lokomotive Leipzig": "Nordost",
         "FC Memmingen": "Bayern",
         "TSV 1860 München": "Bayern",
         "TSV Buchbach": "Bayern",
@@ -645,7 +645,7 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-12-07T06:30:04.863297+00:00",
+      "generated_at": "2026-12-14T07:43:24.891531+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"
@@ -685,17 +685,17 @@
               "origin": "Regionalliga Nord"
             },
             {
-              "team": "Kickers Emden",
+              "team": "Hamburger SV II",
               "rank": 7,
               "origin": "Regionalliga Nord"
             },
             {
-              "team": "VfB Lübeck",
+              "team": "Kickers Emden",
               "rank": 8,
               "origin": "Regionalliga Nord"
             },
             {
-              "team": "Hamburger SV II",
+              "team": "VfB Lübeck",
               "rank": 9,
               "origin": "Regionalliga Nord"
             },
@@ -743,7 +743,7 @@
               "team": "SV Hemelingen",
               "rank": 1,
               "origin": "Bremen",
-              "points_per_game": 2.75
+              "points_per_game": 2.764705882352941
             },
             {
               "team": "FC Kilia Kiel",
@@ -773,7 +773,7 @@
               "team": "SV Hemelingen",
               "rank": 1,
               "origin": "Bremen",
-              "points_per_game": 2.75
+              "points_per_game": 2.764705882352941
             },
             {
               "team": "FC Kilia Kiel",
@@ -816,12 +816,12 @@
               "origin": "Regionalliga Nordost"
             },
             {
-              "team": "FC Erzgebirge Aue",
+              "team": "Greifswalder FC",
               "rank": 4,
               "origin": "Regionalliga Nordost"
             },
             {
-              "team": "Greifswalder FC",
+              "team": "FC Erzgebirge Aue",
               "rank": 5,
               "origin": "Regionalliga Nordost"
             },
@@ -831,12 +831,12 @@
               "origin": "Regionalliga Nordost"
             },
             {
-              "team": "VSG Altglienicke",
+              "team": "1. FC Lokomotive Leipzig",
               "rank": 7,
               "origin": "Regionalliga Nordost"
             },
             {
-              "team": "1. FC Lokomotive Leipzig",
+              "team": "VSG Altglienicke",
               "rank": 8,
               "origin": "Regionalliga Nordost"
             },
@@ -871,17 +871,17 @@
               "origin": "Regionalliga Nordost"
             },
             {
-              "team": "Hertha BSC II",
+              "team": "FSV 63 Luckenwalde",
               "rank": 15,
               "origin": "Regionalliga Nordost"
             },
             {
-              "team": "SV Tasmania Berlin",
+              "team": "Hertha BSC II",
               "rank": 16,
               "origin": "Regionalliga Nordost"
             },
             {
-              "team": "FSV 63 Luckenwalde",
+              "team": "SV Tasmania Berlin",
               "rank": 17,
               "origin": "Regionalliga Nordost"
             },
@@ -913,7 +913,7 @@
         },
         "West": {
           "source_size": 18,
-          "target_size": 19,
+          "target_size": 18,
           "rules_url": "https://wdfv.de/spielbetrieb/herren-regionalliga-west",
           "teams": [
             {
@@ -952,17 +952,17 @@
               "origin": "Regionalliga West"
             },
             {
-              "team": "1. FC Bocholt",
+              "team": "VfB 03 Hilden",
               "rank": 9,
               "origin": "Regionalliga West"
             },
             {
-              "team": "Westfalia Rhynern",
+              "team": "1. FC Bocholt",
               "rank": 10,
               "origin": "Regionalliga West"
             },
             {
-              "team": "VfB 03 Hilden",
+              "team": "Westfalia Rhynern",
               "rank": 11,
               "origin": "Regionalliga West"
             },
@@ -980,11 +980,6 @@
               "team": "SV Bergisch Gladbach 09",
               "rank": 14,
               "origin": "Regionalliga West"
-            },
-            {
-              "team": "SC Verl",
-              "rank": 17,
-              "origin": "3. Liga"
             },
             {
               "team": "SC Fortuna Köln",
@@ -1016,7 +1011,6 @@
             "Rot-Weiß Oberhausen"
           ],
           "from_3liga": [
-            "SC Verl",
             "SC Fortuna Köln"
           ],
           "to_oberliga": [
@@ -1116,9 +1110,9 @@
               "origin": "Regionalliga Bayern"
             },
             {
-              "team": "SpVgg Ansbach 09",
-              "rank": 16,
-              "origin": "Regionalliga Bayern"
+              "team": "Würzburger Kickers",
+              "rank": 17,
+              "origin": "3. Liga"
             },
             {
               "team": "ASV Cham",
@@ -1132,8 +1126,11 @@
             }
           ],
           "to_3liga": [],
-          "from_3liga": [],
+          "from_3liga": [
+            "Würzburger Kickers"
+          ],
           "to_oberliga": [
+            "SpVgg Ansbach 09",
             "TSV Aubstadt",
             "TSV Landsberg",
             "SpVgg Greuther Fürth II"
@@ -1164,9 +1161,7 @@
               "origin": "Bayernliga Süd"
             }
           ],
-          "playoff_winners": [
-            "SpVgg Ansbach 09"
-          ],
+          "playoff_winners": [],
           "playoff_note": "Relegation: Regionalligisten werden als Sieger ihrer Duelle angenommen. Bei einem freien Platz gewinnt der besser platzierte Regionalligist die Entscheidung. Sonderfälle bleiben dem BFV vorbehalten."
         },
         "Südwest": {
@@ -1317,9 +1312,9 @@
           "SC Weiche Flensburg 08",
           "1. FC Phönix Lübeck",
           "FSV Schöningen",
+          "Hamburger SV II",
           "Kickers Emden",
           "VfB Lübeck",
-          "Hamburger SV II",
           "SSV Jeddeloh",
           "SV Atlas Delmenhorst",
           "Bremer SV",
@@ -1334,20 +1329,20 @@
         "Nordost": [
           "Chemnitzer FC",
           "Hallescher FC",
-          "FC Erzgebirge Aue",
           "Greifswalder FC",
+          "FC Erzgebirge Aue",
           "BFC Dynamo",
-          "VSG Altglienicke",
           "1. FC Lokomotive Leipzig",
+          "VSG Altglienicke",
           "FC Carl Zeiss Jena",
           "1. FC Magdeburg II",
           "FSV Zwickau",
           "BFC Preussen",
           "BSG Chemie Leipzig",
           "SV Babelsberg 03",
+          "FSV 63 Luckenwalde",
           "Hertha BSC II",
           "SV Tasmania Berlin",
-          "FSV 63 Luckenwalde",
           "BSV Eintracht Mahlsdorf",
           "VfB Germania Halberstadt"
         ],
@@ -1359,13 +1354,12 @@
           "SC Paderborn 07 II",
           "Bonner SC",
           "1. FC Köln II",
+          "VfB 03 Hilden",
           "1. FC Bocholt",
           "Westfalia Rhynern",
-          "VfB 03 Hilden",
           "VfL Bochum II",
           "FC Schalke 04 II",
           "SV Bergisch Gladbach 09",
-          "SC Verl",
           "SC Fortuna Köln",
           "1. FC Gievenbeck",
           "SC RW Maaslingen",
@@ -1388,7 +1382,7 @@
           "Wacker Burghausen",
           "SC Eltersdorf",
           "DJK Vilzing",
-          "SpVgg Ansbach 09",
+          "Würzburger Kickers",
           "ASV Cham",
           "TSV 1880 Wasserburg"
         ],
@@ -1426,13 +1420,13 @@
         "Hannover 96 II": "Nord"
       },
       "relegated_from_3liga": [
-        "SC Verl",
+        "Würzburger Kickers",
         "SG Sonnenhof Großaspach",
         "SC Fortuna Köln",
         "TSV Havelse"
       ],
       "relegated_from_3liga_league": {
-        "SC Verl": "West",
+        "Würzburger Kickers": "Bayern",
         "SG Sonnenhof Großaspach": "Südwest",
         "SC Fortuna Köln": "West",
         "TSV Havelse": "Nord"
@@ -1446,6 +1440,7 @@
         "SG Wattenscheid 09",
         "SC Wiedenbrück",
         "Sportfreunde Lotte",
+        "SpVgg Ansbach 09",
         "TSV Aubstadt",
         "TSV Landsberg",
         "SpVgg Greuther Fürth II",
@@ -1463,6 +1458,7 @@
         "SG Wattenscheid 09": "West",
         "SC Wiedenbrück": "West",
         "Sportfreunde Lotte": "West",
+        "SpVgg Ansbach 09": "Bayern",
         "TSV Aubstadt": "Bayern",
         "TSV Landsberg": "Bayern",
         "SpVgg Greuther Fürth II": "Bayern",
@@ -1492,7 +1488,7 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-12-07T06:30:04.863303+00:00",
+      "generated_at": "2026-12-14T07:43:24.891535+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"
@@ -1501,7 +1497,7 @@
     "third_tier_bfv_22_5": {
       "standard": [
         {
-          "team": "Rot-Weiss Essen",
+          "team": "MSV Duisburg",
           "origin": "3. Liga",
           "rank": 3
         },
@@ -1511,37 +1507,37 @@
           "rank": 4
         },
         {
-          "team": "TSG 1899 Hoffenheim II",
+          "team": "SV Wehen Wiesbaden",
           "origin": "3. Liga",
           "rank": 5
         },
         {
-          "team": "F.C. Hansa Rostock",
+          "team": "1. FC Saarbrücken",
           "origin": "3. Liga",
           "rank": 6
         },
         {
-          "team": "SV Wehen Wiesbaden",
+          "team": "F.C. Hansa Rostock",
           "origin": "3. Liga",
           "rank": 7
         },
         {
-          "team": "1. FC Saarbrücken",
+          "team": "TSG 1899 Hoffenheim II",
           "origin": "3. Liga",
           "rank": 8
         },
         {
-          "team": "VfB Stuttgart II",
+          "team": "FC Ingolstadt 04",
           "origin": "3. Liga",
           "rank": 9
         },
         {
-          "team": "FC Ingolstadt 04",
+          "team": "SV Waldhof Mannheim",
           "origin": "3. Liga",
           "rank": 10
         },
         {
-          "team": "SV Waldhof Mannheim",
+          "team": "VfB Stuttgart II",
           "origin": "3. Liga",
           "rank": 11
         },
@@ -1551,27 +1547,27 @@
           "rank": 12
         },
         {
-          "team": "SV Meppen",
+          "team": "SC Preußen Münster",
           "origin": "3. Liga",
           "rank": 13
         },
         {
-          "team": "SSV Jahn Regensburg",
+          "team": "SV Meppen",
           "origin": "3. Liga",
           "rank": 14
         },
         {
-          "team": "SC Preußen Münster",
+          "team": "SSV Jahn Regensburg",
           "origin": "3. Liga",
           "rank": 15
         },
         {
-          "team": "Würzburger Kickers",
+          "team": "SC Verl",
           "origin": "3. Liga",
           "rank": 16
         },
         {
-          "team": "VfL Osnabrück",
+          "team": "SpVgg Greuther Fürth",
           "origin": "2. Bundesliga",
           "rank": 17
         },
@@ -1603,7 +1599,7 @@
       ],
       "additions": [
         {
-          "team": "SC Verl",
+          "team": "Würzburger Kickers",
           "origin": "3. Liga",
           "rank": 17
         },
@@ -1615,10 +1611,10 @@
       ],
       "promoted_to_2bundesliga": [
         "Viktoria Köln",
-        "MSV Duisburg"
+        "Rot-Weiss Essen"
       ],
       "standard_relegated_from_3liga": [
-        "SC Verl",
+        "Würzburger Kickers",
         "SG Sonnenhof Großaspach",
         "SC Fortuna Köln",
         "TSV Havelse"
@@ -1647,7 +1643,7 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-12-07T06:30:04.863308+00:00",
+      "generated_at": "2026-12-14T07:43:24.891538+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"
