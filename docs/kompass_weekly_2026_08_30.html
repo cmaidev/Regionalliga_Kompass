@@ -752,37 +752,50 @@
             );
 
 
-            var circle_marker_901e2d9a617655b7c9f091fae1530136 = L.circleMarker(
+            var marker_356f5b88cc873e708fa1f787091b6063 = L.marker(
                 [48.35541667, 10.87611111],
-                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+                {
+}
             ).addTo(map_b97d3f80536b2d4010ce2000f8383c77);
 
 
-        var popup_6e25c673e7df3e15841d892c964eee87 = L.popup({
-  "maxWidth": "100%",
+            var div_icon_9c203b0c437f20291087d57539530461 = L.divIcon({
+  "html": "\u003cdiv style=\"background:#f59e0b;border-radius:50%;padding:3px;box-shadow:0 0 0 1px white,0 1px 4px #0005\"\u003e\u003cdiv style=\"background:white;color:#172435;border-radius:50%;font:bold 12px/14px sans-serif;text-align:center\"\u003e2\u003c/div\u003e\u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "shared-stadium",
+});
+
+
+        var popup_201855c3a04bcda33a7207fb2cbb1d70 = L.popup({
+  "maxWidth": 310,
+  "minWidth": 220,
 });
 
 
 
-                var html_46b348bea8ac90c9a64256e176215ad9 = $(`<div id="html_46b348bea8ac90c9a64256e176215ad9" style="width: 100.0%; height: 100.0%;">FC Augsburg II (Süd)<br>Stadion: Rosenaustadion<br><a href="https://www.fupa.net/match/fc-augsburg-m2-1-fc-schweinfurt-05-m1-261018/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Rosenaustadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_6e25c673e7df3e15841d892c964eee87.setContent(html_46b348bea8ac90c9a64256e176215ad9);
+                var html_52241e765398e6fccf4d280fa4fcf928 = $(`<div id="html_52241e765398e6fccf4d280fa4fcf928" style="width: 100.0%; height: 100.0%;">FC Augsburg II (Süd)<br>Stadion: Rosenaustadion<br><a href="https://www.fupa.net/match/fc-augsburg-m2-1-fc-schweinfurt-05-m1-261018/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Rosenaustadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14<hr>TSV Schwaben Augsburg (Süd)<br>Stadion: Rosenaustadion<br><a href="https://www.fupa.net/match/tsv-schwaben-augsburg-m1-tsv-aubstadt-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Rosenaustadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_201855c3a04bcda33a7207fb2cbb1d70.setContent(html_52241e765398e6fccf4d280fa4fcf928);
 
 
 
-        circle_marker_901e2d9a617655b7c9f091fae1530136.bindPopup(popup_6e25c673e7df3e15841d892c964eee87)
+        marker_356f5b88cc873e708fa1f787091b6063.bindPopup(popup_201855c3a04bcda33a7207fb2cbb1d70)
         ;
 
 
 
 
-            circle_marker_901e2d9a617655b7c9f091fae1530136.bindTooltip(
+            marker_356f5b88cc873e708fa1f787091b6063.bindTooltip(
                 `<div>
-                     FC Augsburg II | Süd
+                     FC Augsburg II | Süd<br>TSV Schwaben Augsburg | Süd
                  </div>`,
                 {
   "sticky": true,
 }
             );
+
+
+                marker_356f5b88cc873e708fa1f787091b6063.setIcon(div_icon_9c203b0c437f20291087d57539530461);
 
 
             var circle_marker_de8ecd159e7e7369fa0933fa1da4ba1b = L.circleMarker(
@@ -2230,39 +2243,6 @@
             circle_marker_d2980838524714e5147acc1d5b27544b.bindTooltip(
                 `<div>
                      TSV Buchbach | Süd
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-
-
-            var circle_marker_51c7185213efeb42918a2f29ae81334b = L.circleMarker(
-                [48.35541667, 10.87611111],
-                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_b97d3f80536b2d4010ce2000f8383c77);
-
-
-        var popup_e0378b200d4abf39ed1698cdf3251d5f = L.popup({
-  "maxWidth": "100%",
-});
-
-
-
-                var html_4205904cdadceea79cf7df084f371b91 = $(`<div id="html_4205904cdadceea79cf7df084f371b91" style="width: 100.0%; height: 100.0%;">TSV Schwaben Augsburg (Süd)<br>Stadion: Rosenaustadion<br><a href="https://www.fupa.net/match/tsv-schwaben-augsburg-m1-tsv-aubstadt-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Rosenaustadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_e0378b200d4abf39ed1698cdf3251d5f.setContent(html_4205904cdadceea79cf7df084f371b91);
-
-
-
-        circle_marker_51c7185213efeb42918a2f29ae81334b.bindPopup(popup_e0378b200d4abf39ed1698cdf3251d5f)
-        ;
-
-
-
-
-            circle_marker_51c7185213efeb42918a2f29ae81334b.bindTooltip(
-                `<div>
-                     TSV Schwaben Augsburg | Süd
                  </div>`,
                 {
   "sticky": true,

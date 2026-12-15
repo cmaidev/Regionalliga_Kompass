@@ -60,6 +60,26 @@ def test_report_and_overlays_use_same_ground_as_optimizer(tmp_path, monkeypatch)
         kompass_report.resolve_map_coordinates(df)
 
 
+@pytest.mark.parametrize("league", ["Süd", "Ost"])
+def test_map_counts_only_clubs_at_identical_coordinates(tmp_path, league):
+    frame = pd.DataFrame([
+        dict(Verein="Club A", Liga="Süd", lat=48.1, lon=11.5, stadium="Stadion A"),
+        dict(Verein="Club B", Liga=league, lat=48.1, lon=11.5, stadium="Stadion A"),
+        dict(Verein="Club C", Liga="Süd", lat=48.1, lon=11.5001, stadium="Stadion C"),
+    ])
+    path = tmp_path / "map.html"
+    assert not kompass_report.build_map(frame, str(path), {}, variant="matrix")
+    page = path.read_text(encoding="utf-8")
+    assert page.count("L.circleMarker(") == 1
+    assert page.count("L.divIcon(") == 1
+    icon = json.loads(page.split('"html": ', 1)[1].splitlines()[0].rstrip(","))
+    assert ">2</div>" in icon
+    assert ("conic-gradient" in icon) == (league != "Süd")
+    assert f"Club A | Süd<br>Club B | {league}" in page
+    assert f"Club A (Süd)<br>Stadion: Stadion A<hr>Club B ({league})" in page
+    assert "Club C | Süd" in page
+
+
 def test_all_audited_clubs_have_current_season_records():
     audit = pd.read_csv(Path(__file__).resolve().parents[1] / "data/stadium_coordinate_audit_2026_27.csv")
     grounds = load_verified_stadiums("2026/27")

@@ -649,6 +649,27 @@ def add_map_heading(map_view, title: str, note: str = "") -> None:
     ))
 
 
+def shared_stadium_marker(point: Tuple[float, float], clubs: List[Tuple[str, str, str]]) -> folium.Marker:
+    colors, tooltips, popups = zip(*clubs)
+    count = len(colors)
+    background = colors[0]
+    if len(set(colors)) > 1:
+        stops = ", ".join(f"{color} {i / count}turn {(i + 1) / count}turn" for i, color in enumerate(colors))
+        background = f"conic-gradient({stops})"
+    icon = folium.DivIcon(
+        class_name="shared-stadium", icon_size=(20, 20), icon_anchor=(10, 10),
+        html=f'<div style="background:{background};border-radius:50%;padding:3px;'
+             'box-shadow:0 0 0 1px white,0 1px 4px #0005">'
+             '<div style="background:white;color:#172435;border-radius:50%;'
+             f'font:bold 12px/14px sans-serif;text-align:center">{count}</div></div>',
+    )
+    return folium.Marker(
+        location=point, icon=icon,
+        tooltip="<br>".join(tooltips),
+        popup=folium.Popup("<hr>".join(popups), min_width=220, max_width=310),
+    )
+
+
 def build_map(
     df: pd.DataFrame,
     out_html: str,
@@ -672,6 +693,7 @@ def build_map(
     league_layers = {league: folium.FeatureGroup(name=f"Regionalliga {league}").add_to(m)
                      for league in sorted(df["Liga"].unique())} if variant == "future_regionalliga" else {}
     team_leagues = dict(zip(df["Verein"], df["Liga"]))
+    stadiums = {}
     for _, row in df.iterrows():
         team = normalize_text(row["Verein"])
         liga = normalize_text(row["Liga"])
@@ -691,20 +713,28 @@ def build_map(
                 popup += "<br>Punkt innerhalb der Sportanlage"
             if row.get("stadium_verified_at"):
                 popup += f'<br>Geprüft: {escape(str(row["stadium_verified_at"]))}'
+        tooltip = f"{row['Verein']} | {liga}"
+        if info_value and info_value != liga:
+            tooltip += f" | {info_label}: {info_value}"
+        point = (float(row["lat"]), float(row["lon"]))
+        layer = league_layers.get(liga, m)
+        stadiums.setdefault((point, layer), []).append((color, tooltip, popup))
+
+    for (point, layer), clubs in stadiums.items():
+        if len(clubs) > 1:
+            shared_stadium_marker(point, clubs).add_to(layer)
+            continue
+        color, tooltip, popup = clubs[0]
         folium.CircleMarker(
-            location=[float(row["lat"]), float(row["lon"])],
+            location=point,
             radius=6,
             color=color,
             fill=True,
             fill_color=color,
             fill_opacity=0.8,
             popup=popup,
-            tooltip=(
-                f"{row['Verein']} | {liga}"
-                if not info_value or info_value == liga
-                else f"{row['Verein']} | {liga} | {info_label}: {info_value}"
-            ),
-        ).add_to(league_layers.get(liga, m))
+            tooltip=tooltip,
+        ).add_to(layer)
 
     # Unterschiede zwischen Standard- und Matrix-Lösung sichtbar markieren.
     if changed_teams:
@@ -1862,16 +1892,14 @@ def build_third_tier_map(teams, grounds, variant, out_path: Path) -> None:
     ))
 
     for point, clubs in stadiums.items():
-        club_details, club_names = [], []
-        includes_addition = False
+        club_details = []
         for club in clubs:
             total = club[f"season_{size}_km"]
             if total is None:
                 continue
             is_addition = club["season_20_km"] is None
-            includes_addition = includes_addition or is_addition
+            color = added_color if is_addition else shared_color
             label = escape(club["team"]) + (" · nur bei 22 Teams" if is_addition else "")
-            club_names.append(label)
             detail = (
                 f'<strong>{label}</strong><br>{escape(club["stadium"])}<br>{escape(club["origin"])}'
                 f'<br>Saisondistanz: {format_travel_km(total)}'
@@ -1879,14 +1907,16 @@ def build_third_tier_map(teams, grounds, variant, out_path: Path) -> None:
             )
             if size == 22 and not is_addition:
                 detail += f'<br>Mehrkilometer: {format_travel_km(club["extra_km"], signed=True)}'
-            club_details.append(detail)
-        if club_details:
-            color = added_color if includes_addition else shared_color
+            club_details.append((color, label, detail))
+        if len(club_details) > 1:
+            shared_stadium_marker(point, club_details).add_to(map_view)
+        elif club_details:
+            color, label, detail = club_details[0]
             folium.CircleMarker(
-                location=point, radius=8 if includes_addition else 6, color=color,
+                location=point, radius=8 if color == added_color else 6, color=color,
                 fill=True, fill_color=color, fill_opacity=0.9,
-                popup=folium.Popup("<hr>".join(club_details), max_width=300),
-                tooltip="<br>".join(club_names),
+                popup=folium.Popup(detail, max_width=300),
+                tooltip=label,
             ).add_to(map_view)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     map_view.save(str(out_path))

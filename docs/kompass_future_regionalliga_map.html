@@ -158,37 +158,50 @@
             );
 
 
-            var circle_marker_8bed8fc3928f8a53c01921ef09feb774 = L.circleMarker(
+            var marker_efa8fe0e2f3611dd90f879cb1e8e64de = L.marker(
                 [48.35541667, 10.87611111],
-                {"bubblingMouseEvents": true, "color": "#8b5e34", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8b5e34", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+                {
+}
             ).addTo(feature_group_f15022dddc93ba0b541fdfe3498e9355);
 
 
-        var popup_61f1c4e85262800c7018cc14697409cb = L.popup({
-  "maxWidth": "100%",
+            var div_icon_72233f2d9e11f9af88b550adf1b3e1ba = L.divIcon({
+  "html": "\u003cdiv style=\"background:#8b5e34;border-radius:50%;padding:3px;box-shadow:0 0 0 1px white,0 1px 4px #0005\"\u003e\u003cdiv style=\"background:white;color:#172435;border-radius:50%;font:bold 12px/14px sans-serif;text-align:center\"\u003e2\u003c/div\u003e\u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "shared-stadium",
+});
+
+
+        var popup_1b40f89d6223a89b08083e082fb0cb5d = L.popup({
+  "maxWidth": 310,
+  "minWidth": 220,
 });
 
 
 
-                var html_ddb502337f71de149749b4bca355f632 = $(`<div id="html_ddb502337f71de149749b4bca355f632" style="width: 100.0%; height: 100.0%;">FC Augsburg II (Bayern)<br>Stadion: Rosenaustadion<br><a href="https://www.fupa.net/match/fc-augsburg-m2-1-fc-schweinfurt-05-m1-261018/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Rosenaustadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_61f1c4e85262800c7018cc14697409cb.setContent(html_ddb502337f71de149749b4bca355f632);
+                var html_ca3520ed1d801157633a4186caaaac0f = $(`<div id="html_ca3520ed1d801157633a4186caaaac0f" style="width: 100.0%; height: 100.0%;">FC Augsburg II (Bayern)<br>Stadion: Rosenaustadion<br><a href="https://www.fupa.net/match/fc-augsburg-m2-1-fc-schweinfurt-05-m1-261018/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Rosenaustadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14<hr>TSV Schwaben Augsburg (Bayern)<br>Stadion: Rosenaustadion<br><a href="https://www.fupa.net/match/tsv-schwaben-augsburg-m1-tsv-aubstadt-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Rosenaustadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_1b40f89d6223a89b08083e082fb0cb5d.setContent(html_ca3520ed1d801157633a4186caaaac0f);
 
 
 
-        circle_marker_8bed8fc3928f8a53c01921ef09feb774.bindPopup(popup_61f1c4e85262800c7018cc14697409cb)
+        marker_efa8fe0e2f3611dd90f879cb1e8e64de.bindPopup(popup_1b40f89d6223a89b08083e082fb0cb5d)
         ;
 
 
 
 
-            circle_marker_8bed8fc3928f8a53c01921ef09feb774.bindTooltip(
+            marker_efa8fe0e2f3611dd90f879cb1e8e64de.bindTooltip(
                 `<div>
-                     FC Augsburg II | Bayern
+                     FC Augsburg II | Bayern<br>TSV Schwaben Augsburg | Bayern
                  </div>`,
                 {
   "sticky": true,
 }
             );
+
+
+                marker_efa8fe0e2f3611dd90f879cb1e8e64de.setIcon(div_icon_72233f2d9e11f9af88b550adf1b3e1ba);
 
 
             var circle_marker_d55eeef9db8da5e4ad3191ee3e69e1f5 = L.circleMarker(
@@ -217,39 +230,6 @@
             circle_marker_d55eeef9db8da5e4ad3191ee3e69e1f5.bindTooltip(
                 `<div>
                      SpVgg Bayreuth | Bayern
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-
-
-            var circle_marker_c6557c08ca53b54ecb75808a9a7e0603 = L.circleMarker(
-                [48.35541667, 10.87611111],
-                {"bubblingMouseEvents": true, "color": "#8b5e34", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8b5e34", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(feature_group_f15022dddc93ba0b541fdfe3498e9355);
-
-
-        var popup_bee9500a2f26d0f1f55828f53af098f9 = L.popup({
-  "maxWidth": "100%",
-});
-
-
-
-                var html_3d396fccce6a6d1f2c1ad093545786c9 = $(`<div id="html_3d396fccce6a6d1f2c1ad093545786c9" style="width: 100.0%; height: 100.0%;">TSV Schwaben Augsburg (Bayern)<br>Stadion: Rosenaustadion<br><a href="https://www.fupa.net/match/tsv-schwaben-augsburg-m1-tsv-aubstadt-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Rosenaustadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_bee9500a2f26d0f1f55828f53af098f9.setContent(html_3d396fccce6a6d1f2c1ad093545786c9);
-
-
-
-        circle_marker_c6557c08ca53b54ecb75808a9a7e0603.bindPopup(popup_bee9500a2f26d0f1f55828f53af098f9)
-        ;
-
-
-
-
-            circle_marker_c6557c08ca53b54ecb75808a9a7e0603.bindTooltip(
-                `<div>
-                     TSV Schwaben Augsburg | Bayern
                  </div>`,
                 {
   "sticky": true,
@@ -1292,37 +1272,50 @@
             );
 
 
-            var circle_marker_8fb6ec473891d83ac0a777452a91ee18 = L.circleMarker(
+            var marker_61ffd15c2d6bca6868e597679710b387 = L.marker(
                 [53.676986, 9.977053],
-                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+                {
+}
             ).addTo(feature_group_bf6d6646aff3409404f62ecb82df1fbe);
 
 
-        var popup_55e58dd9ebccf8457d7ca87bc3b6cbf5 = L.popup({
-  "maxWidth": "100%",
+            var div_icon_e435e9b50460fb20c83b0663d48f8047 = L.divIcon({
+  "html": "\u003cdiv style=\"background:#2563eb;border-radius:50%;padding:3px;box-shadow:0 0 0 1px white,0 1px 4px #0005\"\u003e\u003cdiv style=\"background:white;color:#172435;border-radius:50%;font:bold 12px/14px sans-serif;text-align:center\"\u003e2\u003c/div\u003e\u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "shared-stadium",
+});
+
+
+        var popup_7b2e945c412220437307c9bc1dc54665 = L.popup({
+  "maxWidth": 310,
+  "minWidth": 220,
 });
 
 
 
-                var html_6bba37fdb73161754ae7c8ea14923633 = $(`<div id="html_6bba37fdb73161754ae7c8ea14923633" style="width: 100.0%; height: 100.0%;">FC St. Pauli II (Nord)<br>Stadion: Edmund-Plambeck-Stadion<br><a href="https://www.fupa.net/match/fc-st-pauli-m2-hsc-hannover-m1-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Edmund-Plambeck-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_55e58dd9ebccf8457d7ca87bc3b6cbf5.setContent(html_6bba37fdb73161754ae7c8ea14923633);
+                var html_ceb96a956109522d9ee53d40e3609fa4 = $(`<div id="html_ceb96a956109522d9ee53d40e3609fa4" style="width: 100.0%; height: 100.0%;">FC St. Pauli II (Nord)<br>Stadion: Edmund-Plambeck-Stadion<br><a href="https://www.fupa.net/match/fc-st-pauli-m2-hsc-hannover-m1-261011/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Edmund-Plambeck-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14<hr>Eintracht Norderstedt (Nord)<br>Stadion: Edmund-Plambeck-Stadion<br><a href="https://www.fupa.net/match/fc-eintracht-norderstedt-m1-eimsbuetteler-tv-m1-261018/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Edmund-Plambeck-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_7b2e945c412220437307c9bc1dc54665.setContent(html_ceb96a956109522d9ee53d40e3609fa4);
 
 
 
-        circle_marker_8fb6ec473891d83ac0a777452a91ee18.bindPopup(popup_55e58dd9ebccf8457d7ca87bc3b6cbf5)
+        marker_61ffd15c2d6bca6868e597679710b387.bindPopup(popup_7b2e945c412220437307c9bc1dc54665)
         ;
 
 
 
 
-            circle_marker_8fb6ec473891d83ac0a777452a91ee18.bindTooltip(
+            marker_61ffd15c2d6bca6868e597679710b387.bindTooltip(
                 `<div>
-                     FC St. Pauli II | Nord
+                     FC St. Pauli II | Nord<br>Eintracht Norderstedt | Nord
                  </div>`,
                 {
   "sticky": true,
 }
             );
+
+
+                marker_61ffd15c2d6bca6868e597679710b387.setIcon(div_icon_e435e9b50460fb20c83b0663d48f8047);
 
 
             var circle_marker_de7f67d8365401fa8410f3237fcd6523 = L.circleMarker(
@@ -1417,39 +1410,6 @@
             circle_marker_333ad3ad1782f10a3b03bfe31c5752aa.bindTooltip(
                 `<div>
                      SV Todesfelde | Nord
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-
-
-            var circle_marker_47c4edd4bba7661861352a2efde2b5bc = L.circleMarker(
-                [53.676986, 9.977053],
-                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(feature_group_bf6d6646aff3409404f62ecb82df1fbe);
-
-
-        var popup_3e8330bd5d278620d519c716ee9b1c84 = L.popup({
-  "maxWidth": "100%",
-});
-
-
-
-                var html_a1a5c19318d8d9d9d3fbe6e548b82e01 = $(`<div id="html_a1a5c19318d8d9d9d3fbe6e548b82e01" style="width: 100.0%; height: 100.0%;">Eintracht Norderstedt (Nord)<br>Stadion: Edmund-Plambeck-Stadion<br><a href="https://www.fupa.net/match/fc-eintracht-norderstedt-m1-eimsbuetteler-tv-m1-261018/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Edmund-Plambeck-Stadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_3e8330bd5d278620d519c716ee9b1c84.setContent(html_a1a5c19318d8d9d9d3fbe6e548b82e01);
-
-
-
-        circle_marker_47c4edd4bba7661861352a2efde2b5bc.bindPopup(popup_3e8330bd5d278620d519c716ee9b1c84)
-        ;
-
-
-
-
-            circle_marker_47c4edd4bba7661861352a2efde2b5bc.bindTooltip(
-                `<div>
-                     Eintracht Norderstedt | Nord
                  </div>`,
                 {
   "sticky": true,
@@ -2096,37 +2056,50 @@
             );
 
 
-            var circle_marker_7c4e80718816fe6097d7cedab414c31e = L.circleMarker(
+            var marker_6fe5d6c05dc659db982d1438ae8696f1 = L.marker(
                 [52.43263889, 13.35483333],
-                {"bubblingMouseEvents": true, "color": "#0f766e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0f766e", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+                {
+}
             ).addTo(feature_group_85e509412b22d0bdf546746dd886d6ee);
 
 
-        var popup_5e27c1e44d4be10a4fd37e482742890c = L.popup({
-  "maxWidth": "100%",
+            var div_icon_9cdd9621ceba068224973419b387f996 = L.divIcon({
+  "html": "\u003cdiv style=\"background:#0f766e;border-radius:50%;padding:3px;box-shadow:0 0 0 1px white,0 1px 4px #0005\"\u003e\u003cdiv style=\"background:white;color:#172435;border-radius:50%;font:bold 12px/14px sans-serif;text-align:center\"\u003e2\u003c/div\u003e\u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "shared-stadium",
+});
+
+
+        var popup_e1d4ef22b64d9828507d4e91e34dec65 = L.popup({
+  "maxWidth": 310,
+  "minWidth": 220,
 });
 
 
 
-                var html_ce9762b89352524f4f239990135635d9 = $(`<div id="html_ce9762b89352524f4f239990135635d9" style="width: 100.0%; height: 100.0%;">BFC Preussen (Nordost)<br>Stadion: Preussenstadion<br><a href="https://www.fupa.net/match/bfc-preussen-m1-vsg-altglienicke-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Preussenstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_5e27c1e44d4be10a4fd37e482742890c.setContent(html_ce9762b89352524f4f239990135635d9);
+                var html_9e6cae3b83f360d391f27fa32eabd8f8 = $(`<div id="html_9e6cae3b83f360d391f27fa32eabd8f8" style="width: 100.0%; height: 100.0%;">BFC Preussen (Nordost)<br>Stadion: Preussenstadion<br><a href="https://www.fupa.net/match/bfc-preussen-m1-vsg-altglienicke-m1-261017/info" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Preussenstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14<hr>RSV Eintracht 1949 (Nordost)<br>Stadion: Preussenstadion<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_Nordost_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Preussenstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
+                popup_e1d4ef22b64d9828507d4e91e34dec65.setContent(html_9e6cae3b83f360d391f27fa32eabd8f8);
 
 
 
-        circle_marker_7c4e80718816fe6097d7cedab414c31e.bindPopup(popup_5e27c1e44d4be10a4fd37e482742890c)
+        marker_6fe5d6c05dc659db982d1438ae8696f1.bindPopup(popup_e1d4ef22b64d9828507d4e91e34dec65)
         ;
 
 
 
 
-            circle_marker_7c4e80718816fe6097d7cedab414c31e.bindTooltip(
+            marker_6fe5d6c05dc659db982d1438ae8696f1.bindTooltip(
                 `<div>
-                     BFC Preussen | Nordost
+                     BFC Preussen | Nordost<br>RSV Eintracht 1949 | Nordost
                  </div>`,
                 {
   "sticky": true,
 }
             );
+
+
+                marker_6fe5d6c05dc659db982d1438ae8696f1.setIcon(div_icon_9cdd9621ceba068224973419b387f996);
 
 
             var circle_marker_d49e8f8fea5d84d8687d021d05c27ade = L.circleMarker(
@@ -2287,39 +2260,6 @@
             circle_marker_7f9723fe33b1755395a0bb3ddde02f3b.bindTooltip(
                 `<div>
                      SV Tasmania Berlin | Nordost
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-
-
-            var circle_marker_ab357efea8213cf8f0c0465e31f8a391 = L.circleMarker(
-                [52.43263889, 13.35483333],
-                {"bubblingMouseEvents": true, "color": "#0f766e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0f766e", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(feature_group_85e509412b22d0bdf546746dd886d6ee);
-
-
-        var popup_aaf6af58c10d6ca2a8dd1f2870f414f7 = L.popup({
-  "maxWidth": "100%",
-});
-
-
-
-                var html_465212c96f59de79bff776bf63b77d32 = $(`<div id="html_465212c96f59de79bff776bf63b77d32" style="width: 100.0%; height: 100.0%;">RSV Eintracht 1949 (Nordost)<br>Stadion: Preussenstadion<br><a href="https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_Nordost_2026/27" target="_blank" rel="noopener">Quelle: Heimspielstätte</a><br><a href="https://de.wikipedia.org/wiki/Preussenstadion" target="_blank" rel="noopener">Quelle: Koordinaten</a><br>Geprüft: 2026-10-14</div>`)[0];
-                popup_aaf6af58c10d6ca2a8dd1f2870f414f7.setContent(html_465212c96f59de79bff776bf63b77d32);
-
-
-
-        circle_marker_ab357efea8213cf8f0c0465e31f8a391.bindPopup(popup_aaf6af58c10d6ca2a8dd1f2870f414f7)
-        ;
-
-
-
-
-            circle_marker_ab357efea8213cf8f0c0465e31f8a391.bindTooltip(
-                `<div>
-                     RSV Eintracht 1949 | Nordost
                  </div>`,
                 {
   "sticky": true,
@@ -4967,7 +4907,7 @@
             feature_group_ce43628815b9e84be5ffa5b5ecfac733.addTo(map_f908f801ee22427965e5a4945372504d);
 
 
-            var layer_control_f2934ade4ba74665ab53c95ed916ac15_layers = {
+            var layer_control_bfdff7bc422e972ed82f87d96af6ad7a_layers = {
                 base_layers : {
                     "OpenStreetMap DE" : tile_layer_4ef25dade7e3f33d652cb90b853973e7,
                 },
@@ -4980,8 +4920,8 @@
                 },
             };
             let layer_control_f2934ade4ba74665ab53c95ed916ac15 = L.control.layers(
-                layer_control_f2934ade4ba74665ab53c95ed916ac15_layers.base_layers,
-                layer_control_f2934ade4ba74665ab53c95ed916ac15_layers.overlays,
+                layer_control_bfdff7bc422e972ed82f87d96af6ad7a_layers.base_layers,
+                layer_control_bfdff7bc422e972ed82f87d96af6ad7a_layers.overlays,
                 {
   "position": "topright",
   "collapsed": window.innerWidth < 600,

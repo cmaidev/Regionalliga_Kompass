@@ -193,7 +193,14 @@ def test_future_regionalliga_map_keeps_feeders_and_oberliga_markers_together(inp
             if row["entry"] == "Oberliga":
                 assert oberliga_inputs[1][row["source_competition"]] == name
     map_html = (tmp_path / variant["map_html"]).read_text(encoding="utf-8")
-    assert map_html.count("L.circleMarker(") == 91
+    locations = Counter(
+        (league, grounds[row["team"]]["lat"], grounds[row["team"]]["lon"])
+        for league, group in transition["leagues"].items() for row in group["teams"]
+    )
+    assert map_html.count("L.circleMarker(") == sum(n == 1 for n in locations.values())
+    assert map_html.count("L.divIcon(") == sum(n > 1 for n in locations.values())
+    assert all(f'{team} | {league}' in map_html for league, teams in variant["clubs_by_league"].items()
+               for team in teams)
     assert map_html.count("new L.RegularPolygonMarker(") == 36
     assert all(json.dumps(f"Regionalliga {name}") in map_html for name in transition["leagues"])
     assert "L.control.layers(" in map_html
