@@ -4,6 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Regionalliga-Kompass · Modelle und Karten</title>
+  <script>
+    (() => {
+      const goatCounterSite = "https://cmaidev.goatcounter.com";
+      const path = "/Regionalliga_Kompass/";
+      if (!goatCounterSite || location.origin !== "https://cmaidev.github.io" ||
+          ![path, path + "index.html"].includes(location.pathname) || window.self !== window.top) return;
+
+      window.goatcounter = { path };
+      const script = document.createElement("script");
+      script.dataset.goatcounter = goatCounterSite + "/count";
+      script.src = "https://gc.zgo.at/count.js";
+      script.async = true;
+      document.head.appendChild(script);
+    })();
+  </script>
   <style>
     :root {
       --bg: #f3f5f4;

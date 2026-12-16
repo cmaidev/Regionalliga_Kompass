@@ -190,13 +190,17 @@ Neben KMeans werden 10 verschiedene Start-Seeds verwendet, um lokale Optima zu v
 ## Schnellstart
 ```powershell
 python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python kompass.py
 python kompass_report.py
 ```
 
+Nach einem Ordnerwechsel können die Startskripte in `.venv` noch den alten Pfad enthalten. Bei gleicher Python-Version erzeugt `python -m venv .venv` aus einer frischen Shell die Aktivierungsskripte neu. Nach der Aktivierung mit `python -c "import sys; print(sys.executable)"` den Pfad prüfen und bei Bedarf die Pakete mit `python -m pip install --force-reinstall -r requirements.txt` neu installieren.
+
 ## Tests
+`pytest.ini` setzt den Importpfad auf das Projektverzeichnis und begrenzt die automatische Testsuche auf `tests/`. So funktioniert auch `pytest -q` und alte temporäre Verzeichnisse in `outputs/` werden übersprungen.
+
 ```bash
 python -m pytest tests/ -v
 ```
@@ -264,3 +268,8 @@ Die Ausgabe wird aus `docs/` bereitgestellt (Repository-Settings: Branch `main`,
 Nach jedem Lauf die geänderten `docs/*.html` committen.
 
 https://cmaidev.github.io/Regionalliga_Kompass/
+
+### Besucherstatistik
+Die öffentliche Startseite nutzt [GoatCounter](https://cmaidev.goatcounter.com/). Die Konto-Adresse steht in `kompass_report.py` unter `goatCounterSite` ohne abschließenden Schrägstrich. Ein leerer Wert deaktiviert die Statistik. Nach Änderungen den Report neu erzeugen und `docs/index.html` veröffentlichen.
+
+Nur die öffentliche Startseite lädt das Skript. `/Regionalliga_Kompass/` und `/Regionalliga_Kompass/index.html` zählen als dieselbe Seite. Lokale Vorschauen, eingebettete Karten und Wechsel zwischen Ansichten lösen keine zusätzlichen Aufrufe aus. Die Auswertung steht im GoatCounter-Dashboard.
