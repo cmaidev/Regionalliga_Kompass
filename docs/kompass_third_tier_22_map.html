@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    
+
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
     <title>3. Liga · 22 Teams · BFV-Übergang · 3. Ebene</title>
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
@@ -14,11 +14,11 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
-    
+
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_0627abf7ca2f825654f72ac35e4822aa {
+                #map_e673552b0191cb2ef113445e348f359d {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -50,38 +50,86 @@
                 L_DISABLE_3D = false;
             </script>
 
-        
+
 </head>
 <body>
-    
-    <div class="kompass-map-heading" style="position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1000;max-width:60%;padding:8px 12px;background:white;border:1px solid #ccc;border-radius:6px;font:13px/1.4 sans-serif;text-align:center;"><strong>3. Liga · 22 Teams · BFV-Übergang · 3. Ebene</strong></div>
-    <div aria-label="Kartenlegende" style="position:fixed;bottom:24px;left:8px;z-index:1000;background:white;border:1px solid #ccc;border-radius:6px;padding:8px 10px;font:13px/1.5 sans-serif;"><span aria-hidden="true" style="color:#2459a6">●</span> In beiden Kadern<br><span aria-hidden="true" style="color:#b54812">●</span> Nur bei 22 Teams</div>
-    
-            <div class="folium-map" id="map_0627abf7ca2f825654f72ac35e4822aa" ></div>
-        
+
+
+    <style>
+      .kompass-map-heading, .map-legend {
+        position: fixed; z-index: 1001; background: #fffffff5; color: #182e30;
+        border: 1px solid #d9e1eb; border-radius: 8px; font: 13px/1.4 sans-serif;
+        box-shadow: 0 2px 10px #0f172a14;
+      }
+      .kompass-map-heading {
+        top: 12px; left: 50%; transform: translateX(-50%); width: max-content;
+        max-width: 60%; padding: 8px 12px; text-align: center; pointer-events: none;
+      }
+      .map-legend { bottom: 24px; left: 16px; max-width: min(270px, 92vw); }
+      .map-legend summary { display: list-item; padding: 8px 12px; color: #146454; font-weight: bold; cursor: pointer; }
+      .map-legend div { padding: 0 12px 10px; max-height: 60vh; overflow-y: auto; }
+      @media (max-width: 760px), (max-height: 420px) {
+        .kompass-map-heading { top: 8px; max-width: calc(100% - 116px); padding: 5px 7px; font: 12px/1.25 sans-serif; }
+        .map-legend { left: 8px; bottom: 26px; }
+        .map-legend summary { padding: 12px 14px; }
+        .leaflet-popup-content { max-width: calc(100vw - 70px); max-height: 46vh; overflow: auto; }
+        .leaflet-control-attribution { font-size: 10px; }
+      }
+    </style>
+
+    <div class="kompass-map-heading"><strong>3. Liga · 22 Teams · BFV-Übergang · 3. Ebene</strong></div>
+    <details class="map-legend" aria-label="Kartenlegende">
+      <summary>Legende</summary><div><span aria-hidden="true" style="color:#2459a6">●</span> In beiden Kadern<br><span aria-hidden="true" style="color:#b54812">●</span> Nur bei 22 Teams</div>
+    </details>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const map = map_e673552b0191cb2ef113445e348f359d;
+        const heading = document.querySelector(".kompass-map-heading");
+        const legend = document.querySelector(".map-legend");
+        const compact = matchMedia("(max-width: 760px), (max-height: 420px)");
+        const setLegend = () => { legend.open = !compact.matches; };
+        setLegend();
+        compact.addEventListener("change", setLegend);
+        const fit = () => {
+          if (!map.getContainer().clientWidth || !map.getContainer().clientHeight) return;
+          map.fitBounds([[47.979242, 6.097222], [54.084958, 12.107238]], {
+            paddingTopLeft: [22, heading.getBoundingClientRect().bottom + 18],
+            paddingBottomRight: [22, compact.matches ? 86 : 32],
+            maxZoom: 12, animate: false
+          });
+        };
+        map.on("resize", fit);
+        fit();
+      });
+    </script>
+
+
+            <div class="folium-map" id="map_e673552b0191cb2ef113445e348f359d" ></div>
+
 </body>
 <script>
-    
-    
-            var map_0627abf7ca2f825654f72ac35e4822aa = L.map(
-                "map_0627abf7ca2f825654f72ac35e4822aa",
+
+
+            var map_e673552b0191cb2ef113445e348f359d = L.map(
+                "map_e673552b0191cb2ef113445e348f359d",
                 {
-                    center: [50.559011015151505, 8.802567135959595],
+                    center: [50.428478136363644, 8.926662130909092],
                     crs: L.CRS.EPSG3857,
                     ...{
-  "zoom": 10,
+  "zoom": 6,
   "zoomControl": true,
   "preferCanvas": false,
+  "zoomSnap": 0.25,
 }
 
                 }
             );
 
-            
 
-        
-    
-            var tile_layer_4fa9ca8437963105add9bc7fb7e0389a = L.tileLayer(
+
+
+
+            var tile_layer_196aa8f1b0ee6ab4736325d0d5fe03c5 = L.tileLayer(
                 "https://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -96,41 +144,35 @@
 }
 
             );
-        
-    
-            tile_layer_4fa9ca8437963105add9bc7fb7e0389a.addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-            map_0627abf7ca2f825654f72ac35e4822aa.fitBounds(
-                [[54.084958, 12.095136], [52.707988, 7.297963], [50.793333, 6.097222], [48.990856, 12.107238], [52.37658889, 9.7729], [49.248108, 6.983954], [51.261635, 6.733163], [51.493611, 6.854444], [51.486873, 6.976628], [52.280833333333, 8.0711111111111], [50.960227, 11.037247], [48.74546, 11.485514], [51.929831, 7.624605], [49.020019, 8.413035], [49.47916667, 8.49944444], [49.479534, 8.502516], [50.071244, 8.256644], [49.27827, 8.84212], [49.76719444, 9.93294444], [48.979865, 9.394126], [47.979242, 10.165114], [51.883405, 8.513408]],
-                {"padding": [36, 36]}
-            );
-        
-    
-            var circle_marker_dc9ca2cb1a76a1b03a8d3364aa6112d9 = L.circleMarker(
+
+
+            tile_layer_196aa8f1b0ee6ab4736325d0d5fe03c5.addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+            var circle_marker_ad749e624cec46f29c4796124afde462 = L.circleMarker(
                 [54.084958, 12.095136],
                 {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_adf5f790d82cbf7dfc3943f082b59c4b = L.popup({
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_ece8ae069e24ea136e7f669c12cbe76a = L.popup({
   "maxWidth": 300,
 });
 
-        
-            
-                var html_4d9a1f5f4b548204e7da836fb20592db = $(`<div id="html_4d9a1f5f4b548204e7da836fb20592db" style="width: 100.0%; height: 100.0%;"><strong>F.C. Hansa Rostock</strong><br>Ostseestadion<br>3. Liga<br>Saisondistanz: 20.781,6 km<br>Ø Auswärtsfahrt: 989,6 km<br>Mehrkilometer: +2.069,4 km</div>`)[0];
-                popup_adf5f790d82cbf7dfc3943f082b59c4b.setContent(html_4d9a1f5f4b548204e7da836fb20592db);
-            
-        
 
-        circle_marker_dc9ca2cb1a76a1b03a8d3364aa6112d9.bindPopup(popup_adf5f790d82cbf7dfc3943f082b59c4b)
+
+                var html_fbbdcc80839a004a6671dd05c241bf1e = $(`<div id="html_fbbdcc80839a004a6671dd05c241bf1e" style="width: 100.0%; height: 100.0%;"><strong>F.C. Hansa Rostock</strong><br>Ostseestadion<br>3. Liga<br>Saisondistanz: 21.177,5 km<br>Ø Auswärtsfahrt: 1.008,5 km<br>Mehrkilometer: +2.389,1 km</div>`)[0];
+                popup_ece8ae069e24ea136e7f669c12cbe76a.setContent(html_fbbdcc80839a004a6671dd05c241bf1e);
+
+
+
+        circle_marker_ad749e624cec46f29c4796124afde462.bindPopup(popup_ece8ae069e24ea136e7f669c12cbe76a)
         ;
 
-        
-    
-    
-            circle_marker_dc9ca2cb1a76a1b03a8d3364aa6112d9.bindTooltip(
+
+
+
+            circle_marker_ad749e624cec46f29c4796124afde462.bindTooltip(
                 `<div>
                      F.C. Hansa Rostock
                  </div>`,
@@ -138,32 +180,32 @@
   "sticky": true,
 }
             );
-        
-    
-            var circle_marker_f2359d786a5a4a7555645864551eec7d = L.circleMarker(
+
+
+            var circle_marker_f46ef3016753e2741b3f4077d64c5ed8 = L.circleMarker(
                 [52.707988, 7.297963],
                 {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_20201bee8cae664fc268b7823505f8cd = L.popup({
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_4679a1040cb3b843e3e8419cf0c7f7f0 = L.popup({
   "maxWidth": 300,
 });
 
-        
-            
-                var html_25ab4d0f09b3b225fe917af2de2c03d4 = $(`<div id="html_25ab4d0f09b3b225fe917af2de2c03d4" style="width: 100.0%; height: 100.0%;"><strong>SV Meppen</strong><br>Hänsch-Arena<br>3. Liga<br>Saisondistanz: 12.957,0 km<br>Ø Auswärtsfahrt: 617,0 km<br>Mehrkilometer: +1.374,3 km</div>`)[0];
-                popup_20201bee8cae664fc268b7823505f8cd.setContent(html_25ab4d0f09b3b225fe917af2de2c03d4);
-            
-        
 
-        circle_marker_f2359d786a5a4a7555645864551eec7d.bindPopup(popup_20201bee8cae664fc268b7823505f8cd)
+
+                var html_2ebf217b4942cc0cbd25e62c9bdae4c6 = $(`<div id="html_2ebf217b4942cc0cbd25e62c9bdae4c6" style="width: 100.0%; height: 100.0%;"><strong>SV Meppen</strong><br>Hänsch-Arena<br>3. Liga<br>Saisondistanz: 13.721,2 km<br>Ø Auswärtsfahrt: 653,4 km<br>Mehrkilometer: +1.877,1 km</div>`)[0];
+                popup_4679a1040cb3b843e3e8419cf0c7f7f0.setContent(html_2ebf217b4942cc0cbd25e62c9bdae4c6);
+
+
+
+        circle_marker_f46ef3016753e2741b3f4077d64c5ed8.bindPopup(popup_4679a1040cb3b843e3e8419cf0c7f7f0)
         ;
 
-        
-    
-    
-            circle_marker_f2359d786a5a4a7555645864551eec7d.bindTooltip(
+
+
+
+            circle_marker_f46ef3016753e2741b3f4077d64c5ed8.bindTooltip(
                 `<div>
                      SV Meppen
                  </div>`,
@@ -171,98 +213,32 @@
   "sticky": true,
 }
             );
-        
-    
-            var circle_marker_da1ad0468e28a8d02c4601c9e67314c8 = L.circleMarker(
-                [50.793333, 6.097222],
-                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_d08e8c55f0874b6fbed00d2b84dda637 = L.popup({
-  "maxWidth": 300,
-});
 
-        
-            
-                var html_efece7dd3bc933f432d4c4b70f35b82d = $(`<div id="html_efece7dd3bc933f432d4c4b70f35b82d" style="width: 100.0%; height: 100.0%;"><strong>Alemannia Aachen</strong><br>Tivoli<br>3. Liga<br>Saisondistanz: 11.119,8 km<br>Ø Auswärtsfahrt: 529,5 km<br>Mehrkilometer: +1.273,1 km</div>`)[0];
-                popup_d08e8c55f0874b6fbed00d2b84dda637.setContent(html_efece7dd3bc933f432d4c4b70f35b82d);
-            
-        
 
-        circle_marker_da1ad0468e28a8d02c4601c9e67314c8.bindPopup(popup_d08e8c55f0874b6fbed00d2b84dda637)
-        ;
-
-        
-    
-    
-            circle_marker_da1ad0468e28a8d02c4601c9e67314c8.bindTooltip(
-                `<div>
-                     Alemannia Aachen
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_e4b059900dbc50a773a7b2085f925ea9 = L.circleMarker(
-                [48.990856, 12.107238],
-                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_7f36e03f8e891b698f124f2133ca578a = L.popup({
-  "maxWidth": 300,
-});
-
-        
-            
-                var html_49af10455c044e42ff0ab2b4f91e9ea1 = $(`<div id="html_49af10455c044e42ff0ab2b4f91e9ea1" style="width: 100.0%; height: 100.0%;"><strong>SSV Jahn Regensburg</strong><br>Jahnstadion Regensburg<br>3. Liga<br>Saisondistanz: 14.523,3 km<br>Ø Auswärtsfahrt: 691,6 km<br>Mehrkilometer: +1.184,2 km</div>`)[0];
-                popup_7f36e03f8e891b698f124f2133ca578a.setContent(html_49af10455c044e42ff0ab2b4f91e9ea1);
-            
-        
-
-        circle_marker_e4b059900dbc50a773a7b2085f925ea9.bindPopup(popup_7f36e03f8e891b698f124f2133ca578a)
-        ;
-
-        
-    
-    
-            circle_marker_e4b059900dbc50a773a7b2085f925ea9.bindTooltip(
-                `<div>
-                     SSV Jahn Regensburg
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_108d9adda4035367b9e9fb38fd8a4182 = L.circleMarker(
+            var circle_marker_e985aebfc2cf1e5bc457a1dac790c082 = L.circleMarker(
                 [52.37658889, 9.7729],
                 {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_e3f154e2a3a56a0b4b0cb0f85999ef5b = L.popup({
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_1c89f4397853b89f2b3553a57a132f5e = L.popup({
   "maxWidth": 300,
 });
 
-        
-            
-                var html_d02bd3959b6836c556c50726427722c7 = $(`<div id="html_d02bd3959b6836c556c50726427722c7" style="width: 100.0%; height: 100.0%;"><strong>Hannover 96 II</strong><br>Eilenriedestadion<br>Regionalliga Nord<br>Saisondistanz: 12.062,9 km<br>Ø Auswärtsfahrt: 574,4 km<br>Mehrkilometer: +1.183,5 km</div>`)[0];
-                popup_e3f154e2a3a56a0b4b0cb0f85999ef5b.setContent(html_d02bd3959b6836c556c50726427722c7);
-            
-        
 
-        circle_marker_108d9adda4035367b9e9fb38fd8a4182.bindPopup(popup_e3f154e2a3a56a0b4b0cb0f85999ef5b)
+
+                var html_490365060bc9c15482dc0b678f5bf2aa = $(`<div id="html_490365060bc9c15482dc0b678f5bf2aa" style="width: 100.0%; height: 100.0%;"><strong>Hannover 96 II</strong><br>Eilenriedestadion<br>Regionalliga Nord<br>Saisondistanz: 12.528,2 km<br>Ø Auswärtsfahrt: 596,6 km<br>Mehrkilometer: +1.560,3 km</div>`)[0];
+                popup_1c89f4397853b89f2b3553a57a132f5e.setContent(html_490365060bc9c15482dc0b678f5bf2aa);
+
+
+
+        circle_marker_e985aebfc2cf1e5bc457a1dac790c082.bindPopup(popup_1c89f4397853b89f2b3553a57a132f5e)
         ;
 
-        
-    
-    
-            circle_marker_108d9adda4035367b9e9fb38fd8a4182.bindTooltip(
+
+
+
+            circle_marker_e985aebfc2cf1e5bc457a1dac790c082.bindTooltip(
                 `<div>
                      Hannover 96 II
                  </div>`,
@@ -270,263 +246,32 @@
   "sticky": true,
 }
             );
-        
-    
-            var circle_marker_dbfad83b9a162b7ee77186e9f9f4c574 = L.circleMarker(
-                [49.248108, 6.983954],
-                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_dc63e13a52bb0af9b6228136008666b2 = L.popup({
-  "maxWidth": 300,
-});
 
-        
-            
-                var html_eb37666a785f7d896657386476881fdd = $(`<div id="html_eb37666a785f7d896657386476881fdd" style="width: 100.0%; height: 100.0%;"><strong>1. FC Saarbrücken</strong><br>Ludwigsparkstadion<br>3. Liga<br>Saisondistanz: 11.230,2 km<br>Ø Auswärtsfahrt: 534,8 km<br>Mehrkilometer: +1.170,8 km</div>`)[0];
-                popup_dc63e13a52bb0af9b6228136008666b2.setContent(html_eb37666a785f7d896657386476881fdd);
-            
-        
 
-        circle_marker_dbfad83b9a162b7ee77186e9f9f4c574.bindPopup(popup_dc63e13a52bb0af9b6228136008666b2)
-        ;
-
-        
-    
-    
-            circle_marker_dbfad83b9a162b7ee77186e9f9f4c574.bindTooltip(
-                `<div>
-                     1. FC Saarbrücken
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_4c2d4c2fccec6594d2b3c842d0fa1ed6 = L.circleMarker(
-                [51.261635, 6.733163],
-                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_0ab0c6294b9d36d76b4ff873e7900f19 = L.popup({
-  "maxWidth": 300,
-});
-
-        
-            
-                var html_c332273811c72af35d8f369503250d7a = $(`<div id="html_c332273811c72af35d8f369503250d7a" style="width: 100.0%; height: 100.0%;"><strong>Fortuna Düsseldorf</strong><br>Merkur Spiel-Arena<br>3. Liga<br>Saisondistanz: 10.085,0 km<br>Ø Auswärtsfahrt: 480,2 km<br>Mehrkilometer: +1.163,7 km</div>`)[0];
-                popup_0ab0c6294b9d36d76b4ff873e7900f19.setContent(html_c332273811c72af35d8f369503250d7a);
-            
-        
-
-        circle_marker_4c2d4c2fccec6594d2b3c842d0fa1ed6.bindPopup(popup_0ab0c6294b9d36d76b4ff873e7900f19)
-        ;
-
-        
-    
-    
-            circle_marker_4c2d4c2fccec6594d2b3c842d0fa1ed6.bindTooltip(
-                `<div>
-                     Fortuna Düsseldorf
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_fee1f6b808e032205a91aefc986ea6cb = L.circleMarker(
-                [51.493611, 6.854444],
-                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_e1044918fe4811845116ce6df72f29a2 = L.popup({
-  "maxWidth": 300,
-});
-
-        
-            
-                var html_31abd30a6137307fd6bf538ebb216e20 = $(`<div id="html_31abd30a6137307fd6bf538ebb216e20" style="width: 100.0%; height: 100.0%;"><strong>Rot-Weiß Oberhausen</strong><br>Stadion Niederrhein<br>Regionalliga West<br>Saisondistanz: 10.150,0 km<br>Ø Auswärtsfahrt: 483,3 km<br>Mehrkilometer: +1.159,4 km</div>`)[0];
-                popup_e1044918fe4811845116ce6df72f29a2.setContent(html_31abd30a6137307fd6bf538ebb216e20);
-            
-        
-
-        circle_marker_fee1f6b808e032205a91aefc986ea6cb.bindPopup(popup_e1044918fe4811845116ce6df72f29a2)
-        ;
-
-        
-    
-    
-            circle_marker_fee1f6b808e032205a91aefc986ea6cb.bindTooltip(
-                `<div>
-                     Rot-Weiß Oberhausen
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_87aa703d1ef5deb05df25cc873a74d53 = L.circleMarker(
-                [51.486873, 6.976628],
-                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_3c6d5e5e3c14cbe1839019b82676bd0b = L.popup({
-  "maxWidth": 300,
-});
-
-        
-            
-                var html_bce3c2876b75cc434cd320a4b4081dca = $(`<div id="html_bce3c2876b75cc434cd320a4b4081dca" style="width: 100.0%; height: 100.0%;"><strong>Rot-Weiss Essen</strong><br>Stadion an der Hafenstraße<br>3. Liga<br>Saisondistanz: 9.974,1 km<br>Ø Auswärtsfahrt: 475,0 km<br>Mehrkilometer: +1.134,0 km</div>`)[0];
-                popup_3c6d5e5e3c14cbe1839019b82676bd0b.setContent(html_bce3c2876b75cc434cd320a4b4081dca);
-            
-        
-
-        circle_marker_87aa703d1ef5deb05df25cc873a74d53.bindPopup(popup_3c6d5e5e3c14cbe1839019b82676bd0b)
-        ;
-
-        
-    
-    
-            circle_marker_87aa703d1ef5deb05df25cc873a74d53.bindTooltip(
-                `<div>
-                     Rot-Weiss Essen
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_ef41e6f2d2c22908f685861855577d79 = L.circleMarker(
-                [52.280833333333, 8.0711111111111],
-                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_7c837fec8061d5429626a3fc57619765 = L.popup({
-  "maxWidth": 300,
-});
-
-        
-            
-                var html_40d9b8f0309c094c58c28773da1f1011 = $(`<div id="html_40d9b8f0309c094c58c28773da1f1011" style="width: 100.0%; height: 100.0%;"><strong>VfL Osnabrück</strong><br>Bremer Brücke<br>2. Bundesliga<br>Saisondistanz: 11.011,9 km<br>Ø Auswärtsfahrt: 524,4 km<br>Mehrkilometer: +1.109,1 km</div>`)[0];
-                popup_7c837fec8061d5429626a3fc57619765.setContent(html_40d9b8f0309c094c58c28773da1f1011);
-            
-        
-
-        circle_marker_ef41e6f2d2c22908f685861855577d79.bindPopup(popup_7c837fec8061d5429626a3fc57619765)
-        ;
-
-        
-    
-    
-            circle_marker_ef41e6f2d2c22908f685861855577d79.bindTooltip(
-                `<div>
-                     VfL Osnabrück
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_3901f6efcb309f38d12d415be4a5aaa1 = L.circleMarker(
-                [50.960227, 11.037247],
-                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_6eb1da0d0dc52ede93a70b2e56969291 = L.popup({
-  "maxWidth": 300,
-});
-
-        
-            
-                var html_8b665ff2a2b91997c8b6261ef556097f = $(`<div id="html_8b665ff2a2b91997c8b6261ef556097f" style="width: 100.0%; height: 100.0%;"><strong>FC Rot-Weiß Erfurt</strong><br>Steigerwaldstadion<br>Regionalliga Nordost<br>Saisondistanz: 11.225,0 km<br>Ø Auswärtsfahrt: 534,5 km<br>Mehrkilometer: +1.080,5 km</div>`)[0];
-                popup_6eb1da0d0dc52ede93a70b2e56969291.setContent(html_8b665ff2a2b91997c8b6261ef556097f);
-            
-        
-
-        circle_marker_3901f6efcb309f38d12d415be4a5aaa1.bindPopup(popup_6eb1da0d0dc52ede93a70b2e56969291)
-        ;
-
-        
-    
-    
-            circle_marker_3901f6efcb309f38d12d415be4a5aaa1.bindTooltip(
-                `<div>
-                     FC Rot-Weiß Erfurt
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_125a05516d666f9a6bc92f496f62c1b8 = L.circleMarker(
-                [48.74546, 11.485514],
-                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_ddadbea8e5c3c1bf9994db6a429328e2 = L.popup({
-  "maxWidth": 300,
-});
-
-        
-            
-                var html_72ab7904027c61280e1d31db5dc81360 = $(`<div id="html_72ab7904027c61280e1d31db5dc81360" style="width: 100.0%; height: 100.0%;"><strong>FC Ingolstadt 04</strong><br>Audi-Sportpark<br>3. Liga<br>Saisondistanz: 13.784,6 km<br>Ø Auswärtsfahrt: 656,4 km<br>Mehrkilometer: +1.074,4 km</div>`)[0];
-                popup_ddadbea8e5c3c1bf9994db6a429328e2.setContent(html_72ab7904027c61280e1d31db5dc81360);
-            
-        
-
-        circle_marker_125a05516d666f9a6bc92f496f62c1b8.bindPopup(popup_ddadbea8e5c3c1bf9994db6a429328e2)
-        ;
-
-        
-    
-    
-            circle_marker_125a05516d666f9a6bc92f496f62c1b8.bindTooltip(
-                `<div>
-                     FC Ingolstadt 04
-                 </div>`,
-                {
-  "sticky": true,
-}
-            );
-        
-    
-            var circle_marker_bee2199e003767e67201afacc5b11afc = L.circleMarker(
+            var circle_marker_64991351ee954b156b79bc816476a89b = L.circleMarker(
                 [51.929831, 7.624605],
                 {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_af71b553bb4334e4a5e8c35738a04233 = L.popup({
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_fd70fa9cf1a510cb7be51dec751c5757 = L.popup({
   "maxWidth": 300,
 });
 
-        
-            
-                var html_d844e1ca0dff7e62d576262fcf7044e9 = $(`<div id="html_d844e1ca0dff7e62d576262fcf7044e9" style="width: 100.0%; height: 100.0%;"><strong>SC Preußen Münster</strong><br>Preußenstadion<br>3. Liga<br>Saisondistanz: 10.248,2 km<br>Ø Auswärtsfahrt: 488,0 km<br>Mehrkilometer: +1.073,0 km</div>`)[0];
-                popup_af71b553bb4334e4a5e8c35738a04233.setContent(html_d844e1ca0dff7e62d576262fcf7044e9);
-            
-        
 
-        circle_marker_bee2199e003767e67201afacc5b11afc.bindPopup(popup_af71b553bb4334e4a5e8c35738a04233)
+
+                var html_fe1165bebe39f6a0cdde0a83ee3d706d = $(`<div id="html_fe1165bebe39f6a0cdde0a83ee3d706d" style="width: 100.0%; height: 100.0%;"><strong>SC Preußen Münster</strong><br>Preußenstadion<br>3. Liga<br>Saisondistanz: 10.902,2 km<br>Ø Auswärtsfahrt: 519,2 km<br>Mehrkilometer: +1.530,6 km</div>`)[0];
+                popup_fd70fa9cf1a510cb7be51dec751c5757.setContent(html_fe1165bebe39f6a0cdde0a83ee3d706d);
+
+
+
+        circle_marker_64991351ee954b156b79bc816476a89b.bindPopup(popup_fd70fa9cf1a510cb7be51dec751c5757)
         ;
 
-        
-    
-    
-            circle_marker_bee2199e003767e67201afacc5b11afc.bindTooltip(
+
+
+
+            circle_marker_64991351ee954b156b79bc816476a89b.bindTooltip(
                 `<div>
                      SC Preußen Münster
                  </div>`,
@@ -534,131 +279,263 @@
   "sticky": true,
 }
             );
-        
-    
-            var circle_marker_a872b74c06cd8e3bdb4535667c32e6e4 = L.circleMarker(
-                [49.020019, 8.413035],
+
+
+            var circle_marker_2bf8d275f24be358dd3cfb18c23b1e18 = L.circleMarker(
+                [51.493611, 6.854444],
                 {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_36aef17d78f348efe742704d3ff7fe9d = L.popup({
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_f0af52462e921d423d61ae2cafd92aa5 = L.popup({
   "maxWidth": 300,
 });
 
-        
-            
-                var html_0532e7cb786562bdb4ec038dbcdccb6d = $(`<div id="html_0532e7cb786562bdb4ec038dbcdccb6d" style="width: 100.0%; height: 100.0%;"><strong>Karlsruher SC</strong><br>BBBank Wildpark<br>2. Bundesliga<br>Saisondistanz: 10.177,8 km<br>Ø Auswärtsfahrt: 484,7 km<br>Mehrkilometer: +983,7 km</div>`)[0];
-                popup_36aef17d78f348efe742704d3ff7fe9d.setContent(html_0532e7cb786562bdb4ec038dbcdccb6d);
-            
-        
 
-        circle_marker_a872b74c06cd8e3bdb4535667c32e6e4.bindPopup(popup_36aef17d78f348efe742704d3ff7fe9d)
+
+                var html_e2e97dc81566660615f484256facfda9 = $(`<div id="html_e2e97dc81566660615f484256facfda9" style="width: 100.0%; height: 100.0%;"><strong>Rot-Weiß Oberhausen</strong><br>Stadion Niederrhein<br>Regionalliga West<br>Saisondistanz: 10.649,3 km<br>Ø Auswärtsfahrt: 507,1 km<br>Mehrkilometer: +1.494,4 km</div>`)[0];
+                popup_f0af52462e921d423d61ae2cafd92aa5.setContent(html_e2e97dc81566660615f484256facfda9);
+
+
+
+        circle_marker_2bf8d275f24be358dd3cfb18c23b1e18.bindPopup(popup_f0af52462e921d423d61ae2cafd92aa5)
         ;
 
-        
-    
-    
-            circle_marker_a872b74c06cd8e3bdb4535667c32e6e4.bindTooltip(
+
+
+
+            circle_marker_2bf8d275f24be358dd3cfb18c23b1e18.bindTooltip(
                 `<div>
-                     Karlsruher SC
+                     Rot-Weiß Oberhausen
                  </div>`,
                 {
   "sticky": true,
 }
             );
-        
-    
-            var circle_marker_175b7557c75099e2206e89882ed1f177 = L.circleMarker(
-                [49.47916667, 8.49944444],
+
+
+            var circle_marker_8eb5dad1e62677eb77c546e224a33dae = L.circleMarker(
+                [51.409039, 6.778662],
                 {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_4576c4afd6c2212a3d6e0d988c963f71 = L.popup({
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_5117d3cf4408885a300f5c12db7dbdfb = L.popup({
   "maxWidth": 300,
 });
 
-        
-            
-                var html_99cb49236c7a4c1a04e9fd1aaf31a773 = $(`<div id="html_99cb49236c7a4c1a04e9fd1aaf31a773" style="width: 100.0%; height: 100.0%;"><strong>VfR Mannheim</strong><br>Rhein-Neckar-Stadion<br>Regionalliga Südwest<br>Saisondistanz: 9.002,4 km<br>Ø Auswärtsfahrt: 428,7 km<br>Mehrkilometer: +948,1 km</div>`)[0];
-                popup_4576c4afd6c2212a3d6e0d988c963f71.setContent(html_99cb49236c7a4c1a04e9fd1aaf31a773);
-            
-        
 
-        circle_marker_175b7557c75099e2206e89882ed1f177.bindPopup(popup_4576c4afd6c2212a3d6e0d988c963f71)
+
+                var html_8273af658e33a5ff2b7409db97febbd5 = $(`<div id="html_8273af658e33a5ff2b7409db97febbd5" style="width: 100.0%; height: 100.0%;"><strong>MSV Duisburg</strong><br>Schauinsland-Reisen-Arena<br>3. Liga<br>Saisondistanz: 10.605,8 km<br>Ø Auswärtsfahrt: 505,0 km<br>Mehrkilometer: +1.480,6 km</div>`)[0];
+                popup_5117d3cf4408885a300f5c12db7dbdfb.setContent(html_8273af658e33a5ff2b7409db97febbd5);
+
+
+
+        circle_marker_8eb5dad1e62677eb77c546e224a33dae.bindPopup(popup_5117d3cf4408885a300f5c12db7dbdfb)
         ;
 
-        
-    
-    
-            circle_marker_175b7557c75099e2206e89882ed1f177.bindTooltip(
+
+
+
+            circle_marker_8eb5dad1e62677eb77c546e224a33dae.bindTooltip(
                 `<div>
-                     VfR Mannheim
+                     MSV Duisburg
                  </div>`,
                 {
   "sticky": true,
 }
             );
-        
-    
-            var circle_marker_4ed638490f560b9181ddb1a325d7c7ea = L.circleMarker(
-                [49.479534, 8.502516],
+
+
+            var circle_marker_b8c2baf633313febf1150933ca4f3813 = L.circleMarker(
+                [50.793333, 6.097222],
                 {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_84c3ffcaec2f9d1228e1c3ed3d54dc33 = L.popup({
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_46d65030977c7eb16d563c65c5522ff2 = L.popup({
   "maxWidth": 300,
 });
 
-        
-            
-                var html_3b325101ff78c68d6c3cf9cdf54a21eb = $(`<div id="html_3b325101ff78c68d6c3cf9cdf54a21eb" style="width: 100.0%; height: 100.0%;"><strong>SV Waldhof Mannheim</strong><br>Carl-Benz-Stadion<br>3. Liga<br>Saisondistanz: 9.000,8 km<br>Ø Auswärtsfahrt: 428,6 km<br>Mehrkilometer: +947,9 km</div>`)[0];
-                popup_84c3ffcaec2f9d1228e1c3ed3d54dc33.setContent(html_3b325101ff78c68d6c3cf9cdf54a21eb);
-            
-        
 
-        circle_marker_4ed638490f560b9181ddb1a325d7c7ea.bindPopup(popup_84c3ffcaec2f9d1228e1c3ed3d54dc33)
+
+                var html_ee5db34d7bc1850096d6b9e80e532e54 = $(`<div id="html_ee5db34d7bc1850096d6b9e80e532e54" style="width: 100.0%; height: 100.0%;"><strong>Alemannia Aachen</strong><br>Tivoli<br>3. Liga<br>Saisondistanz: 11.417,0 km<br>Ø Auswärtsfahrt: 543,7 km<br>Mehrkilometer: +1.449,9 km</div>`)[0];
+                popup_46d65030977c7eb16d563c65c5522ff2.setContent(html_ee5db34d7bc1850096d6b9e80e532e54);
+
+
+
+        circle_marker_b8c2baf633313febf1150933ca4f3813.bindPopup(popup_46d65030977c7eb16d563c65c5522ff2)
         ;
 
-        
-    
-    
-            circle_marker_4ed638490f560b9181ddb1a325d7c7ea.bindTooltip(
+
+
+
+            circle_marker_b8c2baf633313febf1150933ca4f3813.bindTooltip(
                 `<div>
-                     SV Waldhof Mannheim
+                     Alemannia Aachen
                  </div>`,
                 {
   "sticky": true,
 }
             );
-        
-    
-            var circle_marker_e01ef799411fd446f350f2f77795b145 = L.circleMarker(
+
+
+            var circle_marker_dca25f30e191ef00ef37daf93932397b = L.circleMarker(
+                [51.261635, 6.733163],
+                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_ef4c111accf071d34018c25453277b1b = L.popup({
+  "maxWidth": 300,
+});
+
+
+
+                var html_ac06e52d9391f09b96fe7940979878b4 = $(`<div id="html_ac06e52d9391f09b96fe7940979878b4" style="width: 100.0%; height: 100.0%;"><strong>Fortuna Düsseldorf</strong><br>Merkur Spiel-Arena<br>3. Liga<br>Saisondistanz: 10.488,2 km<br>Ø Auswärtsfahrt: 499,4 km<br>Mehrkilometer: +1.442,8 km</div>`)[0];
+                popup_ef4c111accf071d34018c25453277b1b.setContent(html_ac06e52d9391f09b96fe7940979878b4);
+
+
+
+        circle_marker_dca25f30e191ef00ef37daf93932397b.bindPopup(popup_ef4c111accf071d34018c25453277b1b)
+        ;
+
+
+
+
+            circle_marker_dca25f30e191ef00ef37daf93932397b.bindTooltip(
+                `<div>
+                     Fortuna Düsseldorf
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_234057dc0be5d7d70c7abd51d2760319 = L.circleMarker(
+                [51.883405, 8.513408],
+                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_0e346300ceed391f0171dfdb914ca315 = L.popup({
+  "maxWidth": 300,
+});
+
+
+
+                var html_6a7fbeaae60a8b4e6544da6b69b68454 = $(`<div id="html_6a7fbeaae60a8b4e6544da6b69b68454" style="width: 100.0%; height: 100.0%;"><strong>SC Verl</strong><br>Sportclub Arena<br>3. Liga<br>Saisondistanz: 10.524,9 km<br>Ø Auswärtsfahrt: 501,2 km<br>Mehrkilometer: +1.410,9 km</div>`)[0];
+                popup_0e346300ceed391f0171dfdb914ca315.setContent(html_6a7fbeaae60a8b4e6544da6b69b68454);
+
+
+
+        circle_marker_234057dc0be5d7d70c7abd51d2760319.bindPopup(popup_0e346300ceed391f0171dfdb914ca315)
+        ;
+
+
+
+
+            circle_marker_234057dc0be5d7d70c7abd51d2760319.bindTooltip(
+                `<div>
+                     SC Verl
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_6cb30e4634097c19fa5b35d0dbe92c71 = L.circleMarker(
+                [49.248108, 6.983954],
+                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_189a40c36c55513735ffaea7e6db2ef2 = L.popup({
+  "maxWidth": 300,
+});
+
+
+
+                var html_8285d134d23fe28699c678d49ad2f9f4 = $(`<div id="html_8285d134d23fe28699c678d49ad2f9f4" style="width: 100.0%; height: 100.0%;"><strong>1. FC Saarbrücken</strong><br>Ludwigsparkstadion<br>3. Liga<br>Saisondistanz: 11.106,0 km<br>Ø Auswärtsfahrt: 528,9 km<br>Mehrkilometer: +987,4 km</div>`)[0];
+                popup_189a40c36c55513735ffaea7e6db2ef2.setContent(html_8285d134d23fe28699c678d49ad2f9f4);
+
+
+
+        circle_marker_6cb30e4634097c19fa5b35d0dbe92c71.bindPopup(popup_189a40c36c55513735ffaea7e6db2ef2)
+        ;
+
+
+
+
+            circle_marker_6cb30e4634097c19fa5b35d0dbe92c71.bindTooltip(
+                `<div>
+                     1. FC Saarbrücken
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_51e31fcddedb721b59a6aa60749fbee5 = L.circleMarker(
+                [50.960227, 11.037247],
+                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_6e6c14dab2f1e7760891f3eec089ebf7 = L.popup({
+  "maxWidth": 300,
+});
+
+
+
+                var html_21abe9139ec884e095ff7c3645c1b6d3 = $(`<div id="html_21abe9139ec884e095ff7c3645c1b6d3" style="width: 100.0%; height: 100.0%;"><strong>FC Rot-Weiß Erfurt</strong><br>Steigerwaldstadion<br>Regionalliga Nordost<br>Saisondistanz: 11.073,2 km<br>Ø Auswärtsfahrt: 527,3 km<br>Mehrkilometer: +982,9 km</div>`)[0];
+                popup_6e6c14dab2f1e7760891f3eec089ebf7.setContent(html_21abe9139ec884e095ff7c3645c1b6d3);
+
+
+
+        circle_marker_51e31fcddedb721b59a6aa60749fbee5.bindPopup(popup_6e6c14dab2f1e7760891f3eec089ebf7)
+        ;
+
+
+
+
+            circle_marker_51e31fcddedb721b59a6aa60749fbee5.bindTooltip(
+                `<div>
+                     FC Rot-Weiß Erfurt
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_8198b1bbb3a4aea5507716aca4dff8f8 = L.circleMarker(
                 [50.071244, 8.256644],
                 {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_bb64c182e581e35630d71741df9c9556 = L.popup({
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_911166d949009dc6fb5b9a0b478c06d0 = L.popup({
   "maxWidth": 300,
 });
 
-        
-            
-                var html_cd13abf95a1e7a77e7d72545e12dc7ec = $(`<div id="html_cd13abf95a1e7a77e7d72545e12dc7ec" style="width: 100.0%; height: 100.0%;"><strong>SV Wehen Wiesbaden</strong><br>Brita-Arena<br>3. Liga<br>Saisondistanz: 8.575,9 km<br>Ø Auswärtsfahrt: 408,4 km<br>Mehrkilometer: +946,7 km</div>`)[0];
-                popup_bb64c182e581e35630d71741df9c9556.setContent(html_cd13abf95a1e7a77e7d72545e12dc7ec);
-            
-        
 
-        circle_marker_e01ef799411fd446f350f2f77795b145.bindPopup(popup_bb64c182e581e35630d71741df9c9556)
+
+                var html_098e524d73b243b141656278daf39cdf = $(`<div id="html_098e524d73b243b141656278daf39cdf" style="width: 100.0%; height: 100.0%;"><strong>SV Wehen Wiesbaden</strong><br>Brita-Arena<br>3. Liga<br>Saisondistanz: 8.498,9 km<br>Ø Auswärtsfahrt: 404,7 km<br>Mehrkilometer: +791,5 km</div>`)[0];
+                popup_911166d949009dc6fb5b9a0b478c06d0.setContent(html_098e524d73b243b141656278daf39cdf);
+
+
+
+        circle_marker_8198b1bbb3a4aea5507716aca4dff8f8.bindPopup(popup_911166d949009dc6fb5b9a0b478c06d0)
         ;
 
-        
-    
-    
-            circle_marker_e01ef799411fd446f350f2f77795b145.bindTooltip(
+
+
+
+            circle_marker_8198b1bbb3a4aea5507716aca4dff8f8.bindTooltip(
                 `<div>
                      SV Wehen Wiesbaden
                  </div>`,
@@ -666,32 +543,197 @@
   "sticky": true,
 }
             );
-        
-    
-            var circle_marker_853263cc83b2702acb36096ee2b82273 = L.circleMarker(
-                [49.27827, 8.84212],
+
+
+            var circle_marker_2a30b207c8f73bb422cb9e8da036297c = L.circleMarker(
+                [48.990856, 12.107238],
                 {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_171c0a886ee670ba8f50a29ec0a25156 = L.popup({
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_825aaebc0960d5b38218ceb1d1f0a1d0 = L.popup({
   "maxWidth": 300,
 });
 
-        
-            
-                var html_316cdbd9b726f7b6dc331f9c5ff24855 = $(`<div id="html_316cdbd9b726f7b6dc331f9c5ff24855" style="width: 100.0%; height: 100.0%;"><strong>TSG 1899 Hoffenheim II</strong><br>Dietmar-Hopp-Stadion<br>3. Liga<br>Saisondistanz: 9.397,8 km<br>Ø Auswärtsfahrt: 447,5 km<br>Mehrkilometer: +929,4 km</div>`)[0];
-                popup_171c0a886ee670ba8f50a29ec0a25156.setContent(html_316cdbd9b726f7b6dc331f9c5ff24855);
-            
-        
 
-        circle_marker_853263cc83b2702acb36096ee2b82273.bindPopup(popup_171c0a886ee670ba8f50a29ec0a25156)
+
+                var html_fa2bd297d2df9eb1f072c0118f3c9e2b = $(`<div id="html_fa2bd297d2df9eb1f072c0118f3c9e2b" style="width: 100.0%; height: 100.0%;"><strong>SSV Jahn Regensburg</strong><br>Jahnstadion Regensburg<br>3. Liga<br>Saisondistanz: 13.804,6 km<br>Ø Auswärtsfahrt: 657,4 km<br>Mehrkilometer: +723,1 km</div>`)[0];
+                popup_825aaebc0960d5b38218ceb1d1f0a1d0.setContent(html_fa2bd297d2df9eb1f072c0118f3c9e2b);
+
+
+
+        circle_marker_2a30b207c8f73bb422cb9e8da036297c.bindPopup(popup_825aaebc0960d5b38218ceb1d1f0a1d0)
         ;
 
-        
-    
-    
-            circle_marker_853263cc83b2702acb36096ee2b82273.bindTooltip(
+
+
+
+            circle_marker_2a30b207c8f73bb422cb9e8da036297c.bindTooltip(
+                `<div>
+                     SSV Jahn Regensburg
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_337ee6e0ec2db45efdfda726429704c0 = L.circleMarker(
+                [49.47916667, 8.49944444],
+                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_fc2ac17c4b27906ccf3ff8c67f073d3b = L.popup({
+  "maxWidth": 300,
+});
+
+
+
+                var html_34076adcad0f6e7283be00485df9b43c = $(`<div id="html_34076adcad0f6e7283be00485df9b43c" style="width: 100.0%; height: 100.0%;"><strong>VfR Mannheim</strong><br>Rhein-Neckar-Stadion<br>Regionalliga Südwest<br>Saisondistanz: 8.735,4 km<br>Ø Auswärtsfahrt: 416,0 km<br>Mehrkilometer: +629,7 km</div>`)[0];
+                popup_fc2ac17c4b27906ccf3ff8c67f073d3b.setContent(html_34076adcad0f6e7283be00485df9b43c);
+
+
+
+        circle_marker_337ee6e0ec2db45efdfda726429704c0.bindPopup(popup_fc2ac17c4b27906ccf3ff8c67f073d3b)
+        ;
+
+
+
+
+            circle_marker_337ee6e0ec2db45efdfda726429704c0.bindTooltip(
+                `<div>
+                     VfR Mannheim
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_56af1bfae4eb9d71c3bae0a672c76e82 = L.circleMarker(
+                [49.479534, 8.502516],
+                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_d08db60a0d832b631b74e87263d5efa7 = L.popup({
+  "maxWidth": 300,
+});
+
+
+
+                var html_ba00d581aca87446b1660450eef063ad = $(`<div id="html_ba00d581aca87446b1660450eef063ad" style="width: 100.0%; height: 100.0%;"><strong>SV Waldhof Mannheim</strong><br>Carl-Benz-Stadion<br>3. Liga<br>Saisondistanz: 8.733,3 km<br>Ø Auswärtsfahrt: 415,9 km<br>Mehrkilometer: +629,0 km</div>`)[0];
+                popup_d08db60a0d832b631b74e87263d5efa7.setContent(html_ba00d581aca87446b1660450eef063ad);
+
+
+
+        circle_marker_56af1bfae4eb9d71c3bae0a672c76e82.bindPopup(popup_d08db60a0d832b631b74e87263d5efa7)
+        ;
+
+
+
+
+            circle_marker_56af1bfae4eb9d71c3bae0a672c76e82.bindTooltip(
+                `<div>
+                     SV Waldhof Mannheim
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_1b1113406956d2ad0210395953611a03 = L.circleMarker(
+                [49.020019, 8.413035],
+                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_14ca70c3f69e5c362b121cd979cc91d4 = L.popup({
+  "maxWidth": 300,
+});
+
+
+
+                var html_05061023a3eec7221370ee41f18ec16f = $(`<div id="html_05061023a3eec7221370ee41f18ec16f" style="width: 100.0%; height: 100.0%;"><strong>Karlsruher SC</strong><br>BBBank Wildpark<br>2. Bundesliga<br>Saisondistanz: 9.835,1 km<br>Ø Auswärtsfahrt: 468,3 km<br>Mehrkilometer: +622,4 km</div>`)[0];
+                popup_14ca70c3f69e5c362b121cd979cc91d4.setContent(html_05061023a3eec7221370ee41f18ec16f);
+
+
+
+        circle_marker_1b1113406956d2ad0210395953611a03.bindPopup(popup_14ca70c3f69e5c362b121cd979cc91d4)
+        ;
+
+
+
+
+            circle_marker_1b1113406956d2ad0210395953611a03.bindTooltip(
+                `<div>
+                     Karlsruher SC
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_5b808bf85a357e98c5ae2349dc7061b1 = L.circleMarker(
+                [48.74546, 11.485514],
+                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_85ada6f364440e9477425b1757e74f97 = L.popup({
+  "maxWidth": 300,
+});
+
+
+
+                var html_e88ea004d7337182e88bf75534fd8618 = $(`<div id="html_e88ea004d7337182e88bf75534fd8618" style="width: 100.0%; height: 100.0%;"><strong>FC Ingolstadt 04</strong><br>Audi-Sportpark<br>3. Liga<br>Saisondistanz: 13.051,1 km<br>Ø Auswärtsfahrt: 621,5 km<br>Mehrkilometer: +579,0 km</div>`)[0];
+                popup_85ada6f364440e9477425b1757e74f97.setContent(html_e88ea004d7337182e88bf75534fd8618);
+
+
+
+        circle_marker_5b808bf85a357e98c5ae2349dc7061b1.bindPopup(popup_85ada6f364440e9477425b1757e74f97)
+        ;
+
+
+
+
+            circle_marker_5b808bf85a357e98c5ae2349dc7061b1.bindTooltip(
+                `<div>
+                     FC Ingolstadt 04
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_5d14c78d0d446066ff8d0498c96b66db = L.circleMarker(
+                [49.27827, 8.84212],
+                {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_a89fff374502a4a761aa6a712ce323e8 = L.popup({
+  "maxWidth": 300,
+});
+
+
+
+                var html_63c0751e4c346850d2def9987e830e88 = $(`<div id="html_63c0751e4c346850d2def9987e830e88" style="width: 100.0%; height: 100.0%;"><strong>TSG 1899 Hoffenheim II</strong><br>Dietmar-Hopp-Stadion<br>3. Liga<br>Saisondistanz: 9.036,2 km<br>Ø Auswärtsfahrt: 430,3 km<br>Mehrkilometer: +539,6 km</div>`)[0];
+                popup_a89fff374502a4a761aa6a712ce323e8.setContent(html_63c0751e4c346850d2def9987e830e88);
+
+
+
+        circle_marker_5d14c78d0d446066ff8d0498c96b66db.bindPopup(popup_a89fff374502a4a761aa6a712ce323e8)
+        ;
+
+
+
+
+            circle_marker_5d14c78d0d446066ff8d0498c96b66db.bindTooltip(
                 `<div>
                      TSG 1899 Hoffenheim II
                  </div>`,
@@ -699,65 +741,65 @@
   "sticky": true,
 }
             );
-        
-    
-            var circle_marker_7a6b5f700bb0a9fb0d8e3130149e3792 = L.circleMarker(
-                [49.76719444, 9.93294444],
+
+
+            var circle_marker_c63cc4db4057a916d8fd7785d6ae5666 = L.circleMarker(
+                [49.486944, 10.999167],
                 {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_0e46fb499da110a0578bcadb0b4f95e0 = L.popup({
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_b770aa5bd9af453e28979ed3744ab146 = L.popup({
   "maxWidth": 300,
 });
 
-        
-            
-                var html_727a150e33df17a755a65c259a10c8b5 = $(`<div id="html_727a150e33df17a755a65c259a10c8b5" style="width: 100.0%; height: 100.0%;"><strong>Würzburger Kickers</strong><br>Akon Arena<br>3. Liga<br>Saisondistanz: 9.508,1 km<br>Ø Auswärtsfahrt: 452,8 km<br>Mehrkilometer: +910,2 km</div>`)[0];
-                popup_0e46fb499da110a0578bcadb0b4f95e0.setContent(html_727a150e33df17a755a65c259a10c8b5);
-            
-        
 
-        circle_marker_7a6b5f700bb0a9fb0d8e3130149e3792.bindPopup(popup_0e46fb499da110a0578bcadb0b4f95e0)
+
+                var html_78b1e7220afa1159fb62f97e0b664d8e = $(`<div id="html_78b1e7220afa1159fb62f97e0b664d8e" style="width: 100.0%; height: 100.0%;"><strong>SpVgg Greuther Fürth</strong><br>Sportpark Ronhof | Thomas Sommer<br>2. Bundesliga<br>Saisondistanz: 10.800,6 km<br>Ø Auswärtsfahrt: 514,3 km<br>Mehrkilometer: +522,7 km</div>`)[0];
+                popup_b770aa5bd9af453e28979ed3744ab146.setContent(html_78b1e7220afa1159fb62f97e0b664d8e);
+
+
+
+        circle_marker_c63cc4db4057a916d8fd7785d6ae5666.bindPopup(popup_b770aa5bd9af453e28979ed3744ab146)
         ;
 
-        
-    
-    
-            circle_marker_7a6b5f700bb0a9fb0d8e3130149e3792.bindTooltip(
+
+
+
+            circle_marker_c63cc4db4057a916d8fd7785d6ae5666.bindTooltip(
                 `<div>
-                     Würzburger Kickers
+                     SpVgg Greuther Fürth
                  </div>`,
                 {
   "sticky": true,
 }
             );
-        
-    
-            var circle_marker_5d5d1ee441a17e59b76894a09b415e55 = L.circleMarker(
+
+
+            var circle_marker_088460a596b3541e13b3a9ccf6d51b97 = L.circleMarker(
                 [48.979865, 9.394126],
                 {"bubblingMouseEvents": true, "color": "#2459a6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2459a6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_30bf5b09315717cb6760b093a894d646 = L.popup({
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_e699a5f0b8d5cb97e4ea17187c7d1848 = L.popup({
   "maxWidth": 300,
 });
 
-        
-            
-                var html_f99c11c1c246e84808ec718036afffef = $(`<div id="html_f99c11c1c246e84808ec718036afffef" style="width: 100.0%; height: 100.0%;"><strong>VfB Stuttgart II</strong><br>WIRmachenDRUCK Arena<br>3. Liga<br>Saisondistanz: 10.409,4 km<br>Ø Auswärtsfahrt: 495,7 km<br>Mehrkilometer: +907,5 km</div>`)[0];
-                popup_30bf5b09315717cb6760b093a894d646.setContent(html_f99c11c1c246e84808ec718036afffef);
-            
-        
 
-        circle_marker_5d5d1ee441a17e59b76894a09b415e55.bindPopup(popup_30bf5b09315717cb6760b093a894d646)
+
+                var html_40f0161b3607f2bdfad64d44c7904211 = $(`<div id="html_40f0161b3607f2bdfad64d44c7904211" style="width: 100.0%; height: 100.0%;"><strong>VfB Stuttgart II</strong><br>WIRmachenDRUCK Arena<br>3. Liga<br>Saisondistanz: 9.911,9 km<br>Ø Auswärtsfahrt: 472,0 km<br>Mehrkilometer: +441,6 km</div>`)[0];
+                popup_e699a5f0b8d5cb97e4ea17187c7d1848.setContent(html_40f0161b3607f2bdfad64d44c7904211);
+
+
+
+        circle_marker_088460a596b3541e13b3a9ccf6d51b97.bindPopup(popup_e699a5f0b8d5cb97e4ea17187c7d1848)
         ;
 
-        
-    
-    
-            circle_marker_5d5d1ee441a17e59b76894a09b415e55.bindTooltip(
+
+
+
+            circle_marker_088460a596b3541e13b3a9ccf6d51b97.bindTooltip(
                 `<div>
                      VfB Stuttgart II
                  </div>`,
@@ -765,32 +807,32 @@
   "sticky": true,
 }
             );
-        
-    
-            var circle_marker_84cfa8cee171380e489126960ad301a4 = L.circleMarker(
+
+
+            var circle_marker_b9437cfa88ae84568e169d620c9dd218 = L.circleMarker(
                 [47.979242, 10.165114],
                 {"bubblingMouseEvents": true, "color": "#b54812", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b54812", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_4e63d3f7a760a92dae62cac47aa32ca1 = L.popup({
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_b69c5405816e748ffb2344e31830dfae = L.popup({
   "maxWidth": 300,
 });
 
-        
-            
-                var html_04beee0903d26668bce112b16c51077b = $(`<div id="html_04beee0903d26668bce112b16c51077b" style="width: 100.0%; height: 100.0%;"><strong>FC Memmingen · nur bei 22 Teams</strong><br>e-con ArenaPark<br>Regionalliga Bayern<br>Saisondistanz: 14.460,3 km<br>Ø Auswärtsfahrt: 688,6 km</div>`)[0];
-                popup_4e63d3f7a760a92dae62cac47aa32ca1.setContent(html_04beee0903d26668bce112b16c51077b);
-            
-        
 
-        circle_marker_84cfa8cee171380e489126960ad301a4.bindPopup(popup_4e63d3f7a760a92dae62cac47aa32ca1)
+
+                var html_b9d2adec23126be8522c627350bc6755 = $(`<div id="html_b9d2adec23126be8522c627350bc6755" style="width: 100.0%; height: 100.0%;"><strong>FC Memmingen · nur bei 22 Teams</strong><br>e-con ArenaPark<br>Regionalliga Bayern<br>Saisondistanz: 13.815,5 km<br>Ø Auswärtsfahrt: 657,9 km</div>`)[0];
+                popup_b69c5405816e748ffb2344e31830dfae.setContent(html_b9d2adec23126be8522c627350bc6755);
+
+
+
+        circle_marker_b9437cfa88ae84568e169d620c9dd218.bindPopup(popup_b69c5405816e748ffb2344e31830dfae)
         ;
 
-        
-    
-    
-            circle_marker_84cfa8cee171380e489126960ad301a4.bindTooltip(
+
+
+
+            circle_marker_b9437cfa88ae84568e169d620c9dd218.bindTooltip(
                 `<div>
                      FC Memmingen · nur bei 22 Teams
                  </div>`,
@@ -798,39 +840,39 @@
   "sticky": true,
 }
             );
-        
-    
-            var circle_marker_35ed746e126f0191f25c9a9ee102ce7e = L.circleMarker(
-                [51.883405, 8.513408],
+
+
+            var circle_marker_6766575f6830a54f9e5949337c68b628 = L.circleMarker(
+                [49.76719444, 9.93294444],
                 {"bubblingMouseEvents": true, "color": "#b54812", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b54812", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
-            ).addTo(map_0627abf7ca2f825654f72ac35e4822aa);
-        
-    
-        var popup_5a80f580369b6936a94137ac2bc50b32 = L.popup({
+            ).addTo(map_e673552b0191cb2ef113445e348f359d);
+
+
+        var popup_7edffc50b1dee66018a494034987f303 = L.popup({
   "maxWidth": 300,
 });
 
-        
-            
-                var html_3550c4a4ba8459a94737aba97509901b = $(`<div id="html_3550c4a4ba8459a94737aba97509901b" style="width: 100.0%; height: 100.0%;"><strong>SC Verl · nur bei 22 Teams</strong><br>Sportclub Arena<br>3. Liga<br>Saisondistanz: 9.962,3 km<br>Ø Auswärtsfahrt: 474,4 km</div>`)[0];
-                popup_5a80f580369b6936a94137ac2bc50b32.setContent(html_3550c4a4ba8459a94737aba97509901b);
-            
-        
 
-        circle_marker_35ed746e126f0191f25c9a9ee102ce7e.bindPopup(popup_5a80f580369b6936a94137ac2bc50b32)
+
+                var html_710271104f9fdd861764f72dac8fb1c2 = $(`<div id="html_710271104f9fdd861764f72dac8fb1c2" style="width: 100.0%; height: 100.0%;"><strong>Würzburger Kickers · nur bei 22 Teams</strong><br>Akon Arena<br>3. Liga<br>Saisondistanz: 9.067,2 km<br>Ø Auswärtsfahrt: 431,8 km</div>`)[0];
+                popup_7edffc50b1dee66018a494034987f303.setContent(html_710271104f9fdd861764f72dac8fb1c2);
+
+
+
+        circle_marker_6766575f6830a54f9e5949337c68b628.bindPopup(popup_7edffc50b1dee66018a494034987f303)
         ;
 
-        
-    
-    
-            circle_marker_35ed746e126f0191f25c9a9ee102ce7e.bindTooltip(
+
+
+
+            circle_marker_6766575f6830a54f9e5949337c68b628.bindTooltip(
                 `<div>
-                     SC Verl · nur bei 22 Teams
+                     Würzburger Kickers · nur bei 22 Teams
                  </div>`,
                 {
   "sticky": true,
 }
             );
-        
+
 </script>
 </html>

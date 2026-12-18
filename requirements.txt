@@ -1,6 +1,7 @@
 requests
 pandas
 numpy
+scipy>=1.9
 scikit-learn
 lxml
 folium

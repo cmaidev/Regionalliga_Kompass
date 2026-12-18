@@ -1,0 +1,2752 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <title>Staffelwechsel · aktueller 80er-Pool</title>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_28221e8e6e9cbd323c34fe792a55435f {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+
+</head>
+<body>
+
+
+    <style>
+      .kompass-map-heading, .map-legend {
+        position: fixed; z-index: 1001; background: #fffffff5; color: #182e30;
+        border: 1px solid #d9e1eb; border-radius: 8px; font: 13px/1.4 sans-serif;
+        box-shadow: 0 2px 10px #0f172a14;
+      }
+      .kompass-map-heading {
+        top: 12px; left: 50%; transform: translateX(-50%); width: max-content;
+        max-width: 60%; padding: 8px 12px; text-align: center; pointer-events: none;
+      }
+      .map-legend { bottom: 24px; left: 16px; max-width: min(270px, 92vw); }
+      .map-legend summary { display: list-item; padding: 8px 12px; color: #146454; font-weight: bold; cursor: pointer; }
+      .map-legend div { padding: 0 12px 10px; max-height: 60vh; overflow-y: auto; }
+      @media (max-width: 760px), (max-height: 420px) {
+        .kompass-map-heading { top: 8px; max-width: calc(100% - 116px); padding: 5px 7px; font: 12px/1.25 sans-serif; }
+        .map-legend { left: 8px; bottom: 26px; }
+        .map-legend summary { padding: 12px 14px; }
+        .leaflet-popup-content { max-width: calc(100vw - 70px); max-height: 46vh; overflow: auto; }
+        .leaflet-control-attribution { font-size: 10px; }
+      }
+    </style>
+
+    <div class="kompass-map-heading"><strong>Staffelwechsel · aktueller 80er-Pool</strong></div>
+    <details class="map-legend" aria-label="Kartenlegende">
+      <summary>Legende</summary><div><span style="color:#146454">●</span> Kein Wechsel<br><span style="color:#c4780c">●</span> 1–2 Wechsel<br><span style="color:#b62d48">●</span> Ab 3 Wechseln<br><span style="color:#757d89">●</span> Kein Wochenpaar</div>
+    </details>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const map = map_28221e8e6e9cbd323c34fe792a55435f;
+        const heading = document.querySelector(".kompass-map-heading");
+        const legend = document.querySelector(".map-legend");
+        const compact = matchMedia("(max-width: 760px), (max-height: 420px)");
+        const setLegend = () => { legend.open = !compact.matches; };
+        setLegend();
+        compact.addEventListener("change", setLegend);
+        const fit = () => {
+          if (!map.getContainer().clientWidth || !map.getContainer().clientHeight) return;
+          map.fitBounds([[47.979242, 6.449062], [54.7603613, 14.0352782]], {
+            paddingTopLeft: [22, heading.getBoundingClientRect().bottom + 18],
+            paddingBottomRight: [22, compact.matches ? 86 : 32],
+            maxZoom: 12, animate: false
+          });
+        };
+        map.on("resize", fit);
+        fit();
+      });
+    </script>
+
+
+            <div class="folium-map" id="map_28221e8e6e9cbd323c34fe792a55435f" ></div>
+
+</body>
+<script>
+
+
+            var map_28221e8e6e9cbd323c34fe792a55435f = L.map(
+                "map_28221e8e6e9cbd323c34fe792a55435f",
+                {
+                    center: [51.0, 10.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+  "zoomSnap": 0.25,
+}
+
+                }
+            );
+
+
+
+
+
+            var tile_layer_fb67483c6d453fa3ab84b9d9718ce7e7 = L.tileLayer(
+                "https://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+
+
+            tile_layer_fb67483c6d453fa3ab84b9d9718ce7e7.addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+            var circle_marker_be73800b0862dfbd18ac4482e9712175 = L.circleMarker(
+                [49.31611111, 7.355],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_44c3b5615b574de7bbcf1aeb84ceb0fd = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_dc5a614daa57ac8b759d267454b82152 = $(`<div id="html_dc5a614daa57ac8b759d267454b82152" style="width: 100.0%; height: 100.0%;"><b>FC 08 Homburg · 8 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_44c3b5615b574de7bbcf1aeb84ceb0fd.setContent(html_dc5a614daa57ac8b759d267454b82152);
+
+
+
+        circle_marker_be73800b0862dfbd18ac4482e9712175.bindPopup(popup_44c3b5615b574de7bbcf1aeb84ceb0fd)
+        ;
+
+
+
+
+            circle_marker_be73800b0862dfbd18ac4482e9712175.bindTooltip(
+                `<div>
+                     FC 08 Homburg · 8 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_8db1f5121aa05562e61974c08b84d672 = L.circleMarker(
+                [54.09063, 13.41472],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_de72e9598a9109c009833952501f8574 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_7a1da6771033a88dd8aa931031bc153e = $(`<div id="html_7a1da6771033a88dd8aa931031bc153e" style="width: 100.0%; height: 100.0%;"><b>Greifswalder FC · 7 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_de72e9598a9109c009833952501f8574.setContent(html_7a1da6771033a88dd8aa931031bc153e);
+
+
+
+        circle_marker_8db1f5121aa05562e61974c08b84d672.bindPopup(popup_de72e9598a9109c009833952501f8574)
+        ;
+
+
+
+
+            circle_marker_8db1f5121aa05562e61974c08b84d672.bindTooltip(
+                `<div>
+                     Greifswalder FC · 7 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_6156ea81627663bb0839a061b152444e = L.circleMarker(
+                [51.6379505, 7.8679407],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_9dda858f6a3fd7cd445768478b1687d3 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_5253dd2f9952978a89905dc6ccb35a56 = $(`<div id="html_5253dd2f9952978a89905dc6ccb35a56" style="width: 100.0%; height: 100.0%;"><b>Westfalia Rhynern · 7 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_9dda858f6a3fd7cd445768478b1687d3.setContent(html_5253dd2f9952978a89905dc6ccb35a56);
+
+
+
+        circle_marker_6156ea81627663bb0839a061b152444e.bindPopup(popup_9dda858f6a3fd7cd445768478b1687d3)
+        ;
+
+
+
+
+            circle_marker_6156ea81627663bb0839a061b152444e.bindTooltip(
+                `<div>
+                     Westfalia Rhynern · 7 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_8d85e99fbe65d909fff4cad46c3a6643 = L.circleMarker(
+                [51.85734, 6.609713],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_71ae741068786e92fd697946d9d402d7 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ca0b9b28bee91d1543d8448bf53cb778 = $(`<div id="html_ca0b9b28bee91d1543d8448bf53cb778" style="width: 100.0%; height: 100.0%;"><b>1. FC Bocholt · 6 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_71ae741068786e92fd697946d9d402d7.setContent(html_ca0b9b28bee91d1543d8448bf53cb778);
+
+
+
+        circle_marker_8d85e99fbe65d909fff4cad46c3a6643.bindPopup(popup_71ae741068786e92fd697946d9d402d7)
+        ;
+
+
+
+
+            circle_marker_8d85e99fbe65d909fff4cad46c3a6643.bindTooltip(
+                `<div>
+                     1. FC Bocholt · 6 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_95b68cb8d55b63b399fe043efca809a1 = L.circleMarker(
+                [51.9727458, 7.5811764],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_4fbd5ad13340aa9701cd73ff6e4410d2 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_bccc03fb0c66f68458277ec53ba1019b = $(`<div id="html_bccc03fb0c66f68458277ec53ba1019b" style="width: 100.0%; height: 100.0%;"><b>1. FC Gievenbeck · 6 Wechsel</b><br>14 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_4fbd5ad13340aa9701cd73ff6e4410d2.setContent(html_bccc03fb0c66f68458277ec53ba1019b);
+
+
+
+        circle_marker_95b68cb8d55b63b399fe043efca809a1.bindPopup(popup_4fbd5ad13340aa9701cd73ff6e4410d2)
+        ;
+
+
+
+
+            circle_marker_95b68cb8d55b63b399fe043efca809a1.bindTooltip(
+                `<div>
+                     1. FC Gievenbeck · 6 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_b333d35225a93613a1fbcd1f47d4bfc7 = L.circleMarker(
+                [50.128119, 8.723262],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_53980a9a0f16058dad4c80fcae89071b = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_3052859ee6599e76ca1b57163c2de61c = $(`<div id="html_3052859ee6599e76ca1b57163c2de61c" style="width: 100.0%; height: 100.0%;"><b>FSV Frankfurt · 6 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_53980a9a0f16058dad4c80fcae89071b.setContent(html_3052859ee6599e76ca1b57163c2de61c);
+
+
+
+        circle_marker_b333d35225a93613a1fbcd1f47d4bfc7.bindPopup(popup_53980a9a0f16058dad4c80fcae89071b)
+        ;
+
+
+
+
+            circle_marker_b333d35225a93613a1fbcd1f47d4bfc7.bindTooltip(
+                `<div>
+                     FSV Frankfurt · 6 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_21b3c30c980759bde8c7be992b6a239e = L.circleMarker(
+                [52.1435218, 10.9545348],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_bc2688a5ea0ff25e0b846fd5eff20dec = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_3c6c9566f435fef758a5b74eeb643f07 = $(`<div id="html_3c6c9566f435fef758a5b74eeb643f07" style="width: 100.0%; height: 100.0%;"><b>FSV Schöningen · 6 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_bc2688a5ea0ff25e0b846fd5eff20dec.setContent(html_3c6c9566f435fef758a5b74eeb643f07);
+
+
+
+        circle_marker_21b3c30c980759bde8c7be992b6a239e.bindPopup(popup_bc2688a5ea0ff25e0b846fd5eff20dec)
+        ;
+
+
+
+
+            circle_marker_21b3c30c980759bde8c7be992b6a239e.bindTooltip(
+                `<div>
+                     FSV Schöningen · 6 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_4c99d49a3ce144d03a0c9c12a5a2046c = L.circleMarker(
+                [48.31495021, 12.2758913],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_41218c1f556a9b45e89cae92070a6c74 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ddd309dbf2fba8a6adcb19ea32590cdc = $(`<div id="html_ddd309dbf2fba8a6adcb19ea32590cdc" style="width: 100.0%; height: 100.0%;"><b>TSV Buchbach · 6 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_41218c1f556a9b45e89cae92070a6c74.setContent(html_ddd309dbf2fba8a6adcb19ea32590cdc);
+
+
+
+        circle_marker_4c99d49a3ce144d03a0c9c12a5a2046c.bindPopup(popup_41218c1f556a9b45e89cae92070a6c74)
+        ;
+
+
+
+
+            circle_marker_4c99d49a3ce144d03a0c9c12a5a2046c.bindTooltip(
+                `<div>
+                     TSV Buchbach · 6 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_145838a4e07c94bdb179d9bfa4a425a4 = L.circleMarker(
+                [50.826857, 9.004787],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_d056789eba6a68492383581b53062cc9 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_8877bc4a61fcd36cdfbeaa915c887ccc = $(`<div id="html_8877bc4a61fcd36cdfbeaa915c887ccc" style="width: 100.0%; height: 100.0%;"><b>TSV Eintracht Stadtallendorf · 6 Wechsel</b><br>10 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_d056789eba6a68492383581b53062cc9.setContent(html_8877bc4a61fcd36cdfbeaa915c887ccc);
+
+
+
+        circle_marker_145838a4e07c94bdb179d9bfa4a425a4.bindPopup(popup_d056789eba6a68492383581b53062cc9)
+        ;
+
+
+
+
+            circle_marker_145838a4e07c94bdb179d9bfa4a425a4.bindTooltip(
+                `<div>
+                     TSV Eintracht Stadtallendorf · 6 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_5414980b45760eb30fe1491d2fddf677 = L.circleMarker(
+                [52.1251, 11.67079],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_b638d6bffe10bc8ac0b8a68fccf0fb1f = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_d389eefa136bb9c859627cc62bed80b3 = $(`<div id="html_d389eefa136bb9c859627cc62bed80b3" style="width: 100.0%; height: 100.0%;"><b>1. FC Magdeburg II · 4 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_b638d6bffe10bc8ac0b8a68fccf0fb1f.setContent(html_d389eefa136bb9c859627cc62bed80b3);
+
+
+
+        circle_marker_5414980b45760eb30fe1491d2fddf677.bindPopup(popup_b638d6bffe10bc8ac0b8a68fccf0fb1f)
+        ;
+
+
+
+
+            circle_marker_5414980b45760eb30fe1491d2fddf677.bindTooltip(
+                `<div>
+                     1. FC Magdeburg II · 4 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_22c7811e1810df02763f0f1e5c94bcee = L.circleMarker(
+                [49.43566111, 11.13218056],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_ec183d8496d2461fa1c8516438f50053 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b00401c4b8e2917cde90fae74794832e = $(`<div id="html_b00401c4b8e2917cde90fae74794832e" style="width: 100.0%; height: 100.0%;"><b>1. FC Nürnberg II · 4 Wechsel</b><br>9 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_ec183d8496d2461fa1c8516438f50053.setContent(html_b00401c4b8e2917cde90fae74794832e);
+
+
+
+        circle_marker_22c7811e1810df02763f0f1e5c94bcee.bindPopup(popup_ec183d8496d2461fa1c8516438f50053)
+        ;
+
+
+
+
+            circle_marker_22c7811e1810df02763f0f1e5c94bcee.bindTooltip(
+                `<div>
+                     1. FC Nürnberg II · 4 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_7baa3baab2e1e4395045efedcb10771d = L.circleMarker(
+                [49.2330876, 12.6778489],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_11b13f6b471ef646df924d33d73ce2fc = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_20f576560c3b5dcdbccf5d198a4038fd = $(`<div id="html_20f576560c3b5dcdbccf5d198a4038fd" style="width: 100.0%; height: 100.0%;"><b>ASV Cham · 4 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_11b13f6b471ef646df924d33d73ce2fc.setContent(html_20f576560c3b5dcdbccf5d198a4038fd);
+
+
+
+        circle_marker_7baa3baab2e1e4395045efedcb10771d.bindPopup(popup_11b13f6b471ef646df924d33d73ce2fc)
+        ;
+
+
+
+
+            circle_marker_7baa3baab2e1e4395045efedcb10771d.bindTooltip(
+                `<div>
+                     ASV Cham · 4 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_bae0f82a1f78dc58d1cb25c8cacdbbdc = L.circleMarker(
+                [52.54, 13.4764],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_f6ca1ce8175912f5f7c8c289344bae37 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_adb4d7d52a8e68c0bb5ce57bb2e7d725 = $(`<div id="html_adb4d7d52a8e68c0bb5ce57bb2e7d725" style="width: 100.0%; height: 100.0%;"><b>BFC Dynamo · 4 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_f6ca1ce8175912f5f7c8c289344bae37.setContent(html_adb4d7d52a8e68c0bb5ce57bb2e7d725);
+
+
+
+        circle_marker_bae0f82a1f78dc58d1cb25c8cacdbbdc.bindPopup(popup_f6ca1ce8175912f5f7c8c289344bae37)
+        ;
+
+
+
+
+            circle_marker_bae0f82a1f78dc58d1cb25c8cacdbbdc.bindTooltip(
+                `<div>
+                     BFC Dynamo · 4 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_68348261d07f76662376e8ec78349a6e = L.circleMarker(
+                [50.0062916, 8.6819166],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_d326f8e9c03fcb7382eb5d247734ed5d = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_da14407e947b6413e3a00219cc797a34 = $(`<div id="html_da14407e947b6413e3a00219cc797a34" style="width: 100.0%; height: 100.0%;"><b>Eintracht Frankfurt II · 4 Wechsel</b><br>13 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_d326f8e9c03fcb7382eb5d247734ed5d.setContent(html_da14407e947b6413e3a00219cc797a34);
+
+
+
+        circle_marker_68348261d07f76662376e8ec78349a6e.bindPopup(popup_d326f8e9c03fcb7382eb5d247734ed5d)
+        ;
+
+
+
+
+            circle_marker_68348261d07f76662376e8ec78349a6e.bindTooltip(
+                `<div>
+                     Eintracht Frankfurt II · 4 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var marker_509b12b773884497049558e7ce88ccb0 = L.marker(
+                [48.110996, 11.574472],
+                {
+}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+            var div_icon_f052e401c0ba5e8f2f07395e2575a507 = L.divIcon({
+  "html": "\u003cdiv style=\"background:#b62d48;border-radius:50%;padding:3px;box-shadow:0 0 0 1px white,0 1px 4px #0005\"\u003e\u003cdiv style=\"background:white;color:#172435;border-radius:50%;font:bold 12px/14px sans-serif;text-align:center\"\u003e2\u003c/div\u003e\u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "shared-stadium",
+});
+
+
+        var popup_fc068d015ba68dacc480bcf7f426a1c8 = L.popup({
+  "maxWidth": 310,
+  "minWidth": 220,
+});
+
+
+
+                var html_0884fd3e2aa2eaae033a58b830da8250 = $(`<div id="html_0884fd3e2aa2eaae033a58b830da8250" style="width: 100.0%; height: 100.0%;"><b>FC Bayern München II · 4 Wechsel</b><br>12 vergleichbare Wochenpaare<br>Aktuell Süd<hr><b>TSV 1860 München · 4 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_fc068d015ba68dacc480bcf7f426a1c8.setContent(html_0884fd3e2aa2eaae033a58b830da8250);
+
+
+
+        marker_509b12b773884497049558e7ce88ccb0.bindPopup(popup_fc068d015ba68dacc480bcf7f426a1c8)
+        ;
+
+
+
+
+            marker_509b12b773884497049558e7ce88ccb0.bindTooltip(
+                `<div>
+                     FC Bayern München II · 4 Wechsel<br>TSV 1860 München · 4 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+                marker_509b12b773884497049558e7ce88ccb0.setIcon(div_icon_f052e401c0ba5e8f2f07395e2575a507);
+
+
+            var circle_marker_05c4bd2da2b13114d75ae8ad4ea26347 = L.circleMarker(
+                [51.891765, 8.388059],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_73433da700cff94c5002145f9b60e95c = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_9fc10f178bba1b278acf8d6f61fe51fe = $(`<div id="html_9fc10f178bba1b278acf8d6f61fe51fe" style="width: 100.0%; height: 100.0%;"><b>FC Gütersloh · 4 Wechsel</b><br>12 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_73433da700cff94c5002145f9b60e95c.setContent(html_9fc10f178bba1b278acf8d6f61fe51fe);
+
+
+
+        circle_marker_05c4bd2da2b13114d75ae8ad4ea26347.bindPopup(popup_73433da700cff94c5002145f9b60e95c)
+        ;
+
+
+
+
+            circle_marker_05c4bd2da2b13114d75ae8ad4ea26347.bindTooltip(
+                `<div>
+                     FC Gütersloh · 4 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_56deed3cf1d868a74694604f233af676 = L.circleMarker(
+                [53.37920556, 7.20337222],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_6af72c9d0fe035c090d156670a36683c = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_882d2f9b84b989e4e1187cea31275f39 = $(`<div id="html_882d2f9b84b989e4e1187cea31275f39" style="width: 100.0%; height: 100.0%;"><b>Kickers Emden · 4 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_6af72c9d0fe035c090d156670a36683c.setContent(html_882d2f9b84b989e4e1187cea31275f39);
+
+
+
+        circle_marker_56deed3cf1d868a74694604f233af676.bindPopup(popup_6af72c9d0fe035c090d156670a36683c)
+        ;
+
+
+
+
+            circle_marker_56deed3cf1d868a74694604f233af676.bindTooltip(
+                `<div>
+                     Kickers Emden · 4 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_aa46dfb51671f11de34fed1f3221b2c6 = L.circleMarker(
+                [50.094743, 8.798646],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_f824f18ace81bbcc5d4af0dee39b1f61 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_f51e7585df5e563bbc282b4380f7062d = $(`<div id="html_f51e7585df5e563bbc282b4380f7062d" style="width: 100.0%; height: 100.0%;"><b>Kickers Offenbach · 4 Wechsel</b><br>11 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_f824f18ace81bbcc5d4af0dee39b1f61.setContent(html_f51e7585df5e563bbc282b4380f7062d);
+
+
+
+        circle_marker_aa46dfb51671f11de34fed1f3221b2c6.bindPopup(popup_f824f18ace81bbcc5d4af0dee39b1f61)
+        ;
+
+
+
+
+            circle_marker_aa46dfb51671f11de34fed1f3221b2c6.bindTooltip(
+                `<div>
+                     Kickers Offenbach · 4 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_51d9f6b1ec4f9214f06d12da797cc525 = L.circleMarker(
+                [49.76805556, 6.64777778],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_5eec2b39a439284dbea4f0e461563de8 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_551f18ac9b64cf9ba2913600c69742c8 = $(`<div id="html_551f18ac9b64cf9ba2913600c69742c8" style="width: 100.0%; height: 100.0%;"><b>SV Eintracht Trier · 4 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_5eec2b39a439284dbea4f0e461563de8.setContent(html_551f18ac9b64cf9ba2913600c69742c8);
+
+
+
+        circle_marker_51d9f6b1ec4f9214f06d12da797cc525.bindPopup(popup_5eec2b39a439284dbea4f0e461563de8)
+        ;
+
+
+
+
+            circle_marker_51d9f6b1ec4f9214f06d12da797cc525.bindTooltip(
+                `<div>
+                     SV Eintracht Trier · 4 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_c8c33a6f7eadc850a9b3c8541f669da1 = L.circleMarker(
+                [48.073791, 11.615835],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_02f6bc1ef69d2256debb9ea29e5b852b = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_13923341c9f213a3b8188b1565c16489 = $(`<div id="html_13923341c9f213a3b8188b1565c16489" style="width: 100.0%; height: 100.0%;"><b>SpVgg Unterhaching · 4 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_02f6bc1ef69d2256debb9ea29e5b852b.setContent(html_13923341c9f213a3b8188b1565c16489);
+
+
+
+        circle_marker_c8c33a6f7eadc850a9b3c8541f669da1.bindPopup(popup_02f6bc1ef69d2256debb9ea29e5b852b)
+        ;
+
+
+
+
+            circle_marker_c8c33a6f7eadc850a9b3c8541f669da1.bindTooltip(
+                `<div>
+                     SpVgg Unterhaching · 4 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f9e529a08dc0a25e666441f0b37d5f21 = L.circleMarker(
+                [50.741305, 8.19008],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_710d5c6b0a43ccff3073787fe867289b = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_6c6846f120aaf017bc17640fe61ae8a9 = $(`<div id="html_6c6846f120aaf017bc17640fe61ae8a9" style="width: 100.0%; height: 100.0%;"><b>TSV Steinbach Haiger · 4 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_710d5c6b0a43ccff3073787fe867289b.setContent(html_6c6846f120aaf017bc17640fe61ae8a9);
+
+
+
+        circle_marker_f9e529a08dc0a25e666441f0b37d5f21.bindPopup(popup_710d5c6b0a43ccff3073787fe867289b)
+        ;
+
+
+
+
+            circle_marker_f9e529a08dc0a25e666441f0b37d5f21.bindTooltip(
+                `<div>
+                     TSV Steinbach Haiger · 4 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f4f1f4cc3b29960e0d294f0890d7146c = L.circleMarker(
+                [48.8877505, 11.1922818],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b62d48", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_dbd567ed730c45263734cd9fe56e1868 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_c4846a2b30848f58cb912f33a30b1f0f = $(`<div id="html_c4846a2b30848f58cb912f33a30b1f0f" style="width: 100.0%; height: 100.0%;"><b>VfB Eichstätt · 3 Wechsel</b><br>11 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_dbd567ed730c45263734cd9fe56e1868.setContent(html_c4846a2b30848f58cb912f33a30b1f0f);
+
+
+
+        circle_marker_f4f1f4cc3b29960e0d294f0890d7146c.bindPopup(popup_dbd567ed730c45263734cd9fe56e1868)
+        ;
+
+
+
+
+            circle_marker_f4f1f4cc3b29960e0d294f0890d7146c.bindTooltip(
+                `<div>
+                     VfB Eichstätt · 3 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_a04b079fa58c7e6614a91615f5d31c7b = L.circleMarker(
+                [52.5261, 13.625],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4780c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_bea0cbd490803146cd09edd13af4fd3f = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_59aff1c3807cc53f28bf8c014af150a7 = $(`<div id="html_59aff1c3807cc53f28bf8c014af150a7" style="width: 100.0%; height: 100.0%;"><b>BSV Eintracht Mahlsdorf · 2 Wechsel</b><br>8 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_bea0cbd490803146cd09edd13af4fd3f.setContent(html_59aff1c3807cc53f28bf8c014af150a7);
+
+
+
+        circle_marker_a04b079fa58c7e6614a91615f5d31c7b.bindPopup(popup_bea0cbd490803146cd09edd13af4fd3f)
+        ;
+
+
+
+
+            circle_marker_a04b079fa58c7e6614a91615f5d31c7b.bindTooltip(
+                `<div>
+                     BSV Eintracht Mahlsdorf · 2 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var marker_cb980bf6395f1667795b42852e7fb88f = L.marker(
+                [48.35541667, 10.87611111],
+                {
+}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+            var div_icon_6de1ec1c062e27b274da41a7d2641619 = L.divIcon({
+  "html": "\u003cdiv style=\"background:conic-gradient(#c4780c 0.0turn 0.5turn, #146454 0.5turn 1.0turn);border-radius:50%;padding:3px;box-shadow:0 0 0 1px white,0 1px 4px #0005\"\u003e\u003cdiv style=\"background:white;color:#172435;border-radius:50%;font:bold 12px/14px sans-serif;text-align:center\"\u003e2\u003c/div\u003e\u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "shared-stadium",
+});
+
+
+        var popup_49f5ea70a518b5d0b34b31d4ab5a2f3c = L.popup({
+  "maxWidth": 310,
+  "minWidth": 220,
+});
+
+
+
+                var html_6530206ac66c16227c0ae83bb5e796d9 = $(`<div id="html_6530206ac66c16227c0ae83bb5e796d9" style="width: 100.0%; height: 100.0%;"><b>FC Augsburg II · 2 Wechsel</b><br>13 vergleichbare Wochenpaare<br>Aktuell Süd<hr><b>TSV Schwaben Augsburg · 0 Wechsel</b><br>6 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_49f5ea70a518b5d0b34b31d4ab5a2f3c.setContent(html_6530206ac66c16227c0ae83bb5e796d9);
+
+
+
+        marker_cb980bf6395f1667795b42852e7fb88f.bindPopup(popup_49f5ea70a518b5d0b34b31d4ab5a2f3c)
+        ;
+
+
+
+
+            marker_cb980bf6395f1667795b42852e7fb88f.bindTooltip(
+                `<div>
+                     FC Augsburg II · 2 Wechsel<br>TSV Schwaben Augsburg · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+                marker_cb980bf6395f1667795b42852e7fb88f.setIcon(div_icon_6de1ec1c062e27b274da41a7d2641619);
+
+
+            var circle_marker_bcdcf7069adde479d57fba5a28e8f0aa = L.circleMarker(
+                [52.360018, 9.731219],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4780c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_eb0cbb55233ddc5b69c8d60f91872626 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_85b06cbbb1c4a38a8d7eb7c8455b5d49 = $(`<div id="html_85b06cbbb1c4a38a8d7eb7c8455b5d49" style="width: 100.0%; height: 100.0%;"><b>TSV Havelse · 2 Wechsel</b><br>14 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_eb0cbb55233ddc5b69c8d60f91872626.setContent(html_85b06cbbb1c4a38a8d7eb7c8455b5d49);
+
+
+
+        circle_marker_bcdcf7069adde479d57fba5a28e8f0aa.bindPopup(popup_eb0cbb55233ddc5b69c8d60f91872626)
+        ;
+
+
+
+
+            circle_marker_bcdcf7069adde479d57fba5a28e8f0aa.bindTooltip(
+                `<div>
+                     TSV Havelse · 2 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_9b5ae3b5804d9b1199be1d7b085a3165 = L.circleMarker(
+                [52.3663274, 14.0352782],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4780c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_23f10ef77049500697ffceb1127c5097 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_dc8135f6c1cdd37cd1321de1a2e3ea0b = $(`<div id="html_dc8135f6c1cdd37cd1321de1a2e3ea0b" style="width: 100.0%; height: 100.0%;"><b>VSG Altglienicke · 2 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_23f10ef77049500697ffceb1127c5097.setContent(html_dc8135f6c1cdd37cd1321de1a2e3ea0b);
+
+
+
+        circle_marker_9b5ae3b5804d9b1199be1d7b085a3165.bindPopup(popup_23f10ef77049500697ffceb1127c5097)
+        ;
+
+
+
+
+            circle_marker_9b5ae3b5804d9b1199be1d7b085a3165.bindTooltip(
+                `<div>
+                     VSG Altglienicke · 2 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_8b5a071f21e52de9b2f7d7319c42e33d = L.circleMarker(
+                [51.87636389, 11.05009722],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4780c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_2f1df751d37b98bad0c06e3c17346d64 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_72c25e7efc9f739aef869b6f61529b04 = $(`<div id="html_72c25e7efc9f739aef869b6f61529b04" style="width: 100.0%; height: 100.0%;"><b>VfB Germania Halberstadt · 2 Wechsel</b><br>12 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_2f1df751d37b98bad0c06e3c17346d64.setContent(html_72c25e7efc9f739aef869b6f61529b04);
+
+
+
+        circle_marker_8b5a071f21e52de9b2f7d7319c42e33d.bindPopup(popup_2f1df751d37b98bad0c06e3c17346d64)
+        ;
+
+
+
+
+            circle_marker_8b5a071f21e52de9b2f7d7319c42e33d.bindTooltip(
+                `<div>
+                     VfB Germania Halberstadt · 2 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_8d59f7972fbd001b361beb3d4c2b86ca = L.circleMarker(
+                [53.12916667, 8.20638889],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4780c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_ac4e164ade365aa1a3e1e4090e7003fb = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b6f055b6ee124c0af7aed2c11494758c = $(`<div id="html_b6f055b6ee124c0af7aed2c11494758c" style="width: 100.0%; height: 100.0%;"><b>VfB Oldenburg · 2 Wechsel</b><br>14 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_ac4e164ade365aa1a3e1e4090e7003fb.setContent(html_b6f055b6ee124c0af7aed2c11494758c);
+
+
+
+        circle_marker_8d59f7972fbd001b361beb3d4c2b86ca.bindPopup(popup_ac4e164ade365aa1a3e1e4090e7003fb)
+        ;
+
+
+
+
+            circle_marker_8d59f7972fbd001b361beb3d4c2b86ca.bindTooltip(
+                `<div>
+                     VfB Oldenburg · 2 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_df66faaf76c58ae5e48b3cc1f4a2414c = L.circleMarker(
+                [51.73138889, 8.71083333],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4780c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_5ad0ecd289fadfd430a0bd5e373581f5 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_25b1913418136cd1c6eee6f9d02d7d58 = $(`<div id="html_25b1913418136cd1c6eee6f9d02d7d58" style="width: 100.0%; height: 100.0%;"><b>SC Paderborn 07 II · 1 Wechsel</b><br>11 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_5ad0ecd289fadfd430a0bd5e373581f5.setContent(html_25b1913418136cd1c6eee6f9d02d7d58);
+
+
+
+        circle_marker_df66faaf76c58ae5e48b3cc1f4a2414c.bindPopup(popup_5ad0ecd289fadfd430a0bd5e373581f5)
+        ;
+
+
+
+
+            circle_marker_df66faaf76c58ae5e48b3cc1f4a2414c.bindTooltip(
+                `<div>
+                     SC Paderborn 07 II · 1 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_d8245992a2f5e77ef31646e12658dcc6 = L.circleMarker(
+                [50.01424, 8.22515],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c4780c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_c20281eaebb651e67eb8796bb1cafe9a = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_d4de8fcd1615fba9e03b2ee89d1b8511 = $(`<div id="html_d4de8fcd1615fba9e03b2ee89d1b8511" style="width: 100.0%; height: 100.0%;"><b>TSV Schott Mainz · 1 Wechsel</b><br>6 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_c20281eaebb651e67eb8796bb1cafe9a.setContent(html_d4de8fcd1615fba9e03b2ee89d1b8511);
+
+
+
+        circle_marker_d8245992a2f5e77ef31646e12658dcc6.bindPopup(popup_c20281eaebb651e67eb8796bb1cafe9a)
+        ;
+
+
+
+
+            circle_marker_d8245992a2f5e77ef31646e12658dcc6.bindTooltip(
+                `<div>
+                     TSV Schott Mainz · 1 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_42dc57246fe3ed53f52850e03b5c2c93 = L.circleMarker(
+                [50.90833333, 6.90555556],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_f1351210de2e94837b8fe0724a42265d = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_75b9f4dcadf66d7eb03daef773c8d8c2 = $(`<div id="html_75b9f4dcadf66d7eb03daef773c8d8c2" style="width: 100.0%; height: 100.0%;"><b>1. FC Köln II · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_f1351210de2e94837b8fe0724a42265d.setContent(html_75b9f4dcadf66d7eb03daef773c8d8c2);
+
+
+
+        circle_marker_42dc57246fe3ed53f52850e03b5c2c93.bindPopup(popup_f1351210de2e94837b8fe0724a42265d)
+        ;
+
+
+
+
+            circle_marker_42dc57246fe3ed53f52850e03b5c2c93.bindTooltip(
+                `<div>
+                     1. FC Köln II · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_d812f1aafadff5b57426264041786488 = L.circleMarker(
+                [51.30290278, 12.41924167],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_6f4e40e31a865c2dbc4ac72465400fbc = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_0f289885790bc057413920cc5bf42a1e = $(`<div id="html_0f289885790bc057413920cc5bf42a1e" style="width: 100.0%; height: 100.0%;"><b>1. FC Lokomotive Leipzig · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_6f4e40e31a865c2dbc4ac72465400fbc.setContent(html_0f289885790bc057413920cc5bf42a1e);
+
+
+
+        circle_marker_d812f1aafadff5b57426264041786488.bindPopup(popup_6f4e40e31a865c2dbc4ac72465400fbc)
+        ;
+
+
+
+
+            circle_marker_d812f1aafadff5b57426264041786488.bindTooltip(
+                `<div>
+                     1. FC Lokomotive Leipzig · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_78d4a6df59068d03d6dd2f602cc0deeb = L.circleMarker(
+                [53.85827778, 10.68133333],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_ebb4c2a656430400c431266285c470b8 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b4f09f5cc72db2c501fec9e5c04be5b3 = $(`<div id="html_b4f09f5cc72db2c501fec9e5c04be5b3" style="width: 100.0%; height: 100.0%;"><b>1. FC Phönix Lübeck · 0 Wechsel</b><br>13 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_ebb4c2a656430400c431266285c470b8.setContent(html_b4f09f5cc72db2c501fec9e5c04be5b3);
+
+
+
+        circle_marker_78d4a6df59068d03d6dd2f602cc0deeb.bindPopup(popup_ebb4c2a656430400c431266285c470b8)
+        ;
+
+
+
+
+            circle_marker_78d4a6df59068d03d6dd2f602cc0deeb.bindTooltip(
+                `<div>
+                     1. FC Phönix Lübeck · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_3b29286f67220d42bca35218bca0eac4 = L.circleMarker(
+                [50.05133, 10.202978],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_40b51f2dac924f1f591a39177b819064 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_cbeee7f3863f6468910239ad4f0f1206 = $(`<div id="html_cbeee7f3863f6468910239ad4f0f1206" style="width: 100.0%; height: 100.0%;"><b>1. FC Schweinfurt 05 · 0 Wechsel</b><br>4 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_40b51f2dac924f1f591a39177b819064.setContent(html_cbeee7f3863f6468910239ad4f0f1206);
+
+
+
+        circle_marker_3b29286f67220d42bca35218bca0eac4.bindPopup(popup_40b51f2dac924f1f591a39177b819064)
+        ;
+
+
+
+
+            circle_marker_3b29286f67220d42bca35218bca0eac4.bindTooltip(
+                `<div>
+                     1. FC Schweinfurt 05 · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_14a1148b1422b50fd4f7af6d17406a4c = L.circleMarker(
+                [52.43263889, 13.35483333],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_50da24cf83a70d6960b8602ce4725bfb = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4019dbbc68696d9fd2cc129acf424250 = $(`<div id="html_4019dbbc68696d9fd2cc129acf424250" style="width: 100.0%; height: 100.0%;"><b>BFC Preussen · 0 Wechsel</b><br>3 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_50da24cf83a70d6960b8602ce4725bfb.setContent(html_4019dbbc68696d9fd2cc129acf424250);
+
+
+
+        circle_marker_14a1148b1422b50fd4f7af6d17406a4c.bindPopup(popup_50da24cf83a70d6960b8602ce4725bfb)
+        ;
+
+
+
+
+            circle_marker_14a1148b1422b50fd4f7af6d17406a4c.bindTooltip(
+                `<div>
+                     BFC Preussen · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_b7fa95789bb717ee7fe7f672e433c46d = L.circleMarker(
+                [50.748125, 7.08449722],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_c1b2bc85885673c2b6f156362aeb47e5 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_2d60e23f647859bab9254685934d295f = $(`<div id="html_2d60e23f647859bab9254685934d295f" style="width: 100.0%; height: 100.0%;"><b>Bonner SC · 0 Wechsel</b><br>14 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_c1b2bc85885673c2b6f156362aeb47e5.setContent(html_2d60e23f647859bab9254685934d295f);
+
+
+
+        circle_marker_b7fa95789bb717ee7fe7f672e433c46d.bindPopup(popup_c1b2bc85885673c2b6f156362aeb47e5)
+        ;
+
+
+
+
+            circle_marker_b7fa95789bb717ee7fe7f672e433c46d.bindTooltip(
+                `<div>
+                     Bonner SC · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_3dcb9246396cafc68c7e2e15051c3a18 = L.circleMarker(
+                [51.4925, 7.45444444],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_cef4781822da9fc3b568309277f6f4bf = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_f2abcee11010d75bb32cf1c3da811241 = $(`<div id="html_f2abcee11010d75bb32cf1c3da811241" style="width: 100.0%; height: 100.0%;"><b>Borussia Dortmund II · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_cef4781822da9fc3b568309277f6f4bf.setContent(html_f2abcee11010d75bb32cf1c3da811241);
+
+
+
+        circle_marker_3dcb9246396cafc68c7e2e15051c3a18.bindPopup(popup_cef4781822da9fc3b568309277f6f4bf)
+        ;
+
+
+
+
+            circle_marker_3dcb9246396cafc68c7e2e15051c3a18.bindTooltip(
+                `<div>
+                     Borussia Dortmund II · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_ad99c800900a02cf761559d980b41e72 = L.circleMarker(
+                [51.176594, 6.449062],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_b60a029e59a292de20146f3001ca5750 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_a4e5392564708b0ced1c69d8eef05a18 = $(`<div id="html_a4e5392564708b0ced1c69d8eef05a18" style="width: 100.0%; height: 100.0%;"><b>Borussia Mönchengladbach II · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_b60a029e59a292de20146f3001ca5750.setContent(html_a4e5392564708b0ced1c69d8eef05a18);
+
+
+
+        circle_marker_ad99c800900a02cf761559d980b41e72.bindPopup(popup_b60a029e59a292de20146f3001ca5750)
+        ;
+
+
+
+
+            circle_marker_ad99c800900a02cf761559d980b41e72.bindTooltip(
+                `<div>
+                     Borussia Mönchengladbach II · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_00545267ec337262f83e4e78e1f2c8e2 = L.circleMarker(
+                [53.086732, 8.794422],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_7e19f25447cead33d85a6eb128280d3b = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_a92e5dc1fe9bd23653fac28c6011cba2 = $(`<div id="html_a92e5dc1fe9bd23653fac28c6011cba2" style="width: 100.0%; height: 100.0%;"><b>Bremer SV · 0 Wechsel</b><br>1 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_7e19f25447cead33d85a6eb128280d3b.setContent(html_a92e5dc1fe9bd23653fac28c6011cba2);
+
+
+
+        circle_marker_00545267ec337262f83e4e78e1f2c8e2.bindPopup(popup_7e19f25447cead33d85a6eb128280d3b)
+        ;
+
+
+
+
+            circle_marker_00545267ec337262f83e4e78e1f2c8e2.bindTooltip(
+                `<div>
+                     Bremer SV · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_079ceb1411d8d2775476dae08e0fddcf = L.circleMarker(
+                [50.84218611, 12.94566944],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_a9b7716c6e5b6d6fa7210fb7728bd7c5 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_14deb5ffa1d3c07cb9fc5a09a2350a33 = $(`<div id="html_14deb5ffa1d3c07cb9fc5a09a2350a33" style="width: 100.0%; height: 100.0%;"><b>Chemnitzer FC · 0 Wechsel</b><br>12 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_a9b7716c6e5b6d6fa7210fb7728bd7c5.setContent(html_14deb5ffa1d3c07cb9fc5a09a2350a33);
+
+
+
+        circle_marker_079ceb1411d8d2775476dae08e0fddcf.bindPopup(popup_a9b7716c6e5b6d6fa7210fb7728bd7c5)
+        ;
+
+
+
+
+            circle_marker_079ceb1411d8d2775476dae08e0fddcf.bindTooltip(
+                `<div>
+                     Chemnitzer FC · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_0d227fe623194c5c6638c36dd8d3f9dd = L.circleMarker(
+                [53.5811796, 10.0988441],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_c6f0c1ffcff2cdbf9d3ae53c8d5dacb1 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_c6f3e5a34ed40a2d9e2a878e9025cafe = $(`<div id="html_c6f3e5a34ed40a2d9e2a878e9025cafe" style="width: 100.0%; height: 100.0%;"><b>Eimsbütteler TV · 0 Wechsel</b><br>11 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_c6f0c1ffcff2cdbf9d3ae53c8d5dacb1.setContent(html_c6f3e5a34ed40a2d9e2a878e9025cafe);
+
+
+
+        circle_marker_0d227fe623194c5c6638c36dd8d3f9dd.bindPopup(popup_c6f0c1ffcff2cdbf9d3ae53c8d5dacb1)
+        ;
+
+
+
+
+            circle_marker_0d227fe623194c5c6638c36dd8d3f9dd.bindTooltip(
+                `<div>
+                     Eimsbütteler TV · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_4a890eb246d7cc006bfee965d757320c = L.circleMarker(
+                [50.91583333, 11.58277778],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_b4684bead3c5618c64d56db96391226e = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_e471d5e35a3f56f17397a6666b7432ac = $(`<div id="html_e471d5e35a3f56f17397a6666b7432ac" style="width: 100.0%; height: 100.0%;"><b>FC Carl Zeiss Jena · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_b4684bead3c5618c64d56db96391226e.setContent(html_e471d5e35a3f56f17397a6666b7432ac);
+
+
+
+        circle_marker_4a890eb246d7cc006bfee965d757320c.bindPopup(popup_b4684bead3c5618c64d56db96391226e)
+        ;
+
+
+
+
+            circle_marker_4a890eb246d7cc006bfee965d757320c.bindTooltip(
+                `<div>
+                     FC Carl Zeiss Jena · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_07de94dd04e8f0425dc1645f9914b258 = L.circleMarker(
+                [50.597755, 12.711264],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_7eb6c9a1a46997daffdab653df86cf7b = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ad591f571012757d4f9032b170451658 = $(`<div id="html_ad591f571012757d4f9032b170451658" style="width: 100.0%; height: 100.0%;"><b>FC Erzgebirge Aue · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_7eb6c9a1a46997daffdab653df86cf7b.setContent(html_ad591f571012757d4f9032b170451658);
+
+
+
+        circle_marker_07de94dd04e8f0425dc1645f9914b258.bindPopup(popup_7eb6c9a1a46997daffdab653df86cf7b)
+        ;
+
+
+
+
+            circle_marker_07de94dd04e8f0425dc1645f9914b258.bindTooltip(
+                `<div>
+                     FC Erzgebirge Aue · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_e5fdb5563eab706ecb0a041a10b72d2f = L.circleMarker(
+                [54.31888889, 10.10138889],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_6b03db4f03388336f2359245d6878350 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_c707b7525d091ac028b1edeae74586e5 = $(`<div id="html_c707b7525d091ac028b1edeae74586e5" style="width: 100.0%; height: 100.0%;"><b>FC Kilia Kiel · 0 Wechsel</b><br>6 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_6b03db4f03388336f2359245d6878350.setContent(html_c707b7525d091ac028b1edeae74586e5);
+
+
+
+        circle_marker_e5fdb5563eab706ecb0a041a10b72d2f.bindPopup(popup_6b03db4f03388336f2359245d6878350)
+        ;
+
+
+
+
+            circle_marker_e5fdb5563eab706ecb0a041a10b72d2f.bindTooltip(
+                `<div>
+                     FC Kilia Kiel · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_9bb0d870a7a1430e6467f47f1f434171 = L.circleMarker(
+                [47.979242, 10.165114],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_3e08fea5345a69cf825227c1b1b89ec5 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_f63b681f23eb1db10256e48a8a0ad185 = $(`<div id="html_f63b681f23eb1db10256e48a8a0ad185" style="width: 100.0%; height: 100.0%;"><b>FC Memmingen · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_3e08fea5345a69cf825227c1b1b89ec5.setContent(html_f63b681f23eb1db10256e48a8a0ad185);
+
+
+
+        circle_marker_9bb0d870a7a1430e6467f47f1f434171.bindPopup(popup_3e08fea5345a69cf825227c1b1b89ec5)
+        ;
+
+
+
+
+            circle_marker_9bb0d870a7a1430e6467f47f1f434171.bindTooltip(
+                `<div>
+                     FC Memmingen · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_aa0842a39edbb25751d29b9282eda616 = L.circleMarker(
+                [51.559253, 7.067625],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_7a93afef28c748d4574b98761f60d1ba = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_be923ae114e5ecac9c6d2d2a65019702 = $(`<div id="html_be923ae114e5ecac9c6d2d2a65019702" style="width: 100.0%; height: 100.0%;"><b>FC Schalke 04 II · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_7a93afef28c748d4574b98761f60d1ba.setContent(html_be923ae114e5ecac9c6d2d2a65019702);
+
+
+
+        circle_marker_aa0842a39edbb25751d29b9282eda616.bindPopup(popup_7a93afef28c748d4574b98761f60d1ba)
+        ;
+
+
+
+
+            circle_marker_aa0842a39edbb25751d29b9282eda616.bindTooltip(
+                `<div>
+                     FC Schalke 04 II · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_2e188798709d44af07f9f3479cf79cc7 = L.circleMarker(
+                [49.3151713, 8.6423121],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_47f85c636a5793f62daa3d0ec064a275 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_33e1fc912c0d82046bd1ccfbea149f10 = $(`<div id="html_33e1fc912c0d82046bd1ccfbea149f10" style="width: 100.0%; height: 100.0%;"><b>FC-Astoria Walldorf · 0 Wechsel</b><br>8 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_47f85c636a5793f62daa3d0ec064a275.setContent(html_33e1fc912c0d82046bd1ccfbea149f10);
+
+
+
+        circle_marker_2e188798709d44af07f9f3479cf79cc7.bindPopup(popup_47f85c636a5793f62daa3d0ec064a275)
+        ;
+
+
+
+
+            circle_marker_2e188798709d44af07f9f3479cf79cc7.bindTooltip(
+                `<div>
+                     FC-Astoria Walldorf · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_16e93aff34f01fb034ba301734a5628a = L.circleMarker(
+                [50.728539, 12.519325],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_08b087de321d63d4907936d84c3943fe = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_1a3fc339d63fa2d325ab957c2dcd8a2c = $(`<div id="html_1a3fc339d63fa2d325ab957c2dcd8a2c" style="width: 100.0%; height: 100.0%;"><b>FSV Zwickau · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_08b087de321d63d4907936d84c3943fe.setContent(html_1a3fc339d63fa2d325ab957c2dcd8a2c);
+
+
+
+        circle_marker_16e93aff34f01fb034ba301734a5628a.bindPopup(popup_08b087de321d63d4907936d84c3943fe)
+        ;
+
+
+
+
+            circle_marker_16e93aff34f01fb034ba301734a5628a.bindTooltip(
+                `<div>
+                     FSV Zwickau · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f3c3d8a6c8cd27f32044ce0a3458d124 = L.circleMarker(
+                [48.21797, 10.09233],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_614e8ff0ad52c15fe9a9e70e28af36e8 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_61c6bb3fb47ca04f4e7d0f6d4cd99dd7 = $(`<div id="html_61c6bb3fb47ca04f4e7d0f6d4cd99dd7" style="width: 100.0%; height: 100.0%;"><b>FV Illertissen · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_614e8ff0ad52c15fe9a9e70e28af36e8.setContent(html_61c6bb3fb47ca04f4e7d0f6d4cd99dd7);
+
+
+
+        circle_marker_f3c3d8a6c8cd27f32044ce0a3458d124.bindPopup(popup_614e8ff0ad52c15fe9a9e70e28af36e8)
+        ;
+
+
+
+
+            circle_marker_f3c3d8a6c8cd27f32044ce0a3458d124.bindTooltip(
+                `<div>
+                     FV Illertissen · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_60c722b4f4fa0169484c91e083e62e42 = L.circleMarker(
+                [51.46527778, 11.96194444],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_d89b9792e99bfc00b5ce5469f45b9d99 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_805a1404de12a216c7485bddc27f7643 = $(`<div id="html_805a1404de12a216c7485bddc27f7643" style="width: 100.0%; height: 100.0%;"><b>Hallescher FC · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_d89b9792e99bfc00b5ce5469f45b9d99.setContent(html_805a1404de12a216c7485bddc27f7643);
+
+
+
+        circle_marker_60c722b4f4fa0169484c91e083e62e42.bindPopup(popup_d89b9792e99bfc00b5ce5469f45b9d99)
+        ;
+
+
+
+
+            circle_marker_60c722b4f4fa0169484c91e083e62e42.bindTooltip(
+                `<div>
+                     Hallescher FC · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_556f747e954a726ef4ca1cef5fbdff8b = L.circleMarker(
+                [53.587398, 9.969657],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_43de948f7fa15b3e46d363db18ec254d = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_5d1934cca8e9fbe56a010c0636d42503 = $(`<div id="html_5d1934cca8e9fbe56a010c0636d42503" style="width: 100.0%; height: 100.0%;"><b>Hamburger SV II · 0 Wechsel</b><br>7 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_43de948f7fa15b3e46d363db18ec254d.setContent(html_5d1934cca8e9fbe56a010c0636d42503);
+
+
+
+        circle_marker_556f747e954a726ef4ca1cef5fbdff8b.bindPopup(popup_43de948f7fa15b3e46d363db18ec254d)
+        ;
+
+
+
+
+            circle_marker_556f747e954a726ef4ca1cef5fbdff8b.bindTooltip(
+                `<div>
+                     Hamburger SV II · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_0ed175cab152c4b8317fa3d55a99ca6f = L.circleMarker(
+                [50.9175, 6.943611],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_4e357558bc5e357144511c65fd534cb8 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b27e011fe703afb473434b6270baddcb = $(`<div id="html_b27e011fe703afb473434b6270baddcb" style="width: 100.0%; height: 100.0%;"><b>SC Fortuna Köln · 0 Wechsel</b><br>8 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_4e357558bc5e357144511c65fd534cb8.setContent(html_b27e011fe703afb473434b6270baddcb);
+
+
+
+        circle_marker_0ed175cab152c4b8317fa3d55a99ca6f.bindPopup(popup_4e357558bc5e357144511c65fd534cb8)
+        ;
+
+
+
+
+            circle_marker_0ed175cab152c4b8317fa3d55a99ca6f.bindTooltip(
+                `<div>
+                     SC Fortuna Köln · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_2c73df733bf052dab783ab55920131e1 = L.circleMarker(
+                [47.988968, 7.892903],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_7c526cfde7fbda294e11a67816cb483e = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_3ab48a3a22705b1d1a11f429b04048df = $(`<div id="html_3ab48a3a22705b1d1a11f429b04048df" style="width: 100.0%; height: 100.0%;"><b>SC Freiburg II · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_7c526cfde7fbda294e11a67816cb483e.setContent(html_3ab48a3a22705b1d1a11f429b04048df);
+
+
+
+        circle_marker_2c73df733bf052dab783ab55920131e1.bindPopup(popup_7c526cfde7fbda294e11a67816cb483e)
+        ;
+
+
+
+
+            circle_marker_2c73df733bf052dab783ab55920131e1.bindTooltip(
+                `<div>
+                     SC Freiburg II · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_55182077c470628de0eec517ed674919 = L.circleMarker(
+                [52.3872337, 8.9105297],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_2de1a6f351db7d7899a003e70d7e2661 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_501a2359fc2106bb736cc7bc1cff8200 = $(`<div id="html_501a2359fc2106bb736cc7bc1cff8200" style="width: 100.0%; height: 100.0%;"><b>SC RW Maaslingen · 0 Wechsel</b><br>7 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_2de1a6f351db7d7899a003e70d7e2661.setContent(html_501a2359fc2106bb736cc7bc1cff8200);
+
+
+
+        circle_marker_55182077c470628de0eec517ed674919.bindPopup(popup_2de1a6f351db7d7899a003e70d7e2661)
+        ;
+
+
+
+
+            circle_marker_55182077c470628de0eec517ed674919.bindTooltip(
+                `<div>
+                     SC RW Maaslingen · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_0605531667a4f4be2ac22da3c9e2e086 = L.circleMarker(
+                [54.7603613, 9.4068663],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_77354928305e9f8bf6afa15c3ef3d6b8 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b371630cedc878836aa4b3dc58002922 = $(`<div id="html_b371630cedc878836aa4b3dc58002922" style="width: 100.0%; height: 100.0%;"><b>SC Weiche Flensburg 08 · 0 Wechsel</b><br>5 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_77354928305e9f8bf6afa15c3ef3d6b8.setContent(html_b371630cedc878836aa4b3dc58002922);
+
+
+
+        circle_marker_0605531667a4f4be2ac22da3c9e2e086.bindPopup(popup_77354928305e9f8bf6afa15c3ef3d6b8)
+        ;
+
+
+
+
+            circle_marker_0605531667a4f4be2ac22da3c9e2e086.bindTooltip(
+                `<div>
+                     SC Weiche Flensburg 08 · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_47e44160b2c030a31eaaa5016919eaf2 = L.circleMarker(
+                [48.979865, 9.394126],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_479d86e5fe9c1ed61180ee5dd9ceb150 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_51685f1930002e90cb580cced0870a76 = $(`<div id="html_51685f1930002e90cb580cced0870a76" style="width: 100.0%; height: 100.0%;"><b>SG Sonnenhof Großaspach · 0 Wechsel</b><br>6 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_479d86e5fe9c1ed61180ee5dd9ceb150.setContent(html_51685f1930002e90cb580cced0870a76);
+
+
+
+        circle_marker_47e44160b2c030a31eaaa5016919eaf2.bindPopup(popup_479d86e5fe9c1ed61180ee5dd9ceb150)
+        ;
+
+
+
+
+            circle_marker_47e44160b2c030a31eaaa5016919eaf2.bindTooltip(
+                `<div>
+                     SG Sonnenhof Großaspach · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_e6dd1ed8ac6a6146dde76e5055bfc857 = L.circleMarker(
+                [49.134918, 9.203432],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_b73f7380de289dd83417afc43dfc0014 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_30d9ab009c1dc4467eb94aaaea897e78 = $(`<div id="html_30d9ab009c1dc4467eb94aaaea897e78" style="width: 100.0%; height: 100.0%;"><b>SGV Heilbronn-Freiberg · 0 Wechsel</b><br>6 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_b73f7380de289dd83417afc43dfc0014.setContent(html_30d9ab009c1dc4467eb94aaaea897e78);
+
+
+
+        circle_marker_e6dd1ed8ac6a6146dde76e5055bfc857.bindPopup(popup_b73f7380de289dd83417afc43dfc0014)
+        ;
+
+
+
+
+            circle_marker_e6dd1ed8ac6a6146dde76e5055bfc857.bindTooltip(
+                `<div>
+                     SGV Heilbronn-Freiberg · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_e61e46f2722e2c58cda5b0fdb9546850 = L.circleMarker(
+                [53.0913877, 8.0580029],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_8d6f23cb0cc232d8d9a625012f582389 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_e63e7419787413e155ee1c38d61a3721 = $(`<div id="html_e63e7419787413e155ee1c38d61a3721" style="width: 100.0%; height: 100.0%;"><b>SSV Jeddeloh · 0 Wechsel</b><br>5 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_8d6f23cb0cc232d8d9a625012f582389.setContent(html_e63e7419787413e155ee1c38d61a3721);
+
+
+
+        circle_marker_e61e46f2722e2c58cda5b0fdb9546850.bindPopup(popup_8d6f23cb0cc232d8d9a625012f582389)
+        ;
+
+
+
+
+            circle_marker_e61e46f2722e2c58cda5b0fdb9546850.bindTooltip(
+                `<div>
+                     SSV Jeddeloh · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_35d1f2845a078c433dbe4647bbaad865 = L.circleMarker(
+                [50.777782875, 6.908318275],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_7505d8f3b9965f4fc1594f90aaf78d18 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_02bf4c0578a640e29790a3748dfd9ef3 = $(`<div id="html_02bf4c0578a640e29790a3748dfd9ef3" style="width: 100.0%; height: 100.0%;"><b>SSV Merten · 0 Wechsel</b><br>2 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_7505d8f3b9965f4fc1594f90aaf78d18.setContent(html_02bf4c0578a640e29790a3748dfd9ef3);
+
+
+
+        circle_marker_35d1f2845a078c433dbe4647bbaad865.bindPopup(popup_7505d8f3b9965f4fc1594f90aaf78d18)
+        ;
+
+
+
+
+            circle_marker_35d1f2845a078c433dbe4647bbaad865.bindTooltip(
+                `<div>
+                     SSV Merten · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f6ff5b4fddc87fc45808d1d619b69087 = L.circleMarker(
+                [48.404503, 10.009542],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_bc98475ba2a6bf0e1b815ff991a3e8db = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_be271aed403e80ce8d4b714ebd9726a1 = $(`<div id="html_be271aed403e80ce8d4b714ebd9726a1" style="width: 100.0%; height: 100.0%;"><b>SSV Ulm 1846 · 0 Wechsel</b><br>1 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_bc98475ba2a6bf0e1b815ff991a3e8db.setContent(html_be271aed403e80ce8d4b714ebd9726a1);
+
+
+
+        circle_marker_f6ff5b4fddc87fc45808d1d619b69087.bindPopup(popup_bc98475ba2a6bf0e1b815ff991a3e8db)
+        ;
+
+
+
+
+            circle_marker_f6ff5b4fddc87fc45808d1d619b69087.bindTooltip(
+                `<div>
+                     SSV Ulm 1846 · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_c86550b717ceba309a9e90c6179a76a6 = L.circleMarker(
+                [53.038495, 8.643092],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_335e889dbf14803271b48178da28d397 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_07f8dab435e8b130c21de1cc919a0007 = $(`<div id="html_07f8dab435e8b130c21de1cc919a0007" style="width: 100.0%; height: 100.0%;"><b>SV Atlas Delmenhorst · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_335e889dbf14803271b48178da28d397.setContent(html_07f8dab435e8b130c21de1cc919a0007);
+
+
+
+        circle_marker_c86550b717ceba309a9e90c6179a76a6.bindPopup(popup_335e889dbf14803271b48178da28d397)
+        ;
+
+
+
+
+            circle_marker_c86550b717ceba309a9e90c6179a76a6.bindTooltip(
+                `<div>
+                     SV Atlas Delmenhorst · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f888fbc3c0ebfb08dc7c259fc4d73646 = L.circleMarker(
+                [53.7038101, 9.3804659],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_060e08455c52fc28a14d097887aba8f4 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b67a2690c7284ddcc2b72ff5274c387a = $(`<div id="html_b67a2690c7284ddcc2b72ff5274c387a" style="width: 100.0%; height: 100.0%;"><b>SV Drochtersen/Assel · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_060e08455c52fc28a14d097887aba8f4.setContent(html_b67a2690c7284ddcc2b72ff5274c387a);
+
+
+
+        circle_marker_f888fbc3c0ebfb08dc7c259fc4d73646.bindPopup(popup_060e08455c52fc28a14d097887aba8f4)
+        ;
+
+
+
+
+            circle_marker_f888fbc3c0ebfb08dc7c259fc4d73646.bindTooltip(
+                `<div>
+                     SV Drochtersen/Assel · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_70df5895f9097f33d32de24a3673e349 = L.circleMarker(
+                [53.0451417, 8.8986259],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_e9d23a49de53e0196de14df0e99d4e9c = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_724fd2e32c804cb2650e9013418e5151 = $(`<div id="html_724fd2e32c804cb2650e9013418e5151" style="width: 100.0%; height: 100.0%;"><b>SV Hemelingen · 0 Wechsel</b><br>12 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_e9d23a49de53e0196de14df0e99d4e9c.setContent(html_724fd2e32c804cb2650e9013418e5151);
+
+
+
+        circle_marker_70df5895f9097f33d32de24a3673e349.bindPopup(popup_e9d23a49de53e0196de14df0e99d4e9c)
+        ;
+
+
+
+
+            circle_marker_70df5895f9097f33d32de24a3673e349.bindTooltip(
+                `<div>
+                     SV Hemelingen · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_c02725ba9a0282245d685ee81b2bd2fb = L.circleMarker(
+                [49.33208333, 8.64766667],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_841ef3e056a9edb6ccaa7778a066c209 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_455cc1c3f9a9805cd01444a6b16ac750 = $(`<div id="html_455cc1c3f9a9805cd01444a6b16ac750" style="width: 100.0%; height: 100.0%;"><b>SV Sandhausen · 0 Wechsel</b><br>13 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_841ef3e056a9edb6ccaa7778a066c209.setContent(html_455cc1c3f9a9805cd01444a6b16ac750);
+
+
+
+        circle_marker_c02725ba9a0282245d685ee81b2bd2fb.bindPopup(popup_841ef3e056a9edb6ccaa7778a066c209)
+        ;
+
+
+
+
+            circle_marker_c02725ba9a0282245d685ee81b2bd2fb.bindTooltip(
+                `<div>
+                     SV Sandhausen · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_873bb00f977181d26de6ac39bfa282d2 = L.circleMarker(
+                [53.53613, 8.09622],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_69ec40409e3c6e9ae54caf17548992bb = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_ce40317cf45a918f0a3349b257aa8aca = $(`<div id="html_ce40317cf45a918f0a3349b257aa8aca" style="width: 100.0%; height: 100.0%;"><b>SV Wilhelmshaven · 0 Wechsel</b><br>4 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_69ec40409e3c6e9ae54caf17548992bb.setContent(html_ce40317cf45a918f0a3349b257aa8aca);
+
+
+
+        circle_marker_873bb00f977181d26de6ac39bfa282d2.bindPopup(popup_69ec40409e3c6e9ae54caf17548992bb)
+        ;
+
+
+
+
+            circle_marker_873bb00f977181d26de6ac39bfa282d2.bindTooltip(
+                `<div>
+                     SV Wilhelmshaven · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_9887d5ab928a9df57e8291d7aafa470c = L.circleMarker(
+                [51.4785523, 7.0694301],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_9815d8cbeb33a95f1970b62a7da62e89 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_3df503513d069ed5f82263f9e3fe0121 = $(`<div id="html_3df503513d069ed5f82263f9e3fe0121" style="width: 100.0%; height: 100.0%;"><b>SpVg Schonnebeck · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_9815d8cbeb33a95f1970b62a7da62e89.setContent(html_3df503513d069ed5f82263f9e3fe0121);
+
+
+
+        circle_marker_9887d5ab928a9df57e8291d7aafa470c.bindPopup(popup_9815d8cbeb33a95f1970b62a7da62e89)
+        ;
+
+
+
+
+            circle_marker_9887d5ab928a9df57e8291d7aafa470c.bindTooltip(
+                `<div>
+                     SpVg Schonnebeck · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_ff69e45e0c0399010e32ae448cca7d43 = L.circleMarker(
+                [49.945331, 11.587192],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_2c056b7b226e02f329349996d5b4eeb0 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_83a03baf44c4b5d4239a0184a2df481a = $(`<div id="html_83a03baf44c4b5d4239a0184a2df481a" style="width: 100.0%; height: 100.0%;"><b>SpVgg Bayreuth · 0 Wechsel</b><br>11 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_2c056b7b226e02f329349996d5b4eeb0.setContent(html_83a03baf44c4b5d4239a0184a2df481a);
+
+
+
+        circle_marker_ff69e45e0c0399010e32ae448cca7d43.bindPopup(popup_2c056b7b226e02f329349996d5b4eeb0)
+        ;
+
+
+
+
+            circle_marker_ff69e45e0c0399010e32ae448cca7d43.bindTooltip(
+                `<div>
+                     SpVgg Bayreuth · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_e9788985ec58d72fc18723e50742f8ed = L.circleMarker(
+                [50.85222222, 8.02611111],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_c0626ef97029fbffb34a3a44db919a64 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4fc513430555d97b9b62e35090532610 = $(`<div id="html_4fc513430555d97b9b62e35090532610" style="width: 100.0%; height: 100.0%;"><b>Sportfreunde Siegen · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_c0626ef97029fbffb34a3a44db919a64.setContent(html_4fc513430555d97b9b62e35090532610);
+
+
+
+        circle_marker_e9788985ec58d72fc18723e50742f8ed.bindPopup(popup_c0626ef97029fbffb34a3a44db919a64)
+        ;
+
+
+
+
+            circle_marker_e9788985ec58d72fc18723e50742f8ed.bindTooltip(
+                `<div>
+                     Sportfreunde Siegen · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_8f9bb9d1a6f299a749cc0c4dd3fe40dd = L.circleMarker(
+                [48.754001, 9.188316],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_84b2937b16d377b7e9aec9fdb095eae3 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_b88b5715a1458174be783ea9f4fbeb26 = $(`<div id="html_b88b5715a1458174be783ea9f4fbeb26" style="width: 100.0%; height: 100.0%;"><b>Stuttgarter Kickers · 0 Wechsel</b><br>15 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_84b2937b16d377b7e9aec9fdb095eae3.setContent(html_b88b5715a1458174be783ea9f4fbeb26);
+
+
+
+        circle_marker_8f9bb9d1a6f299a749cc0c4dd3fe40dd.bindPopup(popup_84b2937b16d377b7e9aec9fdb095eae3)
+        ;
+
+
+
+
+            circle_marker_8f9bb9d1a6f299a749cc0c4dd3fe40dd.bindTooltip(
+                `<div>
+                     Stuttgarter Kickers · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_f6e4adcc01b30c55962a2ec1fe04169a = L.circleMarker(
+                [48.9415880125, 9.41259205],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_fa38ab08f00d3fdf54e4b26c95e24861 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_810e12c849374bc6cba9fac5bb23291d = $(`<div id="html_810e12c849374bc6cba9fac5bb23291d" style="width: 100.0%; height: 100.0%;"><b>TSG Backnang · 0 Wechsel</b><br>9 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_fa38ab08f00d3fdf54e4b26c95e24861.setContent(html_810e12c849374bc6cba9fac5bb23291d);
+
+
+
+        circle_marker_f6e4adcc01b30c55962a2ec1fe04169a.bindPopup(popup_fa38ab08f00d3fdf54e4b26c95e24861)
+        ;
+
+
+
+
+            circle_marker_f6e4adcc01b30c55962a2ec1fe04169a.bindTooltip(
+                `<div>
+                     TSG Backnang · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_a7b096c090a9a1d2a6267d252667ed19 = L.circleMarker(
+                [48.064116, 12.235594],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_85e773d2f99bee1318bf3516952b709f = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_4b1729414976cc62b11d146c5576553b = $(`<div id="html_4b1729414976cc62b11d146c5576553b" style="width: 100.0%; height: 100.0%;"><b>TSV 1880 Wasserburg · 0 Wechsel</b><br>3 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_85e773d2f99bee1318bf3516952b709f.setContent(html_4b1729414976cc62b11d146c5576553b);
+
+
+
+        circle_marker_a7b096c090a9a1d2a6267d252667ed19.bindPopup(popup_85e773d2f99bee1318bf3516952b709f)
+        ;
+
+
+
+
+            circle_marker_a7b096c090a9a1d2a6267d252667ed19.bindTooltip(
+                `<div>
+                     TSV 1880 Wasserburg · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_c78126b89cf176b1ce81f8b43624081b = L.circleMarker(
+                [49.2607264, 8.4047601],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_2a5e8104362069a0b2576cf5bbd65d69 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_649f84d1b1e9db92dadeeb782ccb9166 = $(`<div id="html_649f84d1b1e9db92dadeeb782ccb9166" style="width: 100.0%; height: 100.0%;"><b>TuS Mechtersheim · 0 Wechsel</b><br>8 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_2a5e8104362069a0b2576cf5bbd65d69.setContent(html_649f84d1b1e9db92dadeeb782ccb9166);
+
+
+
+        circle_marker_c78126b89cf176b1ce81f8b43624081b.bindPopup(popup_2a5e8104362069a0b2576cf5bbd65d69)
+        ;
+
+
+
+
+            circle_marker_c78126b89cf176b1ce81f8b43624081b.bindTooltip(
+                `<div>
+                     TuS Mechtersheim · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_e2f83823d67999556d4d384c44c6c283 = L.circleMarker(
+                [51.162561, 6.951492],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_8df8fe9b7f95ff208e45c309538086ac = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_fde91fd642da6e9099b9aa93f7ddf348 = $(`<div id="html_fde91fd642da6e9099b9aa93f7ddf348" style="width: 100.0%; height: 100.0%;"><b>VfB 03 Hilden · 0 Wechsel</b><br>10 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_8df8fe9b7f95ff208e45c309538086ac.setContent(html_fde91fd642da6e9099b9aa93f7ddf348);
+
+
+
+        circle_marker_e2f83823d67999556d4d384c44c6c283.bindPopup(popup_8df8fe9b7f95ff208e45c309538086ac)
+        ;
+
+
+
+
+            circle_marker_e2f83823d67999556d4d384c44c6c283.bindTooltip(
+                `<div>
+                     VfB 03 Hilden · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_bf8e0995bbd8eb6c44bc94c263364747 = L.circleMarker(
+                [53.88111111, 10.66888889],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_9efc46e552ef23cab6a03dcf3f1d0dcc = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_a4538e561c5525fbc03ea42bd9cd14ad = $(`<div id="html_a4538e561c5525fbc03ea42bd9cd14ad" style="width: 100.0%; height: 100.0%;"><b>VfB Lübeck · 0 Wechsel</b><br>9 vergleichbare Wochenpaare<br>Aktuell Nord</div>`)[0];
+                popup_9efc46e552ef23cab6a03dcf3f1d0dcc.setContent(html_a4538e561c5525fbc03ea42bd9cd14ad);
+
+
+
+        circle_marker_bf8e0995bbd8eb6c44bc94c263364747.bindPopup(popup_9efc46e552ef23cab6a03dcf3f1d0dcc)
+        ;
+
+
+
+
+            circle_marker_bf8e0995bbd8eb6c44bc94c263364747.bindTooltip(
+                `<div>
+                     VfB Lübeck · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_a3ed36f81b68e1ce8fff0f932e6622b1 = L.circleMarker(
+                [51.522, 7.1719],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_a233dbc8f56f97a39afb66049082d564 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_8d9ee4fb84a5b08c172e093affdbea10 = $(`<div id="html_8d9ee4fb84a5b08c172e093affdbea10" style="width: 100.0%; height: 100.0%;"><b>VfL Bochum II · 0 Wechsel</b><br>7 vergleichbare Wochenpaare<br>Aktuell West</div>`)[0];
+                popup_a233dbc8f56f97a39afb66049082d564.setContent(html_8d9ee4fb84a5b08c172e093affdbea10);
+
+
+
+        circle_marker_a3ed36f81b68e1ce8fff0f932e6622b1.bindPopup(popup_a233dbc8f56f97a39afb66049082d564)
+        ;
+
+
+
+
+            circle_marker_a3ed36f81b68e1ce8fff0f932e6622b1.bindTooltip(
+                `<div>
+                     VfL Bochum II · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_2674dba06803e706c02e3071e4317b98 = L.circleMarker(
+                [48.840545, 10.072193],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_e95bdc797543f798073ec696538a98eb = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_595a4541fb1f96c04969c4ff49bed5d3 = $(`<div id="html_595a4541fb1f96c04969c4ff49bed5d3" style="width: 100.0%; height: 100.0%;"><b>VfR Aalen · 0 Wechsel</b><br>13 vergleichbare Wochenpaare<br>Aktuell Süd</div>`)[0];
+                popup_e95bdc797543f798073ec696538a98eb.setContent(html_595a4541fb1f96c04969c4ff49bed5d3);
+
+
+
+        circle_marker_2674dba06803e706c02e3071e4317b98.bindPopup(popup_e95bdc797543f798073ec696538a98eb)
+        ;
+
+
+
+
+            circle_marker_2674dba06803e706c02e3071e4317b98.bindTooltip(
+                `<div>
+                     VfR Aalen · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_8c4a4ce79d36bd9143d955de8661980a = L.circleMarker(
+                [49.76719444, 9.93294444],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#757d89", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_ef2da3363b7cfa02fea601e1a6743011 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_e7eb8f3a02cd0ee08b05aa47a22a7811 = $(`<div id="html_e7eb8f3a02cd0ee08b05aa47a22a7811" style="width: 100.0%; height: 100.0%;"><b>Würzburger Kickers · 0 Wechsel</b><br>0 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_ef2da3363b7cfa02fea601e1a6743011.setContent(html_e7eb8f3a02cd0ee08b05aa47a22a7811);
+
+
+
+        circle_marker_8c4a4ce79d36bd9143d955de8661980a.bindPopup(popup_ef2da3363b7cfa02fea601e1a6743011)
+        ;
+
+
+
+
+            circle_marker_8c4a4ce79d36bd9143d955de8661980a.bindTooltip(
+                `<div>
+                     Würzburger Kickers · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var circle_marker_88322cbfcf2cc3d86be7f64b60ec072f = L.circleMarker(
+                [51.053611, 12.283056],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#146454", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 1}
+            ).addTo(map_28221e8e6e9cbd323c34fe792a55435f);
+
+
+        var popup_8c7f58f422d7a1b336df5ce5fad92945 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_9981b36faadd73f2d6af9534af533bbf = $(`<div id="html_9981b36faadd73f2d6af9534af533bbf" style="width: 100.0%; height: 100.0%;"><b>ZFC Meuselwitz · 0 Wechsel</b><br>12 vergleichbare Wochenpaare<br>Aktuell Ost</div>`)[0];
+                popup_8c7f58f422d7a1b336df5ce5fad92945.setContent(html_9981b36faadd73f2d6af9534af533bbf);
+
+
+
+        circle_marker_88322cbfcf2cc3d86be7f64b60ec072f.bindPopup(popup_8c7f58f422d7a1b336df5ce5fad92945)
+        ;
+
+
+
+
+            circle_marker_88322cbfcf2cc3d86be7f64b60ec072f.bindTooltip(
+                `<div>
+                     ZFC Meuselwitz · 0 Wechsel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+</script>
+</html>

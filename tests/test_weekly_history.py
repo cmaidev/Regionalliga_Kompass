@@ -157,9 +157,14 @@ def test_dashboard_uses_sunday_metrics_and_keeps_run_archive_in_details(tmp_path
     document = html.fromstring(path.read_text(encoding="utf-8"))
     ids = document.xpath('//@id')
     assert len(ids) == len(set(ids))
-    assert document.xpath('//*[@data-view-panel]/@id') == ["overview", "weekly", "travel", "models"]
+    panels = ["overview", "club", "qualification", "weekly", "fahrtdistanz", "travel"]
+    assert document.xpath('//*[@data-view-panel]/@id') == panels
+    assert document.xpath('//nav/a/@data-view-link') == panels
+    assert document.xpath('//nav/a[@href="#fahrtdistanz"]/text()') == ["Fahrtdistanz"]
+    assert len(document.xpath('//*[@id="fahrtdistanz"]//*[@id="objectives" or @id="road-report"]')) == 2
     assert len(document.xpath('//*[@id="travel"]//*[@id="model-score-grid" or @id="overall-table"]')) == 2
-    assert document.xpath('//*[@id="projection-history"]/ancestor::section[@data-view-panel]/@id') == ["models"]
+    assert document.xpath('//*[@id="projection-history"]/ancestor::section[@data-view-panel]/@id') == ["travel"]
+    assert document.xpath('//details[@id="models" and not(@open)]')
     assert document.xpath('//h2[text()="Stabilität der Prognose"]/ancestor::section[@data-view-panel]/@id') == ["weekly"]
     latest = payload["summary"]["latest"]
     stats = document.xpath('//*[@id="weekly-history"]//div[@class="summary-card"]/strong/text()')

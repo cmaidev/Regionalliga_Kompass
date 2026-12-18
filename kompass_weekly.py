@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 from kompass_history import fingerprint, summarize_snapshots
+from kompass_rules import allocation_check, apply_weekly_rules, projected_seconds, reserve_alternative, territories
 from kompass_utils import load_verified_stadiums
 
 
@@ -316,6 +317,15 @@ def weekly_search_profile(runs):
         kompass.MULTI_START_RUNS = previous
 
 
+def weekly_search_inputs(week, grounds, profile):
+    rules = {key: week["transitions"][key] for key in
+             ("reform_rule", "reform_qualification", "extra_startplaces", "forced_regionalliga_relegations")
+             if key in week["transitions"]}
+    points = {team: [grounds[team]["lat"], grounds[team]["lon"]] for team in week["teams"]}
+    key = fingerprint({"profile_version": 3, "search_config": profile, "points": points, "rules": rules})
+    return key, rules
+
+
 def build_weekly_projections(dataset, weeks, openings, work_dir, runs):
     import kompass
 
@@ -328,14 +338,9 @@ def build_weekly_projections(dataset, weeks, openings, work_dir, runs):
     solutions = {}
     with weekly_search_profile(runs) as profile:
         for index, week in enumerate(weeks, 1):
-            rules = {key: week["transitions"][key] for key in
-                     ("reform_rule", "reform_qualification", "extra_startplaces", "forced_regionalliga_relegations")
-                     if key in week["transitions"]}
+            solution_key, rules = weekly_search_inputs(week, grounds, profile)
             week_dir = work_dir / week["as_of"]
             inputs = {table["name"]: table["rows"] for table in week["tables"]}
-            ground_points = {team: [grounds[team]["lat"], grounds[team]["lon"]] for team in week["teams"]}
-            solution_key = fingerprint({"profile_version": 3, "search_config": profile,
-                                        "points": ground_points, "rules": rules})
             saved_path = week_dir / "projection.json"
             saved = json.loads(saved_path.read_text(encoding="utf-8")) if saved_path.exists() else {}
             if saved.get("solution_key") == solution_key:
@@ -372,6 +377,21 @@ def build_weekly_projections(dataset, weeks, openings, work_dir, runs):
                 temporary = saved_path.with_suffix(".tmp")
                 temporary.write_text(json.dumps(solution, ensure_ascii=False) + "\n", encoding="utf-8")
                 temporary.replace(saved_path)
+            audit = {}
+            if kompass.SEASON >= "2026/27":
+                areas = territories(kompass.SEASON, inputs)
+                solution = apply_weekly_rules(solution, week["teams"], areas)
+                seconds = projected_seconds(week["tables"])
+                audit = allocation_check(solution["assignments"], areas, seconds)
+                if audit["review"]:
+                    audit["alternative"] = reserve_alternative(solution["assignments"], areas, seconds)
+                if audit["split"]:
+                    raise ValueError(f"Oberligagebiet in mehr als zwei Staffeln: {audit['split']}")
+                audit["adjusted"] = "distance_search" in solution
+                if audit["adjusted"]:
+                    delta = solution["score_avg_away_km"] - solution["distance_search"]["score_avg_away_km"]
+                    audit["extra_round_trip_km"] = round(2 * delta, 4)
+                rules["territories"] = areas
             solutions[solution_key] = solution
             if (set(solution["assignments"]) != set(week["teams"])
                     or sorted(Counter(solution["assignments"].values()).values()) != [20, 20, 20, 20]):
@@ -379,6 +399,7 @@ def build_weekly_projections(dataset, weeks, openings, work_dir, runs):
             as_of = date.fromisoformat(week["as_of"])
             snapshots.append({
                 **week, "kind": "reconstructed", "id": f"weekly:{week['as_of']}:{solution_key[:12]}",
+                "allocation_check": audit,
                 "captured_at": datetime.combine(as_of, time.max, tzinfo=BERLIN).astimezone(timezone.utc).isoformat(),
                 "calculated_at": solution["calculated_at"], "solution_key": solution_key,
                 "assignments": solution["assignments"], "score_avg_away_km": solution["score_avg_away_km"],
@@ -444,6 +465,34 @@ def export_weekly_metrics(payload, output_dir=Path("outputs")):
                                "source_corrections": payload.get("source_corrections", []),
                                "weeks": rows, "summary": summary},
                               ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    export_objectives(payload["snapshots"], output_dir / "csv")
+
+
+def export_objectives(weeks, folder):
+    summaries, details = [], []
+    for week in weeks:
+        travel = week.get("travel")
+        if not travel:
+            continue
+        ref = week["assignments"]
+        for mode, result in travel["modes"].items():
+            groups = result["assignments"]
+            common = {"as_of": week["as_of"], "objective": mode}
+            summaries.append({**common, "changes_vs_air": sum(ref[t] != groups[t] for t in ref),
+                              "avg_air_km": result["air_km"], "avg_road_km": result["road_km"],
+                              "avg_drive_minutes": result["minutes"], "outbound_over_4h": result["long_trips"],
+                              "routes_retrieved": travel["retrieved"]})
+            for team in sorted(ref):
+                km, seconds = result["club_travel"][team]
+                details.append({**common, "club": team, "group": groups[team], "air_group": ref[team],
+                                "season_road_km": km, "season_drive_seconds": seconds})
+    for suffix, rows in (("", summaries), ("_per_club", details)):
+        if rows:
+            with (folder / f"kompass_weekly_objectives{suffix}.csv").open(
+                    "w", encoding="utf-8-sig", newline="") as file:
+                writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows)
 
 
 def update_weekly_history(through=None, refresh=False, runs=None, prepare_only=False):

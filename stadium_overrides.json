@@ -1396,6 +1396,19 @@
     "notes": "",
     "additional_venue_source_url": "https://de.wikipedia.org/wiki/Fu%C3%9Fball-Regionalliga_Bayern_2026/27"
   },
+  "SpVgg Greuther Fürth": {
+    "lat": 49.486944,
+    "lon": 10.999167,
+    "stadium": "Sportpark Ronhof | Thomas Sommer",
+    "address": "Laubenweg 60, 90765 Fürth",
+    "source_url": "https://de.wikipedia.org/wiki/Sportpark_Ronhof",
+    "venue_source_url": "https://www.sgf1903.de/news/profis/bestbestueckter-kader-der-liga",
+    "coordinate_source": "wikipedia.coordinates",
+    "coordinate_precision": "stadium_or_pitch",
+    "verified_season": "2026/27",
+    "verified_at": "2026-12-18",
+    "notes": "Erste Mannschaft, Heimspiel gegen Wolfsburg im Dezember 2026."
+  },
   "SpVgg Greuther Fürth II": {
     "lat": 49.4937551,
     "lon": 10.9089799,

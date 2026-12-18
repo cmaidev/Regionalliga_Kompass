@@ -78,6 +78,19 @@ def test_map_counts_only_clubs_at_identical_coordinates(tmp_path, league):
     assert f"Club A | Süd<br>Club B | {league}" in page
     assert f"Club A (Süd)<br>Stadion: Stadion A<hr>Club B ({league})" in page
     assert "Club C | Süd" in page
+    assert '<details class="map-legend"' in page
+    assert "map.fitBounds([[48.1, 11.5], [48.1, 11.5001]]" in page
+
+
+def test_comparison_maps_have_mobile_viewport_and_named_frames(tmp_path):
+    from lxml import html
+
+    path = tmp_path / "compare.html"
+    kompass_report.create_compare_html("a.html", "b.html", str(path), "A", "B")
+    page = html.fromstring(path.read_text(encoding="utf-8"))
+    assert page.xpath('//meta[@name="viewport" and contains(@content, "width=device-width")]')
+    assert page.xpath("//iframe/@title") == ["A", "B"]
+    assert "grid-template-columns: 1fr;" in page.findtext(".//style")
 
 
 def test_all_audited_clubs_have_current_season_records():

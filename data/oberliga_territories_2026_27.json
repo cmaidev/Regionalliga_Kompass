@@ -1,0 +1,16 @@
+{
+  "Niedersachsen": ["Hannover 96 II", "VfB Oldenburg", "SV Drochtersen/Assel", "FSV Schöningen", "Kickers Emden", "SSV Jeddeloh", "SV Atlas Delmenhorst", "HSC Hannover", "SV Meppen", "TSV Havelse"],
+  "Schleswig-Holstein": ["SC Weiche Flensburg 08", "1. FC Phönix Lübeck", "VfB Lübeck", "SV Todesfelde"],
+  "Hamburg": ["Hamburger SV II", "Eimsbütteler TV", "FC St. Pauli II", "Eintracht Norderstedt"],
+  "Bremen": ["Bremer SV", "Werder Bremen II"],
+  "Westfalen": ["Borussia Dortmund II", "Sportfreunde Siegen", "FC Gütersloh", "SC Paderborn 07 II", "Westfalia Rhynern", "VfL Bochum II", "FC Schalke 04 II", "SV Rödinghausen", "SG Wattenscheid 09", "SC Wiedenbrück", "Sportfreunde Lotte", "SC Preußen Münster", "SC Verl"],
+  "Niederrhein": ["Rot-Weiß Oberhausen", "Borussia Mönchengladbach II", "VfB 03 Hilden", "1. FC Bocholt", "Rot-Weiss Essen", "MSV Duisburg", "Fortuna Düsseldorf"],
+  "Mittelrhein": ["Bonner SC", "1. FC Köln II", "SV Bergisch Gladbach 09", "Viktoria Köln", "Alemannia Aachen", "SC Fortuna Köln"],
+  "NOFV Nord": ["Greifswalder FC", "BFC Dynamo", "VSG Altglienicke", "BFC Preussen", "SV Babelsberg 03", "FSV 63 Luckenwalde", "Hertha BSC II", "SV Tasmania Berlin", "RSV Eintracht 1949", "F.C. Hansa Rostock"],
+  "NOFV Süd": ["FC Rot-Weiß Erfurt", "Chemnitzer FC", "Hallescher FC", "FC Erzgebirge Aue", "1. FC Lokomotive Leipzig", "FC Carl Zeiss Jena", "1. FC Magdeburg II", "FSV Zwickau", "BSG Chemie Leipzig"],
+  "Baden-Württemberg": ["VfR Mannheim", "Stuttgarter Kickers", "SGV Heilbronn-Freiberg", "VfR Aalen", "SC Freiburg II", "SV Sandhausen", "FC-Astoria Walldorf", "SSV Ulm 1846", "TSG 1899 Hoffenheim II", "SV Waldhof Mannheim", "VfB Stuttgart II", "SG Sonnenhof Großaspach"],
+  "Hessen": ["Kickers Offenbach", "TSV Steinbach Haiger", "FSV Frankfurt", "Eintracht Frankfurt II", "KSV Hessen Kassel", "SG Barockstadt Fulda-Lehnerz", "SV Wehen Wiesbaden"],
+  "Rheinland-Pfalz/Saar": ["FC 08 Homburg", "SV Eintracht Trier", "1. FC Kaiserslautern II", "1. FSV Mainz 05 II", "1. FC Saarbrücken"],
+  "Bayernliga Nord": ["1. FC Nürnberg II", "SpVgg Bayreuth", "VfB Eichstätt", "1. FC Schweinfurt 05", "SC Eltersdorf", "DJK Vilzing", "SpVgg Ansbach 09", "TSV Aubstadt", "SpVgg Greuther Fürth II", "SSV Jahn Regensburg", "Würzburger Kickers"],
+  "Bayernliga Süd": ["FC Memmingen", "TSV 1860 München", "TSV Buchbach", "FV Illertissen", "SpVgg Unterhaching", "FC Bayern München II", "FC Augsburg II", "TSV Schwaben Augsburg", "Wacker Burghausen", "TSV Landsberg", "FC Ingolstadt 04"]
+}

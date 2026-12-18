@@ -19,6 +19,7 @@ from kompass_classic_regionalliga import MODEL_ID as CLASSIC_MODEL_ID
 from kompass_history import build_history_report, export_history_report
 from kompass_third_tier import BFV_PROPOSAL_URL, MODEL_ID as THIRD_TIER_MODEL_ID, compare_travel
 from kompass_weekly import export_weekly_metrics, load_weekly_projections
+from kompass_rules import dashboard_data
 
 try:
     import folium
@@ -83,7 +84,7 @@ DISPLAY_MATRIX_RANKS = [1]
 TEAMS_PER_LEAGUE = 20
 MAP_MODELS = [
     {"id": "kompass", "title": "Kompassmodell", "structure": "4 Regionalligen · 4 × 20",
-     "description": "Vier Regionalligen auf der vierten Ebene. Die Karten vergleichen unterschiedliche Einteilungen des 80er-Pools."},
+     "description": "Vier Staffeln mit je 20 Vereinen. Alle vier Meister steigen direkt auf."},
     {"id": "fourth_tier", "title": "Neue 4. Liga", "structure": "2 × 18 + fünf Regionalligen",
      "description": "Zwei Staffeln auf der vierten Ebene. Darunter liegen fünf Regionalligen auf der fünften Ebene; beide 2×18-Varianten teilen diesen Unterbau."},
     {"id": "third_tier", "title": "3. Liga", "switch_title": "22/5", "structure": "3. Liga · 20 oder 22 Teams",
@@ -156,7 +157,7 @@ def load_transitions(path: str, model_name: Optional[str] = None) -> Dict:
     if isinstance(raw.get("origins"), dict):
         out["origins"] = {normalize_text(team): normalize_text(origin) for team, origin in raw["origins"].items()}
     for key in ("source_season", "target_season", "is_projection", "source_priority", "forced_regionalliga_relegations",
-                "leagues", "playoff_winner_assumption", "generated_at", "reform_qualification", "weekly_snapshot"):
+                "leagues", "playoff_winner_assumption", "generated_at", "reform_qualification", "weekly_snapshot", "allocation_check"):
         if key in raw:
             out[key] = raw[key]
     for k in (
@@ -234,22 +235,10 @@ def build_legend_html(
       <span style="color:#111;">◯</span> Unterschied STD/MATRIX
     """
     return f"""
-    <div style="
-      position: fixed;
-      bottom: 20px; left: 20px; z-index: 9999;
-      max-width: 260px;
-      background: rgba(255,255,255,0.96);
-      border: 1px solid #d9e1eb;
-      border-radius: 8px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
-      padding: 10px 12px;
-      font-size: 13px;
-      line-height: 1.35;">
       <b>Farben: {legend_title}</b><br>
       {league_markup}
       <hr style="border:0;border-top:1px solid #d9e1eb;margin:8px 0;">
       {marker_markup}
-    </div>
     """
 
 
@@ -639,14 +628,58 @@ def add_basemap(map_view):
     ).add_to(map_view)
 
 
-def add_map_heading(map_view, title: str, note: str = "") -> None:
-    map_view.get_root().header.add_child(folium.Element(f'<title>{escape(title)}</title>'))
-    map_view.get_root().html.add_child(folium.Element(
-        '<div class="kompass-map-heading" style="position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1000;'
-        'max-width:60%;padding:8px 12px;background:white;border:1px solid #ccc;border-radius:6px;'
-        f'font:13px/1.4 sans-serif;text-align:center;"><strong>{escape(title)}</strong>'
-        + (f'<br>{escape(note)}' if note else "") + '</div>'
-    ))
+def add_map_layout(map_view, title: str, legend: str, note: str = "") -> None:
+    root = map_view.get_root()
+    root.header.add_child(folium.Element(f'<title>{escape(title)}</title>'))
+    root.html.add_child(folium.Element("""
+    <style>
+      .kompass-map-heading, .map-legend {
+        position: fixed; z-index: 1001; background: #fffffff5; color: #182e30;
+        border: 1px solid #d9e1eb; border-radius: 8px; font: 13px/1.4 sans-serif;
+        box-shadow: 0 2px 10px #0f172a14;
+      }
+      .kompass-map-heading {
+        top: 12px; left: 50%; transform: translateX(-50%); width: max-content;
+        max-width: 60%; padding: 8px 12px; text-align: center; pointer-events: none;
+      }
+      .map-legend { bottom: 24px; left: 16px; max-width: min(270px, 92vw); }
+      .map-legend summary { display: list-item; padding: 8px 12px; color: #146454; font-weight: bold; cursor: pointer; }
+      .map-legend div { padding: 0 12px 10px; max-height: 60vh; overflow-y: auto; }
+      @media (max-width: 760px), (max-height: 420px) {
+        .kompass-map-heading { top: 8px; max-width: calc(100% - 116px); padding: 5px 7px; font: 12px/1.25 sans-serif; }
+        .map-legend { left: 8px; bottom: 26px; }
+        .map-legend summary { padding: 12px 14px; }
+        .leaflet-popup-content { max-width: calc(100vw - 70px); max-height: 46vh; overflow: auto; }
+        .leaflet-control-attribution { font-size: 10px; }
+      }
+    </style>
+    """ + f"""
+    <div class="kompass-map-heading"><strong>{escape(title)}</strong>{'<br>' + escape(note) if note else ''}</div>
+    <details class="map-legend" aria-label="Kartenlegende">
+      <summary>Legende</summary><div>{legend}</div>
+    </details>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {{
+        const map = {map_view.get_name()};
+        const heading = document.querySelector(".kompass-map-heading");
+        const legend = document.querySelector(".map-legend");
+        const compact = matchMedia("(max-width: 760px), (max-height: 420px)");
+        const setLegend = () => {{ legend.open = !compact.matches; }};
+        setLegend();
+        compact.addEventListener("change", setLegend);
+        const fit = () => {{
+          if (!map.getContainer().clientWidth || !map.getContainer().clientHeight) return;
+          map.fitBounds({json.dumps(map_view.get_bounds())}, {{
+            paddingTopLeft: [22, heading.getBoundingClientRect().bottom + 18],
+            paddingBottomRight: [22, compact.matches ? 86 : 32],
+            maxZoom: 12, animate: false
+          }});
+        }};
+        map.on("resize", fit);
+        fit();
+      }});
+    </script>
+    """))
 
 
 def shared_stadium_marker(point: Tuple[float, float], clubs: List[Tuple[str, str, str]]) -> folium.Marker:
@@ -685,10 +718,9 @@ def build_map(
     )
     center_lat = float(df["lat"].mean())
     center_lon = float(df["lon"].mean())
-    m = folium.Map(location=[center_lat, center_lon], zoom_start=6, tiles=None)
+    m = folium.Map(location=[center_lat, center_lon], zoom_start=6, zoom_snap=0.25, tiles=None)
     context = map_context(variant)
     map_title = f'{context["model_title"]} · {context["map_label"]} · {context["level"]}'
-    add_map_heading(m, map_title, as_of_note)
     add_basemap(m)
     league_layers = {league: folium.FeatureGroup(name=f"Regionalliga {league}").add_to(m)
                      for league in sorted(df["Liga"].unique())} if variant == "future_regionalliga" else {}
@@ -841,7 +873,7 @@ def build_map(
         folium.LayerControl(collapsed=JsCode("window.innerWidth < 600")).add_to(m)
     legend_html = build_legend_html(legend_items, league_colors, info_label,
                                     oberliga_only=variant == "future_regionalliga")
-    m.get_root().html.add_child(folium.Element(legend_html))
+    add_map_layout(m, map_title, legend_html, as_of_note)
     ensure_parent_dir(out_html)
     m.save(out_html)
     map_path = Path(out_html)
@@ -1311,6 +1343,7 @@ def build_model_cards(variants: List[Dict[str, Any]]) -> List[Dict[str, str]]:
 def build_chart_groups(rank1_df: pd.DataFrame, variants: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     chart_variant_ids = [
         "rank1",
+        "current_regionalliga",
         "wish_best",
     ]
     chart_variants = [
@@ -1508,6 +1541,38 @@ def render_recalculation_history(report: Dict[str, Any]) -> str:
     return title + intro + summary + latest_text + notes + details + "</section>"
 
 
+def build_stability_map(history, grounds, path):
+    snapshots = history["snapshots"]
+    current = snapshots[-1]["assignments"]
+    map_view = folium.Map(location=[51, 10], zoom_start=6, zoom_snap=0.25, tiles=None)
+    add_basemap(map_view)
+    markers = {}
+    legend = [("#146454", "Kein Wechsel"), ("#c4780c", "1–2 Wechsel"), ("#b62d48", "Ab 3 Wechseln"),
+              ("#757d89", "Kein Wochenpaar")]
+    for item in history["summary"]["teams"]:
+        team = item["team"]
+        if team not in current:
+            continue
+        count = item["switch_count"]
+        comparable = sum(team in a["assignments"] and team in b["assignments"] for a, b in zip(snapshots, snapshots[1:]))
+        color = legend[3 if not comparable else 0 if count == 0 else 1 if count <= 2 else 2][0]
+        label = f'{escape(team)} · {count} Wechsel'
+        text = f'<b>{label}</b><br>{comparable} vergleichbare Wochenpaare<br>Aktuell {escape(current[team])}'
+        point = (grounds[team]["lat"], grounds[team]["lon"])
+        markers.setdefault(point, []).append((color, label, text))
+    for point, clubs in markers.items():
+        if len(clubs) > 1:
+            shared_stadium_marker(point, clubs).add_to(map_view)
+        else:
+            color, label, text = clubs[0]
+            folium.CircleMarker(location=point, radius=7, color="white", weight=1,
+                                fill=True, fill_color=color, fill_opacity=0.95, tooltip=label, popup=text).add_to(map_view)
+    add_map_layout(map_view, "Staffelwechsel · aktueller 80er-Pool",
+                   "<br>".join(f'<span style="color:{color}">●</span> {label}' for color, label in legend))
+    map_view.save(str(path))
+    path.write_text("\n".join(line.rstrip() for line in path.read_text(encoding="utf-8").splitlines()) + "\n", encoding="utf-8")
+
+
 def render_weekly_history(payload: Dict[str, Any]) -> str:
     if not payload:
         return ('<section class="card" id="weekly-history"><h2>Stabilität der Prognose</h2>'
@@ -1516,6 +1581,13 @@ def render_weekly_history(payload: Dict[str, Any]) -> str:
     snapshots, summary = payload["snapshots"], payload["summary"]
     dates = [snapshot["as_of"] for snapshot in snapshots]
     qualification = snapshots[-1].get("transitions", {}).get("reform_qualification", {})
+    stability = (
+        '<details class="details-section"><summary>Staffelwechsel auf der Karte</summary><div class="details-body">'
+        '<p>Die Farben zeigen, wie oft die heutigen 80 Vereine zwischen aufeinanderfolgenden Wochen ihre Staffel '
+        'gewechselt haben. Ein- und Austritte zählen separat. Die Häufigkeiten sind keine Prognosewahrscheinlichkeiten.</p>'
+        '<iframe class="map-frame" loading="lazy" src="kompass_stability.html" title="Karte der Staffelwechsel"></iframe>'
+        '</div></details>' if payload.get("stability_map") else ""
+    )
     quota_note = (
         f'<p class="caption">DFB-Startkontingente, Modellannahme: Der gemeinsame Oberliga-Platz '
         f'Bayern/Nordost geht in jedem Wochenstand an {escape(qualification["shared_oberliga_slot"])}.</p>'
@@ -1567,7 +1639,7 @@ def render_weekly_history(payload: Dict[str, Any]) -> str:
         f'<span class="status-pill">Bis Sonntag, {format_week_date(dates[-1])}</span></div>'
         '<p class="section-intro">Verglichen werden rekonstruierte Tabellenstände abgeschlossener Sonntage, jeweils 23:59 Uhr in Berlin. '
         'Fehlende Wochen werden beim nächsten Lauf nachgeholt – auch wenn du erst unter der Woche startest.</p>'
-        + quota_note + metrics + corrections + '<div class="card"><div class="section-heading"><div><h3>Staffelwechsel im Verlauf</h3>'
+        + quota_note + metrics + stability + corrections + '<div class="card"><div class="section-heading"><div><h3>Staffelwechsel im Verlauf</h3>'
         '<p>Ein Klick auf eine Woche öffnet ihren Stand.</p></div>'
         f'<span class="status-pill">{summary["switch_total"]} Wechsel insgesamt</span></div>'
         '<div class="weekly-chart" aria-label="Staffelwechsel pro Woche">' + "".join(chart) + '</div>'
@@ -1575,7 +1647,7 @@ def render_weekly_history(payload: Dict[str, Any]) -> str:
         '<details><summary>Alle Wochen als Tabelle</summary><div class="history-scroll"><table class="league-table history-table"><thead><tr><th>Sonntag</th>'
         '<th>Staffelwechsel</th><th>Neu im Pool</th><th>Aus dem Pool</th><th>Ø Auswärtsfahrt (Hin und Rück)</th></tr></thead>'
         '<tbody>' + "".join(rows) + '</tbody></table></div></details></div>'
-        '<section class="card" id="weekly-explorer"><div class="weekly-controls">'
+        '<section class="card" id="weekly-explorer"><div class="weekly-controls" id="week-picker">'
         '<button type="button" class="step-button" id="weekly-prev" aria-label="Vorheriger Sonntag">Zurück</button>'
         '<label>Wochenstand <select id="weekly-date">' + options + '</select></label>'
         '<button type="button" class="step-button" id="weekly-next" aria-label="Nächster Sonntag">Weiter</button></div>'
@@ -1585,7 +1657,8 @@ def render_weekly_history(payload: Dict[str, Any]) -> str:
         '<button type="button" data-week-panel="assignment">80-Team-Zuordnung</button></div>'
         '<div data-week-content="map"><p aria-live="polite"><strong>Ø Auswärtsfahrt (Hin und Rück): '
         '<span id="weekly-avg-distance"></span></strong><span id="weekly-distance-change"></span></p>'
-        '<p><a id="weekly-map-link" href="#" target="_blank" rel="noopener">Wochenkarte öffnen</a></p>'
+        '<p class="map-links"><a id="weekly-map-link" href="#" target="_blank" rel="noopener">Wochenkarte öffnen</a>'
+        '<a href="#fahrtdistanz">Fahrtdistanz vergleichen</a></p>'
         '<iframe id="weekly-map" class="map-frame" src="" loading="lazy" title="Rekonstruierte Wochenkarte"></iframe></div>'
         '<div data-week-content="source" hidden><div class="weekly-controls"><label>Quellliga <select id="weekly-league">' + leagues + '</select></label>'
         '<a id="weekly-source-link" href="#" target="_blank" rel="noopener">FuPa-Ergebnisquelle</a></div>'
@@ -1623,7 +1696,7 @@ def render_kompass_qualification(qualification: Dict[str, Any], source_season: s
     )
     return (
         f'<p>Die DFB-Startkontingente für {escape(qualification["launch_season"])} werden hier auf die Quellsaison '
-        f'{escape(source_season)} angewandt. Die offizielle Qualifikationssaison wäre '
+        f'{escape(source_season)} angewandt. Die offizielle Qualifikationssaison ist '
         f'{escape(qualification["qualification_season"])}. Vier Drittliga-Absteiger kommen zu den 76 Regionalplätzen hinzu.</p>'
         '<p>Für den Start wird die vorgeschlagene spätere Oberliga-Verteilung angenommen. Der gemeinsame Platz '
         f'Bayern/Nordost geht durchgehend an {escape(qualification["shared_oberliga_slot"])}. Die Aufstiegsrunden werden '
@@ -1659,9 +1732,7 @@ def render_regionalliga_transition(transition: Dict[str, Any]) -> str:
         '<section class="card" id="fourth-tier-regionalligen"><h2>Die fünf Regionalligen nach Einführung der neuen 4. Liga</h2>'
         '<p>Die Regionalligen bilden künftig die fünfte Ebene. Oberliga-Vereine kommen in diese Regionalligen, '
         'nicht direkt in die neue 4. Liga. Beide 2×18-Varianten haben dieselben Regionalliga-Kader.</p>'
-        '<p><button type="button" class="button-link" data-variant="future_regionalliga">'
-        'Regionalligen auf der Karte ansehen</button> '
-        '<a href="kompass_future_regionalliga_map.html" target="_blank" rel="noopener">Karte separat öffnen</a></p>'
+        '<p><a class="button-link" href="kompass_future_regionalliga_map.html" target="_blank" rel="noopener">Karte separat öffnen</a></p>'
         '<p>Die Zuordnung folgt den bestehenden Oberliga-Einzugsgebieten. Jeder Oberliga-Verein hat damit '
         'eine feste Ziel-Regionalliga; geografische Optimierung oder die Staffel der neuen 4. Liga ändern sie nicht. '
         'Die Kader hängen weiterhin davon ab, welche Vereine sich für die oberen Ebenen qualifizieren.</p>'
@@ -1876,20 +1947,14 @@ def build_third_tier_map(teams, grounds, variant, out_path: Path) -> None:
     size = variant["teams"]
     title = f'3. Liga · {variant["title"]} · 3. Ebene'
     center = [sum(point[axis] for point in stadiums) / len(stadiums) for axis in (0, 1)]
-    map_view = folium.Map(location=center, tiles=None)
+    map_view = folium.Map(location=center, zoom_start=6, zoom_snap=0.25, tiles=None)
     add_basemap(map_view)
-    map_view.fit_bounds(list(stadiums), padding=(36, 36))
-    add_map_heading(map_view, title)
 
     shared_color = "#2459a6"
     added_color = "#b54812"
     additional_legend = (f'<br><span aria-hidden="true" style="color:{added_color}">●</span> Nur bei 22 Teams'
                          if size == 22 else "")
-    map_view.get_root().html.add_child(folium.Element(
-        '<div aria-label="Kartenlegende" style="position:fixed;bottom:24px;left:8px;z-index:1000;'
-        'background:white;border:1px solid #ccc;border-radius:6px;padding:8px 10px;font:13px/1.5 sans-serif;">'
-        f'<span aria-hidden="true" style="color:{shared_color}">●</span> In beiden Kadern{additional_legend}</div>'
-    ))
+    legend = f'<span aria-hidden="true" style="color:{shared_color}">●</span> In beiden Kadern{additional_legend}'
 
     for point, clubs in stadiums.items():
         club_details = []
@@ -1918,8 +1983,11 @@ def build_third_tier_map(teams, grounds, variant, out_path: Path) -> None:
                 popup=folium.Popup(detail, max_width=300),
                 tooltip=label,
             ).add_to(map_view)
+    add_map_layout(map_view, title, legend)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     map_view.save(str(out_path))
+    out_path.write_text("\n".join(line.rstrip() for line in out_path.read_text(encoding="utf-8").splitlines()) + "\n",
+                        encoding="utf-8")
 
 
 def build_third_tier_report(source_season: str) -> Dict[str, Any]:
@@ -1987,7 +2055,7 @@ def render_third_tier_rules(comparison: Dict[str, Any]) -> str:
         f'Der <a href="{BFV_PROPOSAL_URL}">BFV-Antrag</a> sieht zum Sommer 2028 drei Absteiger und fünf direkte '
         f'Aufsteiger vor. In dieser Simulation kommen so <strong>{kept}</strong> (Platz 17) und '
         f'<strong>{promoted}</strong> (fünfter Regionalliga-Aufsteiger) hinzu. Danach sind fünf Absteiger pro Saison vorgesehen.</p>'
-        f'<p><a href="{escape(comparison["map_href"])}" target="_blank" rel="noopener">Karten nebeneinander öffnen</a></p>'
+        f'<p><a href="{escape(comparison["map_href"])}" target="_blank" rel="noopener">Kartenvergleich öffnen</a></p>'
         '</section>'
     )
 
@@ -2102,13 +2170,21 @@ def render_overview(page_data: Dict[str, Any]) -> str:
 def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
     client_data = {key: value for key, value in page_data.items()
                    if key not in {"third_tier", "regionalliga_travel", "classic_regionalliga"}}
+    variants = page_data.get("variants", [])
+    archived = [v for v in variants if v.get("model_id") in {"third_tier", "fourth_tier"}]
+    primary = [v for v in variants if v["id"] in {"rank1", "current_regionalliga"}]
+    benchmarks = [v for v in variants if v not in primary + archived]
+    client_data["variants"] = primary
+    client_data.pop("fourth_tier", None)
     payload = json.dumps(client_data, ensure_ascii=False).replace("<", "\\u003c")
     html = """<!doctype html>
 <html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Regionalliga-Kompass · Modelle und Karten</title>
+  <title>Regionalliga-Kompass · Projektion und Qualifikation</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
   <script>
     (() => {
       const goatCounterSite = "https://cmaidev.goatcounter.com";
@@ -2466,6 +2542,7 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
       width: 34px;
     }
     .history-scroll { overflow-x: auto; margin: 10px 0 16px; }
+    .stats-grid .history-scroll { margin: 0; }
     .history-table td:first-child,
     .history-table th:first-child { width: auto; min-width: 170px; }
     #projection-history details { margin-top: 12px; }
@@ -2550,35 +2627,159 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
     .note { background: transparent; border: 0; padding: 12px 0 0; font-size: 0.76rem; }
     @media (max-width: 980px) { .summary-grid, .model-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 720px) {
-      main { padding: 18px 14px; }
-      .card { padding: 18px; }
+      main { padding: 16px 12px; overflow-wrap: anywhere; }
+      .card, .details-body, .details-section > summary { padding: 14px; }
+      .card, .club-result, .meta > div { min-width: 0; }
+      .meta { grid-template-columns: 1fr; }
       .page-header { flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
       .page-header .eyebrow { display: none; }
       .page-header #subtitle { margin-top: 6px; font-size: 0.88rem; line-height: 1.35; }
       .season-badge { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; padding: 0 0 0 8px; line-height: 1.25; }
-      .page-nav { width: 100%; justify-content: stretch; top: 4px; margin-bottom: 14px; }
-      .page-nav a { flex: 1; min-width: 0; white-space: normal; text-align: center; padding: 9px 8px; font-size: 0.8rem; }
-      .summary-card { padding: 16px; }
+      .page-nav { width: 100%; justify-content: stretch; top: 4px; margin-bottom: 14px; background: white; }
+      .page-nav a { display: grid; place-items: center; flex: 1; white-space: normal; text-align: center; padding: 6px 4px; font-size: 0.82rem; }
+      .page-nav a, button, .button-link, .weekly-controls select { min-height: 44px; }
+      .button-link, .status-pill { white-space: normal; }
+      .summary-grid { gap: 8px; }
+      .summary-card { padding: 12px; }
       .weekly-callout { align-items: flex-start; flex-direction: column; }
       .section-heading { flex-wrap: wrap; }
       .weekly-changes { grid-template-columns: 1fr; }
-      .weekly-controls select { font-size: 0.9rem; }
+      .weekly-controls { gap: 8px; }
+      .weekly-controls label { max-width: 100%; }
+      .weekly-controls select { font-size: 1rem; padding: 8px; }
+      .step-button { padding: 8px; }
       .week-bar { flex-basis: 54px; padding: 6px; }
-      .map-frame { height: 58vh; min-height: 380px; }
+      .map-frame { display: block; height: 58vh; height: 58svh; min-height: 350px; }
       .model-switch { gap: 6px; margin-bottom: 8px; }
       .model-switch button { padding: 7px 8px; font-size: 0.86rem; }
       .model-switch small { display: none; }
       .variant-panel { padding: 6px 8px; }
-      .variant-panel .switch { flex-wrap: nowrap; overflow-x: auto; }
-      .variant-panel .switch button { flex-shrink: 0; white-space: nowrap; }
+      .switch button { flex: 1 1 110px; padding: 6px 8px; border-radius: 12px; font-size: 0.85rem; }
       .variant-level { display: block; }
       .variant-level > strong { display: block; margin-bottom: 7px; }
-      .switch button { text-align: left; }
+      .history-scroll { overscroll-behavior-x: contain; }
+      .history-scroll:has(.history-table) { max-height: 65vh; max-height: 65svh; }
+      .history-table thead { --row-color: #f4f7f5; }
+      .history-table thead th { position: sticky; top: 0; z-index: 1; background: var(--row-color); }
+      .history-table tbody tr:nth-child(even) { --row-color: #f8faf9; background: var(--row-color); }
+      .league-table { font-size: 0.86rem; overflow-wrap: normal; font-variant-numeric: tabular-nums; }
+      .league-table th, .league-table td { padding: 8px; }
+      .history-table :is(td, th):first-child, #weekly-source-table td:nth-child(2) { min-width: min(36vw, 150px); }
+      .history-table:not(#weekly-source-table) tr > :first-child:not([colspan]),
+      #weekly-source-table tr > :nth-child(2) {
+        position: sticky; left: 0; background: var(--row-color, white); box-shadow: 1px 0 var(--border);
+        max-width: 40vw; overflow-wrap: anywhere;
+      }
+      .history-table thead tr > :first-child, #weekly-source-table thead tr > :nth-child(2) { z-index: 2; }
+      .history-table tbody tr.weekly-picked { --row-color: #edf5f1; background: var(--row-color); }
+      #overall-table tr > :first-child, #overview-travel tr > :first-child { width: auto; }
+      .stats-grid .card { padding: 10px; }
+      .stats-grid .league-table td:nth-child(2) { min-width: 90px; }
     }
-    @media (max-width: 440px) {
-      .page-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .page-nav a { padding-block: 6px; }
-      .jump-target { scroll-margin-top: 105px; }
+    @media (max-width: 840px) {
+      .page-nav { width: 100%; }
+      .page-nav a { padding-inline: 5px; flex: 1; text-align: center; }
+    }
+    @media (max-width: 680px) {
+      .page-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .page-nav a { font-size: clamp(0.73rem, 3.2vw, 0.85rem); padding-inline: 0; }
+      html { scroll-padding-top: 120px; }
+    }
+    @media (max-width: 600px) {
+      .jump-target { scroll-margin-top: 0; }
+      .weekly-controls label:has(#weekly-date) { order: -1; flex-basis: 100%; }
+      .step-button, #weekly-date { flex: 1; width: 100%; }
+      #regionalliga-travel .summary-grid, #third-tier .summary-grid { grid-template-columns: 1fr; }
+    }
+    .dashboard-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 12px 0 16px; }
+    .dashboard-controls label { flex: 1 1 180px; min-width: 0; font-size: .86rem; font-weight: 600; }
+    .dashboard-controls select, .primary-action { display: block; width: 100%; min-height: 44px; margin-top: 5px;
+      border: 1px solid var(--border); padding: 9px; border-radius: 9px; font: 1rem "Segoe UI", sans-serif;
+      background: white; color: var(--text); }
+    .primary-action { width: auto; background: var(--accent); color: white; cursor: pointer; padding: 10px 18px; }
+    .timeline { display: flex; gap: 3px; margin: 10px 0; }
+    .timeline span { flex: 1; height: 18px; border-radius: 3px; background: #dce5e1; }
+    .timeline [data-group="Nord"] { background: #2563eb; }
+    .timeline [data-group="Ost"] { background: #16a34a; }
+    .timeline [data-group="Süd"] { background: #e48b0a; }
+    .timeline [data-group="West"] { background: #dc2626; }
+    .outcome { display: inline-block; padding: 3px 8px; border-radius: 6px; background: #edf2f0; font-weight: 600; }
+    .outcome.in { background: #d8f0e5; color: #14503d; }
+    .outcome.up { background: #deebff; color: #184588; }
+    .outcome.out { background: #fbe5e1; color: #873527; }
+    .qual-table tr > :nth-child(2) { min-width: 84px; }
+    .qual-table tr > :last-child { min-width: 120px; }
+    .club-result { min-width: 0; }
+    .club-result .league-table th:first-child { width: auto; }
+    .club-result h4 { margin: 18px 0 6px; }
+    .club-result details { margin: 14px 0; }
+    .club-result .caption { margin-top: 6px; }
+    #sim-output { margin-top: 12px; }
+    #sim-output:empty { display: none; }
+    #simulator h4 { margin: 18px 0 6px; }
+    #simulator button { min-height: 44px; }
+    #simulator .primary-action:disabled { opacity: .5; cursor: default; }
+    #pair-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+    .sim-filter, #pair-examples label { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: .92rem; }
+    .sim-filter { min-height: 44px; }
+    #pair-examples label { padding: 12px; border: 1px solid var(--border); border-radius: 10px; }
+    #derby-picker input { width: 18px; height: 18px; flex: none; margin: 0; accent-color: var(--accent); }
+    #pair-examples label:has(:checked) { border-color: var(--accent); background: #e7f5ee; }
+    #pair-examples small { display: block; color: var(--muted); font-size: .85rem; margin-top: 5px; }
+    #pair-selection { font-size: .92rem; }
+    #pair-selection div, .sim-map-tools, .sim-map-tools > div, .sim-key {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    #pair-selection div, .sim-map-tools { justify-content: space-between; }
+    #pair-selection div { border-bottom: 1px solid var(--border); }
+    #pair-selection span { flex: 1 1 170px; }
+    #pair-selection button, .sim-map-tools button { background: white; border: 0; color: var(--accent);
+      cursor: pointer; font: inherit; font-weight: 600; }
+    .sim-map-tools { margin: 12px 0; }
+    .sim-map-tools button { padding: 6px 12px; border: 1px solid var(--border); font-size: .9rem; border-radius: 9px; }
+    .sim-map-tools button[aria-pressed=true] { color: white; background: var(--accent); }
+    .scenario-map { height: clamp(320px, 52vh, 550px); width: 100%; isolation: isolate; border-radius: 12px; }
+    .sim-pin span { display: grid; place-items: center; box-sizing: border-box; width: 100%; height: 100%;
+      border-radius: 50%; border-style: solid; box-shadow: 0 0 0 2px white, 0 1px 5px #0007;
+      font: bold 12px/1 "Segoe UI", sans-serif; color: #141f22; text-shadow: 0 0 3px white; }
+    .sim-pin b { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none;
+      background: #fffffff2; padding: 3px 6px; border-radius: 4px; white-space: nowrap; color: #182e31;
+      box-shadow: 0 1px 4px #0003; font: 600 12px/1.3 "Segoe UI", sans-serif; }
+    .sim-pin b[data-side="right"] { left: calc(100% + 5px); }
+    .sim-pin b[data-side="left"] { right: calc(100% + 5px); }
+    .sim-key { gap: 6px 14px; margin: 12px 0 0; font-size: .88rem; }
+    .sim-key i { display: inline-block; height: 11px; width: 11px; margin-right: 5px; border-radius: 50%; }
+    .rank-links { display: flex; gap: 6px 20px; flex-wrap: wrap; font-size: .9rem; }
+    .rank-pickers label { flex-basis: 110px; }
+    .rank-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 20px; }
+    .rank-move { border-top: 1px solid var(--border); padding: 8px 0; font-size: .93rem; }
+    .rank-grid .sim-map-tools { margin-top: 0; }
+    .rank-grid button { min-height: 44px; }
+    .rank-grid .scenario-map { height: clamp(320px, 42vh, 455px); }
+    #objectives .objective-table td, #objectives .objective-table th { font-variant-numeric: tabular-nums; }
+    #objectives .objective-table tr > :not(:first-child) { text-align: right; white-space: nowrap; }
+    #objectives .objective-table tr > :first-child { width: auto; min-width: 90px; }
+    #objectives .objective-table .optimal { background: #e4f4ec; color: #15583f; font-weight: 600; }
+    .objective-moves { max-height: clamp(210px, 36vh, 360px); overflow-y: auto; padding-right: 8px; margin-bottom: 12px; }
+    @media (max-width: 460px) {
+      #objectives .objective-table :is(td,th) { padding: 8px 3px; font-size: .79rem; }
+      #objectives .objective-table tr > :first-child { min-width: 68px; }
+    }
+    #top10 details { padding: 14px 0; border-top: 1px solid var(--border); }
+    #top10 summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+    #top10 .history-scroll { max-height: 500px; }
+    .rank-table th { position: sticky; top: 0; z-index: 1; background: #f4f7f5; }
+    .rank-table :is(td,th):not(:first-child) { text-align: center; white-space: nowrap; padding: 7px; }
+    .rank-table tr > :first-child { position: sticky; left: 0; background: var(--row-color, white); }
+    .rank-table thead tr > :first-child { z-index: 2; background: #f4f7f5; }
+    #rank-trips .rank-table tr > :first-child { min-width: 52px; }
+    .rank-cell { display: block; padding: 3px 6px; border-radius: 6px; font-size: .85rem; }
+    .rank-cell[data-group="Nord"] { background: #deebff; color: #184588; }
+    .rank-cell[data-group="Ost"] { background: #dcf4df; color: #165a2c; }
+    .rank-cell[data-group="Süd"] { background: #ffedce; color: #754400; }
+    .rank-cell[data-group="West"] { background: #fbe5e1; color: #873527; }
+    @media (max-width: 850px) { .rank-grid { display: block; } }
+    @media (max-width: 700px) {
+      #simulator .dashboard-controls label, #add-pair { flex-basis: 100%; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     .repo-link { margin-top: 8px; font-size: 0.95rem; }
@@ -2615,21 +2816,23 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
 <body>
   <main>
     <header class="page-header"><div>
-      <p class="eyebrow">LIGAMODELLE · KARTEN · REISEWEGE</p>
+      <p class="eyebrow">REGIONALLIGA AB 2028/29</p>
       <h1>Regionalliga-Kompass</h1>
       <p id="subtitle"></p>
     </div><div class="season-badge">__SEASON_BADGE__</div></header>
     <nav class="page-nav" aria-label="Bereiche">
       <a href="#overview" data-view-link="overview" aria-current="page">Übersicht</a>
+      <a href="#club" data-view-link="club">Mein Verein</a>
+      <a href="#qualification" data-view-link="qualification">Qualifikation</a>
       <a href="#weekly" data-view-link="weekly">Wochenverlauf</a>
-      <a href="#travel" data-view-link="travel">Reisedistanzen</a>
-      <a href="#models" data-view-link="models">Modelle &amp; Details</a>
+      <a href="#fahrtdistanz" data-view-link="fahrtdistanz">Fahrtdistanz</a>
+      <a href="#travel" data-view-link="travel">Analyse</a>
     </nav>
     <noscript><p>Bitte JavaScript aktivieren, um Karten und Tabellen auszuwählen.</p></noscript>
     <section id="overview" data-view-panel aria-label="Übersicht">
     <section class="card" id="map-section">
       <div class="section-heading map-heading"><div><p class="eyebrow">__MAP_PROJECTION_LABEL__</p>
-      <h2>Modelle und ihre Karten</h2></div></div>
+      <h2>Staffeln im Vergleich</h2></div></div>
       <div class="model-switch" id="model-switch" role="group" aria-label="Ligamodell wählen"></div>
       <div id="variant-switch"></div>
       <p id="active-map-distance" aria-live="polite"></p>
@@ -2642,22 +2845,11 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
       <p id="variant-note"></p>
       <div class="map-links">
         <a id="map-link" href="#" target="_blank" rel="noopener">Karte separat öffnen</a>
+        <a id="rank-link" href="#top10" hidden>Top 10 vergleichen</a>
+        <a id="objective-link" href="#fahrtdistanz">Luftlinie, Straße und Fahrzeit</a>
+        <a href="#simulator">Wunschduell testen</a>
         <p id="third-tier-details-link" hidden><a href="#third-tier">Reisevergleich je Verein</a></p>
         <p id="regionalliga-travel-link" hidden><a href="#regionalliga-travel">Kompass und klassische Regionalliga vergleichen</a></p>
-      </div>
-    </section>
-
-    __OVERVIEW__
-    <section class="card jump-target" id="club-comparison">
-      <h2>Verein vergleichen</h2>
-      <div class="club-search">
-        <div>
-          <label for="club-search-input" class="eyebrow">VEREIN FINDEN</label>
-          <input id="club-search-input" list="club-options" type="search" placeholder="Zum Beispiel: SC Fortuna Köln">
-          <datalist id="club-options"></datalist>
-          <a class="button-link" id="club-share-link" hidden>Link zum Vereinsvergleich</a>
-        </div>
-        <div class="club-result" id="club-result" aria-live="polite">Verein auswählen, um seine Auswärtsspiele und Reisekilometer zu vergleichen.</div>
       </div>
     </section>
 
@@ -2665,26 +2857,60 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
       <summary>Alle Vereine nach Staffel</summary>
       <div class="details-body"><div class="clubs-grid" id="clubs-grid"></div></div>
     </details>
-    <div class="weekly-callout"><div><strong>Wie stabil bleibt die Aufteilung?</strong>
-      <p>Der Wochenverlauf vergleicht feste Sonntagsstände. Dein Ausführungstag spielt dafür keine Rolle.</p></div>
-      <a class="button-link" href="#weekly">Wochenverlauf ansehen</a>
+    __OVERVIEW__
+    <div class="weekly-callout"><div><strong>Was ändert sich für deinen Verein?</strong>
+      <p>Staffel, Gegner und Auswärtsfahrten im Vergleich.</p></div>
+      <a class="button-link" href="#club">Verein auswählen</a>
     </div>
+    </section>
+    <section id="club" data-view-panel aria-label="Mein Verein" hidden>
+    <section class="card jump-target" id="club-comparison">
+      <h2>Mein Verein</h2>
+      <div class="club-search">
+        <div>
+          <label for="club-search-input" class="eyebrow">VEREIN FINDEN</label>
+          <input id="club-search-input" list="club-options" type="search" placeholder="Zum Beispiel: SC Fortuna Köln">
+          <datalist id="club-options"></datalist>
+          <a class="button-link" id="club-share-link" hidden>Vereinslink öffnen</a>
+        </div>
+        <div class="club-result" id="club-result" aria-live="polite">Verein auswählen, um seine Auswärtsspiele und Reisekilometer zu vergleichen.</div>
+      </div>
+    </section>
+
+    </section>
+    <section id="qualification" data-view-panel aria-label="Qualifikation" hidden>
+      <h2>Qualifikation</h2>
+      <div id="qualifier"></div>
+      <details class="details-section"><summary>Startplätze und Annahmen</summary>
+        <div class="details-body">__KOMPASS_SELECTION_RULES__<p id="forced-relegations" hidden></p></div>
+      </details>
     </section>
 
     <section id="weekly" data-view-panel aria-label="Wochenverlauf" hidden>
       __WEEKLY_HISTORY__
     </section>
 
-    <section id="travel" data-view-panel aria-label="Reisedistanzen" hidden>
+    <section id="fahrtdistanz" data-view-panel aria-label="Fahrtdistanz" hidden>
+      <h2>Fahrtdistanz</h2>
+      <div class="card" id="distance-comparison">
+        <div id="objectives">Für diesen Sonntag liegen noch keine vollständigen Berechnungen aller drei Ziele vor.</div>
+      </div>
+      <div id="road-report"></div>
+    </section>
+
+    <section id="travel" data-view-panel aria-label="Analyse" hidden>
+      <h2>Analyse</h2>
+      <div id="top10"></div>
+      <div id="rule-check"></div>
+      <div id="simulator"></div>
       <h2>Reisedistanzen</h2>
       <p>Alle Reisekilometer zählen Hin- und Rückwege. Grundlage ist die Luftlinie zwischen den Heimstadien.</p>
       <nav class="travel-links" aria-label="Reisevergleiche">
         __TRAVEL_LINKS__
         <a class="button-link" href="#club-comparison">Verein vergleichen</a>
-        <a class="button-link" href="#travel-models">Alle Kartenvarianten</a>
+        <a class="button-link" href="#travel-models">Kartenvergleich</a>
       </nav>
       __REGIONALLIGA_TRAVEL__
-      __THIRD_TIER__
       <section class="card jump-target" id="travel-models">
         <h3>Reisewerte nach Kartenvariante</h3>
         <div class="score-grid" id="model-score-grid"></div>
@@ -2699,33 +2925,42 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
           <div class="stats-grid">
             <div class="card">
               <h3>Gesamt</h3>
-              <table class="league-table" id="overall-table"></table>
+              <div class="history-scroll"><table class="league-table" id="overall-table"></table></div>
             </div>
             <div class="card">
               <h3>Pro Liga</h3>
-              <table class="league-table" id="league-table"></table>
+              <div class="history-scroll"><table class="league-table" id="league-table"></table></div>
             </div>
             <div class="card">
               <h3>Top 5 längste Reisen (gesamt)</h3>
-              <table class="league-table" id="trip-table"></table>
+              <div class="history-scroll"><table class="league-table" id="trip-table"></table></div>
             </div>
             <div class="card">
               <h3>Top 5 kürzeste verpasste Duelle (verschiedene Ligen)</h3>
-              <table class="league-table" id="cross-trip-table"></table>
+              <div class="history-scroll"><table class="league-table" id="cross-trip-table"></table></div>
             </div>
           </div>
         </div>
       </details>
-    </section>
-
-    <section id="models" data-view-panel aria-label="Modelle und Details" hidden>
-      __CLASSIC_REGIONALLIGA_RULES__
-      __THIRD_TIER_RULES__
-      __FOURTH_TIER__
-    <div class="model-intro"><p class="eyebrow">ALTERNATIVEN VERGLEICHEN</p><h2>Modelle &amp; Details</h2>
-      <p>Wähle ein Modell, um seine Karte zu öffnen. Datengrundlage und Suchparameter stehen weiter unten.</p></div>
+    <details id="models" class="details-section">
+      <summary>Archiv der Reformvorschläge · Neue 4. Liga und 22/5</summary>
+      <div class="details-body">
+        <p>Beide Anträge wurden vor der Abstimmung zurückgezogen. Die folgenden Modellrechnungen dienen dem historischen Vergleich.</p>
+        __ARCHIVE_LINKS__
+        __FOURTH_TIER__
+        __THIRD_TIER_RULES____THIRD_TIER__
+      </div>
+    </details>
+    <details class="details-section">
+      <summary>Weitere Berechnungen und Distanzrekorde</summary>
+      <div class="details-body">__BENCHMARK_LINKS__</div>
+    </details>
+    <details class="details-section">
+      <summary>Auf- und Abstieg in der klassischen Regionalliga</summary>
+      <div class="details-body">__CLASSIC_REGIONALLIGA_RULES__</div>
+    </details>
     <section class="card">
-      <h2>So funktionieren die Modelle</h2>
+      <h2>So entstehen die Karten</h2>
       <div class="model-grid" id="model-explanations"></div>
     </section>
     <section class="card takeaways">
@@ -2738,12 +2973,6 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
         <section>
           <h2>Datenstand</h2>
           <div class="meta" id="meta-grid"></div>
-        </section>
-
-        <section class="selection">
-          <h2>Wie die Auswahl erfolgt</h2>
-          __KOMPASS_SELECTION_RULES__
-          <p id="forced-relegations" hidden></p>
         </section>
 
         <section>
@@ -2774,22 +3003,30 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
 
   <script>
     const PAGE_DATA = __PAGE_DATA__;
+    __DASHBOARD_JS__
 
     function showView(id) {
-      const name = ["overview", "weekly", "travel", "models"].includes(id) ? id : "overview";
+      const name = document.getElementById(id)?.hasAttribute("data-view-panel") ? id : "overview";
       document.querySelectorAll("[data-view-panel]").forEach(panel => { panel.hidden = panel.id !== name; });
+      const picker = document.getElementById("week-picker");
+      if (picker && (name === "weekly" || name === "fahrtdistanz")) {
+        const host = document.getElementById(name === "weekly" ? "weekly-explorer" : "distance-comparison");
+        if (picker.parentElement !== host) host.prepend(picker);
+      }
       document.querySelectorAll("[data-view-link]").forEach(link => {
         if (link.dataset.viewLink === name) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
       });
     }
 
-    function setupViews() {
+    function setupViews(renderObjectives) {
       const update = () => {
         const [hash, query] = window.location.hash.slice(1).split("?", 2);
-        const target = document.getElementById(hash);
+        const legacyDistance = hash === "weekly-explorer" && new URLSearchParams(query).get("view") === "objectives";
+        const target = document.getElementById(legacyDistance ? "fahrtdistanz" : hash);
         const panel = target?.closest("[data-view-panel]");
         showView(panel?.id || hash);
+        if (panel?.id === "fahrtdistanz") renderObjectives?.();
         if (hash === "club-comparison" && query) {
           const team = new URLSearchParams(query).get("club");
           if (team) {
@@ -2797,7 +3034,12 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
             renderClubSearch();
           }
         }
-        if (panel && target !== panel) target.scrollIntoView();
+        if (panel && target !== panel) {
+          for (let node = target; node && node !== panel; node = node.parentElement) {
+            if (node.tagName === "DETAILS") node.open = true;
+          }
+          target.scrollIntoView();
+        }
         else window.scrollTo(0, 0);
       };
       window.addEventListener("hashchange", update);
@@ -3061,9 +3303,9 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
       variants.forEach(variant => {
         Object.keys(variant.club_lookup || {}).forEach(name => names.add(name));
       });
-      Object.values(PAGE_DATA.fourth_tier?.regionalligen?.leagues || {}).forEach(league => {
-        league.teams.forEach(row => names.add(row.team));
-      });
+      for (const table of latestWeek?.tables || []) {
+        for (const row of table.rows) names.add(row.team);
+      }
       return Array.from(names).sort((a, b) => a.localeCompare(b, "de"));
     }
 
@@ -3114,22 +3356,6 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
       ].join("");
     }
 
-    function renderClubAssignments(team) {
-      const groups = modelGroups.map(model => {
-        const cards = model.id === "kompass"
-          ? model.variants.filter(variant => ["rank1", "wish_best"].includes(variant.id))
-          : model.variants;
-        const rows = cards.filter(variant => variant.club_lookup?.[team]).map(variant => {
-          const label = cards.length > 1 ? `<span>${esc(variant.map_label)}</span>` : "";
-          return `<li>${label}<strong>${esc(variant.club_lookup[team].liga)}</strong></li>`;
-        }).join("");
-        return rows ? `<section class="club-assignment-group map-model" data-model="${esc(model.id)}">` +
-          `<h4>${esc(model.title)}</h4><ul>${rows}</ul></section>` : "";
-      }).join("");
-      return groups ? '<details><summary>Modellzuordnungen</summary><div class="club-assignment-groups">' +
-        groups + '</div></details>' : "";
-    }
-
     function renderClubSearch() {
       const input = document.getElementById("club-search-input");
       const result = document.getElementById("club-result");
@@ -3143,19 +3369,13 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
         return;
       }
       share.href = "#club-comparison?club=" + encodeURIComponent(team);
-      const comparisons = [
-        renderClubComparison(team, "Regionalliga",
-                             ["current_regionalliga", "Klassische Regionalliga"], ["rank1", "Kompassmodell"]),
-        renderClubComparison(team, "3. Liga", ["third_tier_20", "20 Teams"], ["third_tier_22", "22 Teams"]),
-        renderClubComparison(team, "Neue 4. Liga",
-                             ["fourth_tier_fixed", "Feste Blöcke"], ["fourth_tier_optimized", "Geografisch optimiert"]) ||
-          renderClubComparison(team, "Neue 4. Liga", ["future_regionalliga", "Regionalliga · 5. Ebene"]),
-      ].join("");
+      const comparisons = renderClubComparison(team, "Regionalliga",
+        ["current_regionalliga", "Klassische Regionalliga"], ["rank1", "Kompassmodell"]);
       result.innerHTML = [
-        `<h3>${esc(team)}</h3>`,
-        '<p>Hin und zurück auf Basis der Stadionluftlinie. Bei zwei Szenarien gilt für die Differenz rechts minus links.</p>',
+        `<h3>${esc(team)}</h3>`, clubProfile(team),
+        comparisons ? '<p>Hin und zurück auf Basis der Stadionluftlinie. Die Differenz zeigt Kompass minus klassische Regionalliga.</p>' : "",
         comparisons,
-        renderClubAssignments(team),
+        clubTrips(team),
       ].join("");
     }
 
@@ -3165,7 +3385,7 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
       const active = findVariant(activeId);
       const modelSwitch = document.getElementById("model-switch");
       modelSwitch.innerHTML = modelGroups.map(model => (
-        `<button type="button" class="map-model" data-model="${esc(model.id)}" aria-pressed="${model.id === active.model_id}" aria-controls="model-variants-${esc(model.id)}">` +
+        `<button type="button" class="map-model" data-model="${esc(model.id)}" aria-pressed="${model.id === active.model_id}">` +
         `<strong>${esc(model.switch_title || model.title)}</strong><small>${esc(model.structure)}</small></button>`
       )).join("");
       modelSwitch.querySelectorAll("button[data-model]").forEach(button => {
@@ -3174,26 +3394,7 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
           navigateToVariant(selectedVariantsByModel[model.id] || model.variants[0].id, false);
         });
       });
-      const benchmarkIds = new Set(["worst"]);
-      const buttonHtml = v => (
-        `<button type="button" class="${benchmarkIds.has(v.id) ? "benchmark" : ""}${v.id === activeId ? " active" : ""}" data-variant="${esc(v.id)}" aria-pressed="${v.id === activeId}">` +
-        `${esc(v.map_label)}${benchmarkIds.has(v.id) ? " · Benchmark" : ""}</button>`
-      );
-      el.innerHTML = modelGroups.map(model => {
-        const levels = model.id === "fourth_tier" ? ["4. Ebene", "5. Ebene"] : ["Karten"];
-        const rows = levels.map(level => {
-          const items = model.variants.filter(variant => level === "Karten" || variant.level === level);
-          const label = level === "Karten" ? "" : `<strong>${esc(level)}</strong>`;
-          return items.length ? `<div class="variant-level">${label}<div class="switch" role="group" aria-label="${esc(model.title + ' · ' + level)}">` +
-            items.map(buttonHtml).join("") + '</div></div>' : "";
-        }).join("");
-        return `<section class="variant-panel map-model" data-model="${esc(model.id)}" id="model-variants-${esc(model.id)}"${model.id === active.model_id ? "" : " hidden"}>${rows}</section>`;
-      }).join("");
-      el.querySelectorAll("button[data-variant]").forEach(btn => {
-        btn.addEventListener("click", function () {
-          navigateToVariant(this.getAttribute("data-variant") || "", false);
-        });
-      });
+      el.hidden = true;
     }
 
     function setupWeeklyHistory() {
@@ -3203,6 +3404,7 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
       if (!history || !dateSelect || !leagueSelect) return;
       const previousButton = document.getElementById("weekly-prev");
       const nextButton = document.getElementById("weekly-next");
+      const renderObjectives = setupObjectives(history, dateSelect);
       const dateLabel = value => value.split("-").reverse().join(".");
       const table = (headers, rows) => '<thead><tr>' + headers.map(h => `<th>${esc(h)}</th>`).join("") +
         '</tr></thead><tbody>' + rows.map(row => '<tr>' + row.map(value => `<td>${esc(value)}</td>`).join("") + '</tr>').join("") + '</tbody>';
@@ -3215,7 +3417,11 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
         const selected = new Set(week.teams);
         document.getElementById("weekly-description").textContent = `Sonntag, ${dateLabel(week.as_of)}, 23:59 Uhr. ` +
           (change ? `Vergleich mit ${dateLabel(history.snapshots[index - 1].as_of)}: ${change.switch_count} Staffelwechsel bei ${change.shared_count} gemeinsamen Vereinen.` : "Erster Wochenstand – Ausgangspunkt für den Vergleich.") +
-          (week.selection_ties.length ? " Gleichstand an einer Auswahlgrenze; alphabetische Zuordnung verwendet." : "");
+          (week.selection_ties.length ? " Gleichstand an einer Auswahlgrenze. Die Reihenfolge folgt dem Alphabet." : "") +
+          (week.allocation_check?.adjusted ? " Die Gebietsregel verändert die Ø Auswärtsfahrt um " +
+            fmtKm(week.allocation_check.extra_round_trip_km, true) + "." : "") +
+          (week.allocation_check?.review?.length ? " Prüffall bei zweiten Mannschaften in " +
+            week.allocation_check.review.join(", ") + "." : "");
         previousButton.disabled = index === 0;
         nextButton.disabled = index === history.snapshots.length - 1;
         document.querySelectorAll("button[data-week]").forEach(button => {
@@ -3227,6 +3433,7 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
         document.getElementById("weekly-distance-change").textContent = previousWeek ?
           ` · ${fmtKm(averageDistance - 2 * previousWeek.score_avg_away_km, true)} zur Vorwoche` : "";
         document.getElementById("weekly-map-link").href = week.map_href;
+        renderObjectives();
         document.getElementById("weekly-source-link").href = source.source_url;
         const frame = document.getElementById("weekly-map");
         if (frame.getAttribute("src") !== week.map_href) frame.src = week.map_href;
@@ -3268,12 +3475,14 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
         });
       }));
       render();
+      return renderObjectives;
     }
 
     (function bootstrap() {
-      setupViews();
-      setupWeeklyHistory();
-      document.querySelectorAll("#overview-travel [data-variant], #fourth-tier-regionalligen [data-variant]").forEach(button => {
+      const renderObjectives = setupWeeklyHistory();
+      setupDashboard();
+      setupViews(renderObjectives);
+      document.querySelectorAll("#overview-travel [data-variant]").forEach(button => {
         button.addEventListener("click", () => navigateToVariant(button.dataset.variant, true));
       });
       document.querySelectorAll(".history-time").forEach(el => {
@@ -3314,12 +3523,23 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
 </body>
 </html>"""
     ensure_parent_dir(out_html)
-    html = html.replace("__OVERVIEW__", render_overview(page_data))
+    html = html.replace("__DASHBOARD_JS__", Path(__file__).with_name("kompass_dashboard.js").read_text(encoding="utf-8"))
+    html = html.replace("__OVERVIEW__", render_overview(client_data))
+    for section, items in (("ARCHIVE", archived), ("BENCHMARK", benchmarks)):
+        links = "".join(f'<p><a href="{escape(v["map_html"])}" target="_blank" rel="noopener">{escape(v["title"])} · '
+                        f'Ø {format_travel_km(v["overall_avg_km"])}</a></p>' for v in items)
+        if section == "BENCHMARK" and any(v["id"] == "worst" for v in items):
+            links += '<p><a href="kompass_regionalliga_compare_worst.html">Maximale Distanz und Kompass vergleichen</a></p>'
+        if section == "ARCHIVE" and page_data.get("third_tier", {}).get("unavailable"):
+            if all((Path(out_html).parent / f"kompass_third_tier{suffix}_map.html").is_file()
+                   for suffix in ("", "_20", "_22")):
+                links += '<p><a href="kompass_third_tier_map.html">22/5 · ältere Karten ohne aktuellen Sonntagsbezug</a></p>'
+        html = html.replace(f"__{section}_LINKS__", links or "<p>Keine weiteren Karten vorhanden.</p>")
     sunday = page_data.get("weekly_snapshot", {}).get("as_of")
     projection_label = f"SONNTAGSSTAND VOM {format_week_date(sunday)}" if sunday else "KOMPASS-PROJEKTION"
     html = html.replace("__MAP_PROJECTION_LABEL__", projection_label)
-    season_label = "Szenariosaison" if page_data.get("reform_qualification") else "Reformsaison"
-    html = html.replace("__SEASON_BADGE__", f'<small>{season_label}</small><strong>{escape(page_data.get("target_season", "–"))}</strong>'
+    launch = page_data.get("reform_qualification", {}).get("launch_season", page_data.get("target_season", "–"))
+    html = html.replace("__SEASON_BADGE__", f'<small>Reformstart</small><strong>{escape(launch)}</strong>'
                         f'<small>Quellsaison {escape(page_data.get("source_season", "–"))}</small>')
     html = html.replace("__RECALCULATION_HISTORY__", render_recalculation_history(page_data.get("recalculation_history", {})))
     html = html.replace("__WEEKLY_HISTORY__", render_weekly_history(page_data.get("weekly_history", {})))
@@ -3331,8 +3551,7 @@ def create_index_html(page_data: Dict[str, Any], out_html: str) -> None:
     travel_links = []
     if regionalliga_travel:
         travel_links.append('<a class="button-link" href="#regionalliga-travel">Regionalliga</a>')
-    if third_tier:
-        travel_links.append('<a class="button-link" href="#third-tier">3. Liga</a>')
+
     html = html.replace("__TRAVEL_LINKS__", "".join(travel_links))
     html = html.replace("__REGIONALLIGA_TRAVEL__", render_regionalliga_travel_comparison(regionalliga_travel))
     html = html.replace("__THIRD_TIER__", render_third_tier(third_tier))
@@ -3353,24 +3572,29 @@ def create_compare_html(
 <html lang="de">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kompass Vergleich</title>
   <style>
     body {{ margin: 0; font-family: Arial, sans-serif; }}
     .grid {{ display: grid; grid-template-columns: 1fr 1fr; height: 100vh; }}
-    .pane {{ display: flex; flex-direction: column; min-width: 0; }}
+    .pane {{ display: flex; flex-direction: column; min-width: 0; min-height: 0; }}
     .head {{ padding: 8px 10px; background: #f1f3f5; border-bottom: 1px solid #ccc; font-weight: 600; }}
-    iframe {{ border: 0; width: 100%; height: 100%; }}
+    iframe {{ flex: 1; border: 0; width: 100%; min-height: 0; }}
+    @media (max-width: 720px) {{
+      .grid {{ grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(340px, 1fr)); height: 100svh; }}
+      .head {{ font-size: 14px; padding: 10px 12px; }}
+    }}
   </style>
 </head>
 <body>
   <div class="grid">
     <div class="pane">
       <div class="head">{left_title}</div>
-      <iframe src="{left_map}"></iframe>
+      <iframe src="{left_map}" title="{escape(left_title)}"></iframe>
     </div>
     <div class="pane">
       <div class="head">{right_title}</div>
-      <iframe src="{right_map}"></iframe>
+      <iframe src="{right_map}" title="{escape(right_title)}"></iframe>
     </div>
   </div>
 </body>
@@ -3508,6 +3732,7 @@ def main() -> None:
     if weekly_history.get("search_results") or weekly_snapshot:
         latest = weekly_history.get("snapshots", [])[-1] if weekly_history.get("snapshots") else {}
         if (not latest or weekly_snapshot.get("id") != latest["id"]
+                or transitions.get("allocation_check") != latest.get("allocation_check")
                 or weekly_snapshot.get("standings_hash") != latest["standings_hash"]
                 or dict(zip(df_rank1["Verein"], df_rank1["Liga"])) != latest["assignments"]):
             raise RuntimeError("Hauptkarte und Sonntagsarchiv unterscheiden sich. Zuerst python kompass.py ausführen.")
@@ -3922,6 +4147,10 @@ def main() -> None:
     if weekly_history:
         grounds = load_verified_stadiums(source_season)
         for index, week in enumerate(weekly_history["snapshots"]):
+            travel = weekly_history.get("search_results", {}).get(week.get("solution_key"), {}).get("travel")
+            if travel and travel["modes"]["air"]["assignments"] == week["assignments"]:
+                week["travel"] = dict(travel, grounds={
+                    t: [grounds[t]["lat"], grounds[t]["lon"]] for t in week["assignments"]})
             frame = pd.DataFrame([{"Verein": team, "Liga": league,
                                    "lat": grounds[team]["lat"], "lon": grounds[team]["lon"]}
                                   for team, league in week["assignments"].items()])
@@ -3937,6 +4166,8 @@ def main() -> None:
             if unresolved:
                 raise RuntimeError("Missing weekly map coordinates: " + ", ".join(unresolved))
             week["map_href"] = filename
+        build_stability_map(weekly_history, grounds, OUTPUT_HTML_DIR / "kompass_stability.html")
+        weekly_history["stability_map"] = "kompass_stability.html"
         export_weekly_metrics(weekly_history)
     third_tier = build_third_tier_report(source_season)
     variants.extend(third_tier.get("map_variants", []))
@@ -3947,8 +4178,12 @@ def main() -> None:
         team for teams in transitions.get("forced_regionalliga_relegations", {}).values()
         for team in teams
     ]
+    main_variants = [v for v in variants if v["id"] in {"rank1", "current_regionalliga"}]
     page_data = {
-        "map_models": MAP_MODELS,
+        "dashboard": dashboard_data(latest, grounds, source_season,
+                                    weekly_history["search_results"][latest["solution_key"]]["ranked"])
+                     if weekly_history.get("search_results") and latest.get("allocation_check") else {},
+        "map_models": [m for m in MAP_MODELS if m["id"] in {"kompass", "current"}],
         "regionalliga_travel": regionalliga_travel,
         "classic_regionalliga": classic,
         "fourth_tier": fourth_tier,
@@ -3959,10 +4194,8 @@ def main() -> None:
         "weekly_history": {key: value for key, value in weekly_history.items() if key != "search_results"},
         "weekly_snapshot": weekly_snapshot,
         "reform_qualification": transitions.get("reform_qualification", {}),
-        "subtitle": "Geografisch optimierte Staffeln, kurze Auswärtswege und ein fester Wochenvergleich. "
-        + ("Hauptkarte und Wochenverlauf verwenden denselben gespeicherten Sonntagsstand."
-           if weekly_snapshot else
-           "Vorläufige Projektion aus den laufenden Tabellen." if transitions.get("is_projection") else season_note),
+        "subtitle": f"Vier Staffeln, 80 Vereine. Diese Modellrechnung nutzt die Tabellen aus {source_season}. "
+                    "Die offizielle Qualifikationssaison ist 2027/28.",
         "forced_relegations_note": (
             f"Sonderfälle der Quellsaison {source_season}: {', '.join(forced_teams)} werden als Regionalliga-Absteiger behandelt."
             if forced_teams else ""
@@ -3970,7 +4203,7 @@ def main() -> None:
         "simple_explanation": (
             "Die Distanzmatrix-Optimierung sucht die Aufteilung mit den kürzesten Auswärtsfahrten (Rank 1). "
             "Die Karte der bestehenden Struktur zeigt die fünf Regionalligen nach Auf- und Abstieg. "
-            "Der Worst-Case bleibt als Benchmark für die schlechtestmögliche Aufteilung verfügbar."
+            "Die maximale gefundene Distanz dient nur als rechnerischer Vergleich."
         ),
         "model_explanations": [
             {
@@ -4003,15 +4236,15 @@ def main() -> None:
                 ),
             },
         ],
-        "model_cards": build_model_cards(variants),
-        "chart_groups": build_chart_groups(rank_data[1]["df"], variants),
-        "takeaways": build_key_takeaways(variants),
+        "model_cards": build_model_cards(main_variants),
+        "chart_groups": build_chart_groups(rank_data[1]["df"], main_variants),
+        "takeaways": build_key_takeaways(main_variants),
         "meta_cards": [
             {"label": "Letzter Lauf", "value": datetime.now().strftime("%Y-%m-%d %H:%M:%S")},
             {"label": "Quellsaison", "value": source_season},
-            {"label": "Reformsaison", "value": target_season},
+            {"label": "Szenariosaison", "value": target_season},
             {"label": "Modus", "value": transitions.get("reform_rule", "–")},
-            {"label": "Derby-Regel", "value": "Deaktiviert (ENFORCE_DERBY_SAME_LEAGUE = False)"},
+            {"label": "Derby-Regel", "value": "Keine automatische Derbyzuordnung"},
             {"label": "Quellen-Priorität", "value": " -> ".join(transitions.get("source_priority", ["fupa", "wikipedia"]))},
         ],
         "search_cards": [
@@ -4042,28 +4275,7 @@ def main() -> None:
         ],
         "variants": variants,
     }
-    variant_ids = {variant["id"] for variant in variants}
-    for variant in variants:
-        if variant["model_id"] == "third_tier":
-            page_data["model_explanations"].append({
-                "title": variant["title"], "target_variant": variant["id"],
-                "text": "Projizierte Heimstadien aus der Quellsaison. Der Reisevergleich erfasst die zusätzlichen "
-                        "Auswärtsfahrten der 20 Vereine, die in beiden Kadern spielen.",
-            })
-        elif variant["id"].startswith("fourth_tier_"):
-            page_data["model_explanations"].append({
-                "title": variant["title"], "target_variant": variant["id"],
-                "text": "Gemeinsamer 36er-Pool mit vier Drittliga-Absteigern und ausgeglichenen regionalen Quoten. "
-                        "Verglichen werden feste Blöcke und eine geografische Suche. "
-                        "Qualifikation, Playoff-Annahme und die fünf aufgefüllten Regionalligen stehen im Abschnitt Neue 4. Liga.",
-            })
-        elif variant["id"] == "future_regionalliga":
-            page_data["model_explanations"].append({
-                "title": variant["title"], "target_variant": variant["id"],
-                "text": "Eigenständige Karte der fünften Ebene mit festen Oberliga-Einzugsgebieten. "
-                        "Beide 2×18-Varianten teilen diese Kader. Freie Plätze werden nach der einmaligen Übergangsregel "
-                        "aus den zugehörigen Oberligen aufgefüllt; die bisherigen Staffelgrößen bleiben erhalten.",
-            })
+    variant_ids = {variant["id"] for variant in main_variants}
     page_data["model_explanations"] = [
         explanation for explanation in page_data["model_explanations"]
         if explanation["target_variant"] in variant_ids

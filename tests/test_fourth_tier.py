@@ -152,7 +152,7 @@ def test_exports_share_pool_history_reuses_identical_inputs_and_report_is_explic
     assert len(document.xpath('.//*[@id="fourth-tier-regionalligen"]//details//tbody/tr')) == 91
     assert len(document.xpath('.//*[@data-regionalliga]')) == 5
     assert len(document.xpath('.//*[@id="fourth-tier-rl-feeders"]/tbody/tr')) == 5
-    assert document.xpath('.//button[@data-variant="future_regionalliga"]')
+    assert document.xpath('.//a[@href="kompass_future_regionalliga_map.html"]')
     assert "Grenzwechsel" not in document.text_content()
     assert "Playoff" in document.text_content() and "Nord" in document.text_content()
     assert "Ausgangsstand" in document.text_content()

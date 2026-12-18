@@ -245,12 +245,72 @@
     "id": "weekly:2026-12-13:93502babed0a",
     "standings_hash": "b45f094f7ea84108b01db7dd32052004de414f002fadb0b22cdc3b9165fc3825",
     "worst_case": true,
-    "wish_list": false
+    "wish_list": false,
+    "calculated_at": "2026-12-18T14:58:43.025620+00:00"
+  },
+  "allocation_check": {
+    "areas": {
+      "Niederrhein": [
+        "West"
+      ],
+      "Westfalen": [
+        "Nord",
+        "West"
+      ],
+      "Mittelrhein": [
+        "West"
+      ],
+      "NOFV Süd": [
+        "Ost"
+      ],
+      "Bayernliga Nord": [
+        "Ost",
+        "Süd"
+      ],
+      "Schleswig-Holstein": [
+        "Nord"
+      ],
+      "NOFV Nord": [
+        "Ost"
+      ],
+      "Bremen": [
+        "Nord"
+      ],
+      "Hamburg": [
+        "Nord"
+      ],
+      "Hessen": [
+        "West"
+      ],
+      "Rheinland-Pfalz/Saar": [
+        "Süd",
+        "West"
+      ],
+      "Bayernliga Süd": [
+        "Süd"
+      ],
+      "Baden-Württemberg": [
+        "Süd"
+      ],
+      "Niedersachsen": [
+        "Nord",
+        "Ost"
+      ]
+    },
+    "split": [],
+    "reserves": {
+      "Nord": 2,
+      "Ost": 2,
+      "Süd": 3,
+      "West": 6
+    },
+    "review": [],
+    "adjusted": false
   },
   "source_season": "2026/27",
   "target_season": "2027/28",
   "is_projection": true,
-  "generated_at": "2026-12-14T07:43:24.891512+00:00",
+  "generated_at": "2026-12-18T15:35:07.331971+00:00",
   "source_priority": [
     "fupa",
     "wikipedia"
@@ -504,12 +564,72 @@
         "id": "weekly:2026-12-13:93502babed0a",
         "standings_hash": "b45f094f7ea84108b01db7dd32052004de414f002fadb0b22cdc3b9165fc3825",
         "worst_case": true,
-        "wish_list": false
+        "wish_list": false,
+        "calculated_at": "2026-12-18T14:58:43.025620+00:00"
+      },
+      "allocation_check": {
+        "areas": {
+          "Niederrhein": [
+            "West"
+          ],
+          "Westfalen": [
+            "Nord",
+            "West"
+          ],
+          "Mittelrhein": [
+            "West"
+          ],
+          "NOFV Süd": [
+            "Ost"
+          ],
+          "Bayernliga Nord": [
+            "Ost",
+            "Süd"
+          ],
+          "Schleswig-Holstein": [
+            "Nord"
+          ],
+          "NOFV Nord": [
+            "Ost"
+          ],
+          "Bremen": [
+            "Nord"
+          ],
+          "Hamburg": [
+            "Nord"
+          ],
+          "Hessen": [
+            "West"
+          ],
+          "Rheinland-Pfalz/Saar": [
+            "Süd",
+            "West"
+          ],
+          "Bayernliga Süd": [
+            "Süd"
+          ],
+          "Baden-Württemberg": [
+            "Süd"
+          ],
+          "Niedersachsen": [
+            "Nord",
+            "Ost"
+          ]
+        },
+        "split": [],
+        "reserves": {
+          "Nord": 2,
+          "Ost": 2,
+          "Süd": 3,
+          "West": 6
+        },
+        "review": [],
+        "adjusted": false
       },
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-12-14T07:43:24.891512+00:00",
+      "generated_at": "2026-12-18T15:35:07.331971+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"
@@ -577,7 +697,7 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-12-14T07:43:24.891526+00:00",
+      "generated_at": "2026-12-18T15:35:07.331983+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"
@@ -645,7 +765,7 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-12-14T07:43:24.891531+00:00",
+      "generated_at": "2026-12-18T15:35:07.331988+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"
@@ -1488,7 +1608,7 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-12-14T07:43:24.891535+00:00",
+      "generated_at": "2026-12-18T15:35:07.331992+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"
@@ -1643,7 +1763,7 @@
       "source_season": "2026/27",
       "target_season": "2027/28",
       "is_projection": true,
-      "generated_at": "2026-12-14T07:43:24.891538+00:00",
+      "generated_at": "2026-12-18T15:35:07.331995+00:00",
       "source_priority": [
         "fupa",
         "wikipedia"

@@ -2794,8 +2794,8 @@ def solve_cpsat(
 
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit_s
-    solver.parameters.num_workers = max(1, os.cpu_count() or 1)
-    solver.parameters.log_search_progress = True
+    solver.parameters.num_workers = max(1, int(os.getenv("KOMPASS_CPSAT_WORKERS", str(os.cpu_count() or 1))))
+    solver.parameters.log_search_progress = "KOMPASS_CPSAT_WORKERS" not in os.environ
 
     print(f"CP-SAT: n={n}, k={k}, cap={cap}, time_limit={time_limit_s}s, "
           f"workers={solver.parameters.num_workers}", flush=True)
@@ -4178,6 +4178,8 @@ def main() -> None:
             "worst_case": WORST_SA_ENABLED,
             "wish_list": WISH_SA_ENABLED,
         }
+        if "travel" in sunday_search:
+            published_sunday["calculated_at"] = sunday_search["calculated_at"]
         previous = load_json_file(SEASON_TRANSITIONS_FILE)
         expected_files = [
             OUT_SOLUTIONS_RANKED_JSON, OUT_CSV_MATRIX, OUT_CSV_MATRIX_WORST, OUT_CSV_INITIAL,
@@ -4187,7 +4189,13 @@ def main() -> None:
         ]
         if WORST_SA_ENABLED:
             expected_files.append(OUT_CSV_WISH_WORST)
-        if previous.get("weekly_snapshot") == published_sunday and all(Path(name).is_file() for name in expected_files):
+        if (previous.get("weekly_snapshot") == published_sunday
+                and all(Path(name).is_file() for name in expected_files)
+                and pd.read_csv(OUT_CSV_MATRIX).set_index("Verein")["Liga"].to_dict() == sunday["assignments"]):
+            if previous.get("allocation_check") != sunday["allocation_check"]:
+                previous["allocation_check"] = sunday["allocation_check"]
+                previous["models"][TRANSITION_MODEL_KOMPASS]["allocation_check"] = sunday["allocation_check"]
+                Path(SEASON_TRANSITIONS_FILE).write_text(json.dumps(previous, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"Sonntagsstand {sunday['as_of']} wurde bereits vollständig ausgegeben.")
             return
         tables = {table["name"]: table["rows"] for table in sunday["tables"]}
@@ -4196,7 +4204,8 @@ def main() -> None:
             for spec in competition_specs()
         }
         teams = sorted(sunday["teams"])
-        kompass_transitions = dict(sunday["transitions"], weekly_snapshot=published_sunday)
+        kompass_transitions = dict(sunday["transitions"], weekly_snapshot=published_sunday,
+                                   allocation_check=sunday["allocation_check"])
     else:
         teams = select_teams_for_season(TARGET_TEAM_COUNT)
         selection_standings = dict(RECALCULATION_STANDINGS)
@@ -4340,6 +4349,11 @@ def main() -> None:
             ranked, requested_runs, search_config_override = optimize_ranked_kompass(
                 clubs, X, dist_matrix, extra_initial_seeds, initial_override_labels,
             )
+            if SEASON >= "2026/27" and USE_DFB_BASED_REFORM_RULE:
+                from kompass_rules import constrain_ranking, territories
+                ranked = constrain_ranking(clubs, dist_matrix, ranked, territories(SEASON, oberliga_rows))
+                for row in ranked:
+                    row["labels_matrix"] = np.asarray(row["labels_matrix"], dtype=int)
         export_ranked_matrix_outputs(
             clubs,
             ranked,
@@ -4399,6 +4413,11 @@ def main() -> None:
                 stagnation_shake_iters=MATRIX_STAGNATION_SHAKE_ITERS,
                 stagnation_shake_fraction=MATRIX_STAGNATION_SHAKE_FRACTION,
             )
+        if SEASON >= "2026/27" and USE_DFB_BASED_REFORM_RULE:
+            from kompass_rules import constrain_ranking, territories
+            row = {"labels_matrix": labels_matrix, "matrix_intra_km": objective_intra_league_sum(labels_matrix, dist_matrix)}
+            result = constrain_ranking(clubs, dist_matrix, [row], territories(SEASON, oberliga_rows))
+            labels_matrix = np.asarray(result[0]["labels_matrix"], dtype=int)
         export_single_run_matrix_outputs(
             clubs, labels, labels_matrix, dist_matrix)
         best_labels_found = labels_matrix
